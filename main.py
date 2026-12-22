@@ -6,33 +6,41 @@ import yfinance as yf
 from datetime import datetime, timezone, timedelta
 
 # ==========================================
-# ตั้งค่าเกณฑ์คัดกรอง "ของดีราคาถูก"
+# 1. ตั้งค่าพอร์ตส่วนตัว (ใส่หุ้นที่ถืออยู่จริงได้ตรงนี้)
 # ==========================================
-DRAWDOWN_THRESHOLD = -15.0  # ลดลงจากจุดสูงสุดรอบ 1 ปี เกิน 15%
-RSI_THRESHOLD = 42.0        # ค่า RSI (14 วัน) ต่ำกว่า 42
-MAX_ALERTS = 8              # คัดตัวที่โดดเด่นสุดไม่เกิน 8 ตัวต่อรอบ (กัน Discord ล้น)
+MY_PORTFOLIO = {
+    # ตัวอย่างวิธีใส่: เอาเครื่องหมาย # ออกแล้วแก้ชื่อหุ้น/ต้นทุนได้เลย
+    # "NVDA": {"cost": 135.0, "tp_pct": 15.0, "sl_pct": -7.0},
+    # "AAPL": {"cost": 220.0, "tp_pct": 12.0, "sl_pct": -5.0},
+}
+
+# ==========================================
+# 2. ตั้งค่าเกณฑ์คัดกรอง "น่าซื้อ" และ "น่าขายทำกำไร"
+# ==========================================
+BUY_DRAWDOWN_THRESHOLD = -15.0  # ราคาลดลงจากจุดสูงสุด 1 ปี เกิน 15%
+BUY_RSI_THRESHOLD = 42.0        # RSI ต่ำกว่า 42
+SELL_RSI_THRESHOLD = 70.0       # RSI สูงกว่า 70 (เข้าเขตซื้อมากเกินไป)
+SELL_NEAR_HIGH_PCT = -2.0       # ราคาอยู่ใกล้จุดสูงสุด 1 ปี (ไม่เกิน 2%)
+
+MAX_BUY_ALERTS = 6
+MAX_SELL_ALERTS = 5
 
 DISCORD_WEBHOOK_URL = os.environ.get("DISCORD_WEBHOOK_URL", "").strip()
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
 
 
 def get_all_tickers() -> list[str]:
-    """ดึงรายชื่อหุ้น S&P 500, NASDAQ, ETFs, หุ้นไทย SET, ฮ่องกง และคริปโต"""
+    """ดึงรายชื่อหุ้น S&P 500, NASDAQ, Dow Jones, Russell 2000 (ETF), หุ้นไทย SET, ฮ่องกง และคริปโต"""
     tickers = {
-        # ดัชนี & ETFs สหรัฐฯ (รวม S&P 500, NASDAQ, Dow Jones, Russell 2000)
         "^GSPC", "^DJI", "VOO", "QQQ", "DIA", "IWM", "SCHD", "SMH", "SOXX", "XLE", "XLF", "GLD",
-        # หุ้นเด่น NASDAQ / US
         "AAPL", "MSFT", "NVDA", "GOOGL", "AMZN", "META", "TSLA", "AVGO", "COST", "NFLX", "AMD", "PLTR",
-        # หุ้นไทย (SET)
         "PTT.BK", "AOT.BK", "DELTA.BK", "ADVANC.BK", "BDMS.BK", "CPALL.BK",
         "SCB.BK", "KBANK.BK", "BBL.BK", "GULF.BK", "PTTEP.BK", "TRUE.BK",
-        # หุ้นฮ่องกง / จีน
         "0700.HK", "9988.HK", "3690.HK", "1810.HK",
-        # คริปโต
         "BTC-USD", "ETH-USD", "SOL-USD", "BNB-USD", "XRP-USD",
     }
+    tickers.update(MY_PORTFOLIO.keys())
 
-    # ดึงรายชื่อ S&P 500 ทั้งหมดจาก GitHub Datasets
     try:
         df_sp = pd.read_csv("https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv")
         for sym in df_sp["Symbol"].tolist():
@@ -48,14 +56,45 @@ def calculate_rsi(series: pd.Series, period: int = 14) -> float:
     delta = series.diff()
     gain = delta.clip(lower=0)
     loss = -delta.clip(upper=0)
-
     avg_gain = gain.rolling(window=period, min_periods=period).mean()
     avg_loss = loss.rolling(window=period, min_periods=period).mean()
-
     rs = avg_gain / avg_loss
     rsi = 100 - (100 / (1 + rs))
     val = rsi.iloc[-1]
     return float(val) if pd.notna(val) else 50.0
+
+
+def format_market_cap(mcap: float | None) -> str:
+    """แปลง Market Cap ให้อ่านง่าย (B / T)"""
+    if not mcap:
+        return "N/A"
+    if mcap >= 1e12:
+        return f"${mcap / 1e12:.2f}T"
+    if mcap >= 1e9:
+        return f"${mcap / 1e9:.1f}B"
+    return f"${mcap / 1e6:.0f}M"
+
+
+def enrich_fundamentals_and_news(items: list[dict]) -> None:
+    """ดึงข้อมูลพื้นฐาน (P/E, Market Cap) และข่าวล่าสุดเฉพาะตัวที่ผ่านเกณฑ์"""
+    for item in items:
+        try:
+            t = yf.Ticker(item["symbol"])
+            info = t.info or {}
+            item["pe"] = info.get("trailingPE") or info.get("forwardPE")
+            item["mcap"] = info.get("marketCap")
+
+            raw_news = t.news or []
+            news_titles = []
+            for n in raw_news:
+                title = n.get("title") or n.get("content", {}).get("title")
+                if title:
+                    news_titles.append(title)
+            item["news"] = news_titles
+        except Exception:
+            item["pe"] = None
+            item["mcap"] = None
+            item["news"] = []
 
 
 def get_available_gemini_models() -> list[str]:
@@ -71,7 +110,6 @@ def get_available_gemini_models() -> list[str]:
             if "generateContent" in m.get("supportedGenerationMethods", [])
             and not any(ex in m["name"].lower() for ex in excluded)
         ]
-        # จัดลำดับ: เอา flash ที่ไม่ใช่ exp/preview ขึ้นก่อน, ตามด้วย flash อื่นๆ, แล้วค่อย pro
         stable_flash = [c for c in candidates if "flash" in c.lower() and "exp" not in c.lower() and "preview" not in c.lower()]
         other_flash = [c for c in candidates if "flash" in c.lower() and c not in stable_flash]
         others = [c for c in candidates if c not in stable_flash and c not in other_flash]
@@ -80,8 +118,8 @@ def get_available_gemini_models() -> list[str]:
         return []
 
 
-def analyze_batch_with_gemini(items: list[dict]) -> tuple[dict[str, dict], str]:
-    """ส่งข้อมูลหุ้นที่เข้าเกณฑ์ทั้งหมดให้ Gemini AI แปลข่าว วิเคราะห์ และคัดตัวน่าเก็งกำไร"""
+def analyze_batch_with_gemini(items: list[dict], mode: str) -> tuple[dict[str, dict], str]:
+    """ส่งข้อมูลให้ Gemini AI แปลข่าวและวิเคราะห์จังหวะซื้อ/ขายเป็นภาษาไทย"""
     if not GEMINI_API_KEY:
         return {}, "ยังไม่ได้ตั้งค่า GEMINI_API_KEY"
     if not items:
@@ -94,21 +132,36 @@ def analyze_batch_with_gemini(items: list[dict]) -> tuple[dict[str, dict], str]:
     sections = []
     for item in items:
         news_text = "\n  - ".join(item["news"][:3]) if item["news"] else "ไม่มีข่าวล่าสุด"
+        pe_str = f"{item['pe']:.1f}" if item.get("pe") else "N/A"
         sections.append(
-            f"[{item['symbol']}] ราคา ${item['price']:.2f} | ลดลง {item['drawdown']:.2f}% | RSI {item['rsi']:.1f}\n"
+            f"[{item['symbol']}] ราคา ${item['price']:.2f} | จาก High {item['drawdown']:.2f}% | RSI {item['rsi']:.1f} | "
+            f"ห่าง SMA200 {item['sma200_pct']:+.1f}% | Vol {item['vol_ratio']:.1f}x | P/E {pe_str}\n"
             f"  ข่าวล่าสุด:\n  - {news_text}"
         )
 
+    if mode == "buy":
+        instruction = (
+            "คุณเป็นนักวิเคราะห์หุ้น ช่วยวิเคราะห์หุ้น 'ของดีราคาถูก' ด้านล่างเป็นภาษาไทย:\n"
+            "1. แปลและสรุปข่าวล่าสุดสั้นๆ (1-2 บรรทัด)\n"
+            "2. ประเมินความน่าซื้อเก็งกำไร/เก็บของถูก (ดูแนวรับ SMA200, วอลุ่ม, และ P/E ประกอบ) "
+            "ตัวไหนน่าสนใจมากให้ใส่คำว่า [⭐ น่าซื้อเก็งกำไร] นำหน้า พร้อมเหตุผล\n"
+        )
+    else:
+        instruction = (
+            "คุณเป็นนักวิเคราะห์หุ้น ช่วยวิเคราะห์หุ้น 'ขาขึ้นตึงตัว/น่าขายทำกำไร' ด้านล่างเป็นภาษาไทย:\n"
+            "1. แปลและสรุปข่าวล่าสุดสั้นๆ (1-2 บรรทัด)\n"
+            "2. ประเมินว่าควรแบ่งขายทำกำไรหรือถือต่อ (ดู RSI ที่สูงและใกล้จุดสูงสุด) "
+            "ตัวไหนควรระวังย่อตัวให้ใส่คำว่า [💰 น่าแบ่งขาย] นำหน้า พร้อมเหตุผล\n"
+        )
+
     prompt = (
-        "คุณเป็นนักวิเคราะห์หุ้นเมกา ช่วยทำ 2 อย่างนี้เป็นภาษาไทยสำหรับหุ้นแต่ละตัวด้านล่าง:\n"
-        "1. แปลและสรุปข่าวล่าสุดเป็นภาษาไทยสั้นๆ (1-2 บรรทัด)\n"
-        "2. ประเมินว่าน่าซื้อเก็งกำไรระยะสั้น/เก็บของถูกหรือไม่ ถ้าตัวไหนน่าสนใจมากให้ใส่คำว่า [⭐ น่าเก็งกำไร] นำหน้า พร้อมบอกเหตุผลสั้นๆ\n\n"
-        "ตอบกลับโดยขึ้นต้นแต่ละตัวด้วยรูปแบบ `SYMBOL | ข้อความสรุป` เท่านั้น (1 บรรทัดต่อ 1 หุ้น)\n\n"
+        instruction
+        + "ตอบกลับโดยขึ้นต้นแต่ละตัวด้วยรูปแบบ `SYMBOL | ข้อความสรุป` เท่านั้น (1 บรรทัดต่อ 1 หุ้น)\n\n"
         + "\n\n".join(sections)
     )
 
     last_err = "เรียก Gemini ไม่สำเร็จ"
-    for model_name in models[:5]:  # ลองสลับโมเดลสูงสุด 5 ตัวหากตัวแรกไม่ว่าง (503/429)
+    for model_name in models[:5]:
         url = f"https://generativelanguage.googleapis.com/v1beta/{model_name}:generateContent?key={GEMINI_API_KEY}"
         payload = {"contents": [{"parts": [{"text": prompt}]}]}
 
@@ -131,7 +184,7 @@ def analyze_batch_with_gemini(items: list[dict]) -> tuple[dict[str, dict], str]:
                     sym, desc = line.split(sep, 1)
                     sym = sym.strip().strip("*`[]-• ")
                     if sym in {it["symbol"] for it in items}:
-                        is_pick = "⭐" in desc or "น่าเก็งกำไร" in desc
+                        is_pick = any(tag in desc for tag in ("⭐", "น่าซื้อ", "💰", "น่าแบ่งขาย"))
                         results[sym] = {"summary": desc.strip(), "is_pick": is_pick}
             return results, ""
         except Exception:
@@ -141,59 +194,33 @@ def analyze_batch_with_gemini(items: list[dict]) -> tuple[dict[str, dict], str]:
     return {}, last_err
 
 
-def send_discord_alert(alerts: list[dict], total_scanned: int) -> None:
-    """ส่งข้อความแจ้งเตือนเข้า Discord"""
+def post_discord(content: str, embeds: list[dict] | None = None) -> None:
+    """ส่งข้อความเข้า Discord"""
     if not DISCORD_WEBHOOK_URL:
-        print("ไม่พบ DISCORD_WEBHOOK_URL")
+        print(content)
         return
-
-    bkk_time = datetime.now(timezone(timedelta(hours=7))).strftime("%d/%m/%Y %H:%M น.")
-
-    if not alerts:
-        msg = f"✅ สแกนหุ้น {total_scanned} ตัวแล้ว ({bkk_time}) — ยังไม่พบตัวที่เข้าเกณฑ์"
-        print(msg)
-        requests.post(DISCORD_WEBHOOK_URL, json={"username": "US Stock AI Screener", "content": msg}, timeout=15)
-        return
-
-    embeds = []
-    for item in alerts[:10]:
-        title_prefix = "⭐ [น่าเก็งกำไร] " if item.get("is_pick") else "📉 "
-        color = 3066993 if item.get("is_pick") else 15105570  # สีเขียวสำหรับตัวเด่น, สีส้มสำหรับตัวทั่วไป
-        embeds.append({
-            "title": f"{title_prefix}{item['symbol']} เข้าเกณฑ์ของดีราคาถูก!",
-            "color": color,
-            "fields": [
-                {"name": "ราคาปัจจุบัน", "value": f"${item['price']:,.2f}", "inline": True},
-                {"name": "จากจุดสูงสุด 1 ปี", "value": f"{item['drawdown']:.2f}%", "inline": True},
-                {"name": "RSI (14)", "value": f"{item['rsi']:.1f}", "inline": True},
-                {"name": "🤖 AI แปลข่าว & วิเคราะห์", "value": item["ai_summary"][:1000], "inline": False},
-            ],
-            "footer": {"text": f"สแกนจาก {total_scanned} ตัว • {bkk_time}"}
-        })
-
-    payload = {
-        "username": "US Stock AI Screener",
-        "content": f"🔍 **สแกน S&P 500 + NASDAQ 100 ({total_scanned} ตัว) พบตัวน่าสนใจ {len(alerts)} รายการ**",
-        "embeds": embeds
-    }
-
+    payload = {"username": "US Stock AI Screener", "content": content}
+    if embeds:
+        payload["embeds"] = embeds[:10]
     resp = requests.post(DISCORD_WEBHOOK_URL, json=payload, timeout=15)
     resp.raise_for_status()
-    print(f"ส่งแจ้งเตือนเข้า Discord สำเร็จ ({len(alerts)} รายการ)")
 
 
 def main():
     tickers = get_all_tickers()
     print(f"กำลังสแกนหุ้นทั้งหมด {len(tickers)} ตัว...")
+    bkk_time = datetime.now(timezone(timedelta(hours=7))).strftime("%d/%m/%Y %H:%M น.")
 
     data = yf.download(tickers, period="1y", group_by="ticker", threads=True, progress=False)
-    candidates = []
+    buy_candidates = []
+    sell_candidates = []
+    portfolio_alerts = []
 
     for symbol in tickers:
         try:
             df = data[symbol] if len(tickers) > 1 else data
-            df = df.dropna(subset=["Close", "High"])
-            if df.empty or len(df) < 20:
+            df = df.dropna(subset=["Close", "High", "Volume"])
+            if df.empty or len(df) < 30:
                 continue
 
             current_price = float(df["Close"].iloc[-1])
@@ -201,47 +228,125 @@ def main():
             drawdown = ((current_price - high_52w) / high_52w) * 100.0
             rsi = calculate_rsi(df["Close"])
 
-            if drawdown <= DRAWDOWN_THRESHOLD and rsi <= RSI_THRESHOLD:
-                candidates.append({
+            # คำนวณ SMA 200 (ถ้าข้อมูลไม่ถึง 200 วัน ใช้เท่าที่มี)
+            sma_window = min(200, len(df))
+            sma200 = float(df["Close"].rolling(window=sma_window).mean().iloc[-1])
+            sma200_pct = ((current_price - sma200) / sma200) * 100.0
+
+            # คำนวณ Volume Spike เทียบค่าเฉลี่ย 20 วัน
+            avg_vol = float(df["Volume"].rolling(window=20).mean().iloc[-1])
+            cur_vol = float(df["Volume"].iloc[-1])
+            vol_ratio = (cur_vol / avg_vol) if avg_vol > 0 else 1.0
+
+            # 1. เช็คพอร์ตส่วนตัว
+            if symbol in MY_PORTFOLIO:
+                cfg = MY_PORTFOLIO[symbol]
+                pnl_pct = ((current_price - cfg["cost"]) / cfg["cost"]) * 100.0
+                if pnl_pct >= cfg["tp_pct"]:
+                    portfolio_alerts.append(f"💰 **{symbol}** กำไร **+{pnl_pct:.1f}%** (ราคา ${current_price:,.2f} / ทุน ${cfg['cost']:,.2f}) — ถึงเป้า Take Profit แล้ว!")
+                elif pnl_pct <= cfg["sl_pct"]:
+                    portfolio_alerts.append(f"🚨 **{symbol}** ขาดทุน **{pnl_pct:.1f}%** (ราคา ${current_price:,.2f} / ทุน ${cfg['cost']:,.2f}) — หลุดจุด Stop Loss!")
+
+            # 2. คัดหุ้นฝั่ง "น่าซื้อ" (ลงลึก + RSI ต่ำ)
+            if drawdown <= BUY_DRAWDOWN_THRESHOLD and rsi <= BUY_RSI_THRESHOLD:
+                buy_candidates.append({
                     "symbol": symbol,
                     "price": current_price,
                     "drawdown": drawdown,
                     "rsi": rsi,
+                    "sma200_pct": sma200_pct,
+                    "vol_ratio": vol_ratio,
+                })
+
+            # 3. คัดหุ้นฝั่ง "น่าขายทำกำไร" (RSI สูง + ใกล้จุดสูงสุด)
+            if rsi >= SELL_RSI_THRESHOLD and drawdown >= SELL_NEAR_HIGH_PCT:
+                sell_candidates.append({
+                    "symbol": symbol,
+                    "price": current_price,
+                    "drawdown": drawdown,
+                    "rsi": rsi,
+                    "sma200_pct": sma200_pct,
+                    "vol_ratio": vol_ratio,
                 })
         except Exception:
             continue
 
-    # เรียงตาม RSI ต่ำสุด (ขายมากเกินไปสุด) แล้วคัดมาไม่เกิน MAX_ALERTS ตัว
-    candidates.sort(key=lambda x: x["rsi"])
-    top_picks = candidates[:MAX_ALERTS]
+    # ส่งแจ้งเตือนพอร์ตส่วนตัว (ถ้ามี)
+    if portfolio_alerts:
+        post_discord("📌 **แจ้งเตือนพอร์ตส่วนตัว (My Portfolio)**\n" + "\n".join(portfolio_alerts))
 
-    # ดึงข่าวเฉพาะตัวที่ผ่านเกณฑ์
-    for item in top_picks:
-        try:
-            raw_news = yf.Ticker(item["symbol"]).news or []
-            news_titles = []
-            for n in raw_news:
-                title = n.get("title") or n.get("content", {}).get("title")
-                if title:
-                    news_titles.append(title)
-            item["news"] = news_titles
-        except Exception:
-            item["news"] = []
+    # เรียงและคัดตัวเด่น
+    buy_candidates.sort(key=lambda x: x["rsi"])
+    top_buys = buy_candidates[:MAX_BUY_ALERTS]
 
-    if top_picks:
-        ai_results, ai_err = analyze_batch_with_gemini(top_picks)
-        for item in top_picks:
-            res = ai_results.get(item["symbol"])
+    sell_candidates.sort(key=lambda x: x["rsi"], reverse=True)
+    top_sells = sell_candidates[:MAX_SELL_ALERTS]
+
+    # ดึง P/E, Market Cap และข่าวเฉพาะตัวที่ผ่านเกณฑ์
+    enrich_fundamentals_and_news(top_buys)
+    enrich_fundamentals_and_news(top_sells)
+
+    # ส่งฝั่ง "น่าซื้อ"
+    if top_buys:
+        ai_res, ai_err = analyze_batch_with_gemini(top_buys, mode="buy")
+        embeds = []
+        for item in top_buys:
+            res = ai_res.get(item["symbol"])
+            is_pick = res["is_pick"] if res else False
             if res:
-                item["ai_summary"] = res["summary"]
-                item["is_pick"] = res["is_pick"]
+                summary = res["summary"]
             else:
-                fallback_news = "\n".join([f"• {t}" for t in item["news"][:2]]) if item["news"] else "ไม่มีข่าวล่าสุด"
-                err_note = f"⚠️ ({ai_err})\n" if ai_err else ""
-                item["ai_summary"] = f"{err_note}📰 ข่าวล่าสุด:\n{fallback_news}"
-                item["is_pick"] = False
+                fallback = "\n".join([f"• {t}" for t in item["news"][:2]]) if item["news"] else "ไม่มีข่าวล่าสุด"
+                summary = f"{f'⚠️ ({ai_err})' + chr(10) if ai_err else ''}📰 ข่าวล่าสุด:\n{fallback}"
 
-    send_discord_alert(top_picks, len(tickers))
+            vol_tag = f"🔥 {item['vol_ratio']:.1f}x" if item["vol_ratio"] >= 1.8 else f"{item['vol_ratio']:.1f}x"
+            pe_str = f"{item['pe']:.1f}" if item.get("pe") else "N/A"
+            mcap_str = format_market_cap(item.get("mcap"))
+
+            embeds.append({
+                "title": f"{'⭐ [น่าซื้อเก็งกำไร] ' if is_pick else '📉 '}{item['symbol']} — ของดีราคาถูก",
+                "color": 3066993 if is_pick else 15105570,
+                "fields": [
+                    {"name": "ราคาปัจจุบัน", "value": f"${item['price']:,.2f}", "inline": True},
+                    {"name": "จาก High 1 ปี", "value": f"{item['drawdown']:.2f}%", "inline": True},
+                    {"name": "RSI (14)", "value": f"{item['rsi']:.1f}", "inline": True},
+                    {"name": "เทียบ SMA200", "value": f"{item['sma200_pct']:+.1f}%", "inline": True},
+                    {"name": "วอลุ่ม", "value": vol_tag, "inline": True},
+                    {"name": "P/E | M.Cap", "value": f"{pe_str} | {mcap_str}", "inline": True},
+                    {"name": "🤖 AI แปลข่าว & วิเคราะห์", "value": summary[:1000], "inline": False},
+                ],
+                "footer": {"text": f"สแกนจาก {len(tickers)} ตัว • {bkk_time}"}
+            })
+        post_discord(f"🟢 **ฝั่งน่าซื้อ: พบ {len(top_buys)} ตัวลงลึกน่าจับตา**", embeds)
+
+    # ส่งฝั่ง "น่าขายทำกำไร"
+    if top_sells:
+        ai_res, ai_err = analyze_batch_with_gemini(top_sells, mode="sell")
+        embeds = []
+        for item in top_sells:
+            res = ai_res.get(item["symbol"])
+            is_pick = res["is_pick"] if res else False
+            if res:
+                summary = res["summary"]
+            else:
+                fallback = "\n".join([f"• {t}" for t in item["news"][:2]]) if item["news"] else "ไม่มีข่าวล่าสุด"
+                summary = f"{f'⚠️ ({ai_err})' + chr(10) if ai_err else ''}📰 ข่าวล่าสุด:\n{fallback}"
+
+            embeds.append({
+                "title": f"{'💰 [น่าแบ่งขาย] ' if is_pick else '📈 '}{item['symbol']} — โซนทำกำไร (Overbought)",
+                "color": 10181046 if is_pick else 15844367,
+                "fields": [
+                    {"name": "ราคาปัจจุบัน", "value": f"${item['price']:,.2f}", "inline": True},
+                    {"name": "จาก High 1 ปี", "value": f"{item['drawdown']:.2f}%", "inline": True},
+                    {"name": "RSI (14)", "value": f"{item['rsi']:.1f}", "inline": True},
+                    {"name": "🤖 AI แปลข่าว & วิเคราะห์", "value": summary[:1000], "inline": False},
+                ],
+                "footer": {"text": f"สแกนจาก {len(tickers)} ตัว • {bkk_time}"}
+            })
+        post_discord(f"🟣 **ฝั่งน่าขายทำกำไร: พบ {len(top_sells)} ตัวขึ้นแรงตึงตัว (RSI ≥ 70)**", embeds)
+
+    if not top_buys and not top_sells and not portfolio_alerts:
+        post_discord(f"✅ สแกนหุ้น {len(tickers)} ตัวแล้ว ({bkk_time}) — ยังไม่พบตัวที่เข้าเกณฑ์ซื้อหรือขาย")
 
 
 if __name__ == "__main__":
