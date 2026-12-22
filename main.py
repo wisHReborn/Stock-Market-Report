@@ -299,6 +299,14 @@ def main():
     enrich_fundamentals_and_news(top_buys)
     enrich_fundamentals_and_news(top_sells)
 
+    # ตัดหุ้นรายตัวที่ขาดทุน (P/E <= 0 หรือไม่มีกำไร) ออกจากฝั่งน่าซื้อ (ยกเว้นดัชนี/ETF/คริปโต)
+    etf_or_index = {"VOO", "QQQ", "DIA", "IWM", "SCHD", "SMH", "SOXX", "XLE", "XLF", "GLD"}
+    top_buys = [
+        item for item in top_buys
+        if item["symbol"].startswith("^") or "-USD" in item["symbol"] or item["symbol"] in etf_or_index
+        or (item.get("pe") is not None and item["pe"] > 0)
+    ]
+
     # ส่งฝั่ง "น่าซื้อ"
     if top_buys:
         ai_res, ai_err = analyze_batch_with_gemini(top_buys, mode="buy")
