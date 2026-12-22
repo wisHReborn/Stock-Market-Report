@@ -53,9 +53,11 @@ def get_available_gemini_model() -> str | None:
             m["name"] for m in models
             if "generateContent" in m.get("supportedGenerationMethods", [])
         ]
-        # เลือกโมเดลตระกูล flash ก่อน ถ้าไม่มีค่อยเอาตัวแรกที่ใช้ได้
+        # เลือกโมเดลตระกูล flash สำหรับข้อความ (หลีกเลี่ยงโมเดลเฉพาะทาง เช่น image, tts, audio)
+        excluded = ("image", "tts", "audio", "robotics", "computer")
         for c in candidates:
-            if "flash" in c.lower():
+            name_lower = c.lower()
+            if "flash" in name_lower and not any(ex in name_lower for ex in excluded):
                 return c
         return candidates[0] if candidates else None
     except Exception:
@@ -97,6 +99,7 @@ def analyze_with_gemini(symbol: str, name: str, price: float, drawdown: float, r
         data = resp.json()
         return data["candidates"][0]["content"]["parts"][0]["text"].strip()
     except Exception:
+        print(f"Gemini Error ({model_name}): {getattr(resp, 'status_code', '')} {getattr(resp, 'text', '')}")
         return f"⚠️ เรียก Gemini AI ไม่สำเร็จ (HTTP {getattr(resp, 'status_code', 'Error')})"
 
 
