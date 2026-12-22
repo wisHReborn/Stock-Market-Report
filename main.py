@@ -70,14 +70,16 @@ def get_available_gemini_model() -> str | None:
         return None
 
 
-def analyze_batch_with_gemini(items: list[dict]) -> dict[str, dict]:
+def analyze_batch_with_gemini(items: list[dict]) -> tuple[dict[str, dict], str]:
     """ส่งข้อมูลหุ้นที่เข้าเกณฑ์ทั้งหมดให้ Gemini AI แปลข่าว วิเคราะห์ และคัดตัวน่าเก็งกำไร"""
-    if not GEMINI_API_KEY or not items:
-        return {}
+    if not GEMINI_API_KEY:
+        return {}, "ยังไม่ได้ตั้งค่า GEMINI_API_KEY"
+    if not items:
+        return {}, ""
 
     model_name = get_available_gemini_model()
     if not model_name:
-        return {}
+        return {}, "ไม่พบโมเดล Gemini ที่ใช้งานได้"
 
     sections = []
     for item in items:
@@ -119,13 +121,14 @@ def analyze_batch_with_gemini(items: list[dict]) -> dict[str, dict]:
                     if sym in {it["symbol"] for it in items}:
                         is_pick = "⭐" in desc or "น่าเก็งกำไร" in desc
                         results[sym] = {"summary": desc.strip(), "is_pick": is_pick}
-            return results
+            return results, ""
         except Exception:
             if attempt == 2:
-                print(f"Gemini Error ({model_name}): {getattr(resp, 'status_code', '')} {getattr(resp, 'text', '')}")
-                return {}
+                err_code = getattr(resp, "status_code", "Error")
+                print(f"Gemini Error ({model_name}): {err_code} {getattr(resp, 'text', '')}")
+                return {}, f"Gemini ไม่ว่างชั่วคราว (HTTP {err_code})"
             time.sleep(5)
-    return {}
+    return {}, "เรียก Gemini ไม่สำเร็จ"
 
 
 def send_discord_alert(alerts: list[dict], total_scanned: int) -> None:
@@ -216,7 +219,7 @@ def main():
             item["news"] = []
 
     if top_picks:
-        ai_results = analyze_batch_with_gemini(top_picks)
+        ai_results, ai_err = analyze_batch_with_gemini(top_picks)
         for item in top_picks:
             res = ai_results.get(item["symbol"])
             if res:
@@ -224,7 +227,8 @@ def main():
                 item["is_pick"] = res["is_pick"]
             else:
                 fallback_news = "\n".join([f"• {t}" for t in item["news"][:2]]) if item["news"] else "ไม่มีข่าวล่าสุด"
-                item["ai_summary"] = f"📰 ข่าวล่าสุด:\n{fallback_news}"
+                err_note = f"⚠️ ({ai_err})\n" if ai_err else ""
+                item["ai_summary"] = f"{err_note}📰 ข่าวล่าสุด:\n{fallback_news}"
                 item["is_pick"] = False
 
     send_discord_alert(top_picks, len(tickers))
