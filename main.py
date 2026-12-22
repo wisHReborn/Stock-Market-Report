@@ -5,6 +5,7 @@ import requests
 import pandas as pd
 import yfinance as yf
 from datetime import datetime, timezone, timedelta
+from urllib.parse import urlparse
 
 # ==========================================
 # 1. โหลดพอร์ตส่วนตัวจากไฟล์ portfolio.json
@@ -89,6 +90,9 @@ def enrich_fundamentals_and_news(items: list[dict]) -> None:
             info = t.info or {}
             item["pe"] = info.get("trailingPE") or info.get("forwardPE")
             item["mcap"] = info.get("marketCap")
+            website = info.get("website", "")
+            domain = urlparse(website).netloc if website else ""
+            item["logo_url"] = f"https://www.google.com/s2/favicons?domain={domain}&sz=64" if domain else None
 
             raw_news = t.news or []
             news_titles = []
@@ -309,7 +313,7 @@ def main():
             pe_str = f"{item['pe']:.1f}" if item.get("pe") else "N/A"
             mcap_str = format_market_cap(item.get("mcap"))
 
-            embeds.append({
+            embed = {
                 "title": f"{'⭐ [น่าซื้อเก็งกำไร] ' if is_pick else '📉 '}{item['symbol']} — ของดีราคาถูก",
                 "color": 3066993 if is_pick else 15105570,
                 "fields": [
@@ -322,7 +326,10 @@ def main():
                     {"name": "🤖 AI แปลข่าว & วิเคราะห์", "value": summary[:1000], "inline": False},
                 ],
                 "footer": {"text": f"สแกนจาก {len(tickers)} ตัว • {bkk_time}"}
-            })
+            }
+            if item.get("logo_url"):
+                embed["thumbnail"] = {"url": item["logo_url"]}
+            embeds.append(embed)
         post_discord(f"🟢 **ฝั่งน่าซื้อ: พบ {len(top_buys)} ตัวลงลึกน่าจับตา**", embeds)
 
     # ส่งฝั่ง "น่าขายทำกำไร"
@@ -338,7 +345,7 @@ def main():
                 fallback = "\n".join([f"• {t}" for t in item["news"][:2]]) if item["news"] else "ไม่มีข่าวล่าสุด"
                 summary = f"{f'⚠️ ({ai_err})' + chr(10) if ai_err else ''}📰 ข่าวล่าสุด:\n{fallback}"
 
-            embeds.append({
+            embed = {
                 "title": f"{'💰 [น่าแบ่งขาย] ' if is_pick else '📈 '}{item['symbol']} — โซนทำกำไร (Overbought)",
                 "color": 10181046 if is_pick else 15844367,
                 "fields": [
@@ -348,7 +355,10 @@ def main():
                     {"name": "🤖 AI แปลข่าว & วิเคราะห์", "value": summary[:1000], "inline": False},
                 ],
                 "footer": {"text": f"สแกนจาก {len(tickers)} ตัว • {bkk_time}"}
-            })
+            }
+            if item.get("logo_url"):
+                embed["thumbnail"] = {"url": item["logo_url"]}
+            embeds.append(embed)
         post_discord(f"🟣 **ฝั่งน่าขายทำกำไร: พบ {len(top_sells)} ตัวขึ้นแรงตึงตัว (RSI ≥ 70)**", embeds)
 
     if not top_buys and not top_sells and not portfolio_alerts:
