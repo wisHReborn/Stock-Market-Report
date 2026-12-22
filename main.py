@@ -62,18 +62,23 @@ def analyze_with_gemini(symbol: str, name: str, price: float, drawdown: float, r
 2. เป็นการลงระยะสั้นตามตลาด หรือมีประเด็นพื้นฐานเฉพาะตัว
 (ตอบแบบกระชับ อ่านง่าย ไม่ต้องมีคำเตือนทางกฎหมาย)"""
 
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={GEMINI_API_KEY}"
-    payload = {
-        "contents": [{"parts": [{"text": prompt}]}]
-    }
+    for model in ("gemini-2.0-flash", "gemini-2.5-flash", "gemini-1.5-flash"):
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={GEMINI_API_KEY}"
+        payload = {
+            "contents": [{"parts": [{"text": prompt}]}]
+        }
 
-    try:
-        resp = requests.post(url, json=payload, timeout=20)
-        resp.raise_for_status()
-        data = resp.json()
-        return data["candidates"][0]["content"]["parts"][0]["text"].strip()
-    except Exception as e:
-        return f"⚠️ เรียก Gemini AI ไม่สำเร็จ: {e}"
+        try:
+            resp = requests.post(url, json=payload, timeout=20)
+            if resp.status_code == 404:
+                continue
+            resp.raise_for_status()
+            data = resp.json()
+            return data["candidates"][0]["content"]["parts"][0]["text"].strip()
+        except Exception as e:
+            return f"⚠️ เรียก Gemini AI ไม่สำเร็จ (HTTP {getattr(resp, 'status_code', 'Error')})"
+
+    return "⚠️ ไม่พบโมเดล Gemini ที่ใช้งานได้ (404)"
 
 
 def send_discord_alert(alerts: list[dict]) -> None:
