@@ -42,6 +42,26 @@ def calculate_rsi(series: pd.Series, period: int = 14) -> float:
     return float(rsi.iloc[-1])
 
 
+def get_available_gemini_model() -> str | None:
+    """ดึงรายชื่อโมเดล Gemini ที่ใช้งานได้จริงจาก API Key"""
+    url = f"https://generativelanguage.googleapis.com/v1beta/models?key={GEMINI_API_KEY}"
+    try:
+        resp = requests.get(url, timeout=15)
+        resp.raise_for_status()
+        models = resp.json().get("models", [])
+        candidates = [
+            m["name"] for m in models
+            if "generateContent" in m.get("supportedGenerationMethods", [])
+        ]
+        # เลือกโมเดลตระกูล flash ก่อน ถ้าไม่มีค่อยเอาตัวแรกที่ใช้ได้
+        for c in candidates:
+            if "flash" in c.lower():
+                return c
+        return candidates[0] if candidates else None
+    except Exception:
+        return None
+
+
 def analyze_with_gemini(symbol: str, name: str, price: float, drawdown: float, rsi: float, news_titles: list[str]) -> str:
     """ส่งข้อมูลและข่าวให้ Gemini AI สรุปสาเหตุเป็นภาษาไทย"""
     if not GEMINI_API_KEY:
@@ -62,23 +82,22 @@ def analyze_with_gemini(symbol: str, name: str, price: float, drawdown: float, r
 2. เป็นการลงระยะสั้นตามตลาด หรือมีประเด็นพื้นฐานเฉพาะตัว
 (ตอบแบบกระชับ อ่านง่าย ไม่ต้องมีคำเตือนทางกฎหมาย)"""
 
-    for model in ("gemini-2.0-flash", "gemini-2.5-flash", "gemini-1.5-flash"):
-        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={GEMINI_API_KEY}"
-        payload = {
-            "contents": [{"parts": [{"text": prompt}]}]
-        }
+    model_name = get_available_gemini_model()
+    if not model_name:
+        return "⚠️ ไม่พบโมเดล Gemini ที่ใช้งานได้สำหรับ API Key นี้"
 
-        try:
-            resp = requests.post(url, json=payload, timeout=20)
-            if resp.status_code == 404:
-                continue
-            resp.raise_for_status()
-            data = resp.json()
-            return data["candidates"][0]["content"]["parts"][0]["text"].strip()
-        except Exception as e:
-            return f"⚠️ เรียก Gemini AI ไม่สำเร็จ (HTTP {getattr(resp, 'status_code', 'Error')})"
+    url = f"https://generativelanguage.googleapis.com/v1beta/{model_name}:generateContent?key={GEMINI_API_KEY}"
+    payload = {
+        "contents": [{"parts": [{"text": prompt}]}]
+    }
 
-    return "⚠️ ไม่พบโมเดล Gemini ที่ใช้งานได้ (404)"
+    try:
+        resp = requests.post(url, json=payload, timeout=20)
+        resp.raise_for_status()
+        data = resp.json()
+        return data["candidates"][0]["content"]["parts"][0]["text"].strip()
+    except Exception:
+        return f"⚠️ เรียก Gemini AI ไม่สำเร็จ (HTTP {getattr(resp, 'status_code', 'Error')})"
 
 
 def send_discord_alert(alerts: list[dict]) -> None:
