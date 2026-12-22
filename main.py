@@ -175,8 +175,9 @@ def analyze_batch_with_gemini(items: list[dict], mode: str) -> tuple[dict[str, d
         url = f"https://generativelanguage.googleapis.com/v1beta/{model_name}:generateContent?key={GEMINI_API_KEY}"
         payload = {"contents": [{"parts": [{"text": prompt}]}]}
 
+        resp = None
         try:
-            resp = requests.post(url, json=payload, timeout=30)
+            resp = requests.post(url, json=payload, timeout=45)
             if resp.status_code in (400, 404, 429, 503):
                 last_err = f"Gemini ไม่ว่างชั่วคราว (HTTP {resp.status_code})"
                 time.sleep(2)
