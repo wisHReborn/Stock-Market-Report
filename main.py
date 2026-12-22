@@ -214,9 +214,18 @@ def post_discord(content: str, embeds: list[dict] | None = None) -> None:
     payload = {"username": "US Stock AI Screener", "content": content}
     if embeds:
         payload["embeds"] = embeds[:10]
-    resp = requests.post(DISCORD_WEBHOOK_URL, json=payload, timeout=15)
-    resp.raise_for_status()
-    time.sleep(1)
+
+    for attempt in range(3):
+        resp = requests.post(DISCORD_WEBHOOK_URL, json=payload, timeout=15)
+        if resp.status_code == 429:
+            wait = float(resp.json().get("retry_after", 3))
+            time.sleep(wait + 0.5)
+            continue
+        if not resp.ok:
+            print(f"Discord Error {resp.status_code}: {resp.text}")
+        resp.raise_for_status()
+        time.sleep(1.5)
+        return
 
 
 def main():
