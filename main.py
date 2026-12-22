@@ -9,7 +9,7 @@ from datetime import datetime, timezone, timedelta
 # ตั้งค่าเกณฑ์คัดกรอง "ของดีราคาถูก"
 # ==========================================
 DRAWDOWN_THRESHOLD = -15.0  # ลดลงจากจุดสูงสุดรอบ 1 ปี เกิน 15%
-RSI_THRESHOLD = 35.0        # ค่า RSI (14 วัน) ต่ำกว่า 35
+RSI_THRESHOLD = 42.0        # ค่า RSI (14 วัน) ต่ำกว่า 42
 MAX_ALERTS = 8              # คัดตัวที่โดดเด่นสุดไม่เกิน 8 ตัวต่อรอบ (กัน Discord ล้น)
 
 DISCORD_WEBHOOK_URL = os.environ.get("DISCORD_WEBHOOK_URL", "").strip()
@@ -142,7 +142,9 @@ def send_discord_alert(alerts: list[dict], total_scanned: int) -> None:
     bkk_time = datetime.now(timezone(timedelta(hours=7))).strftime("%d/%m/%Y %H:%M น.")
 
     if not alerts:
-        print(f"[{bkk_time}] สแกน {total_scanned} ตัวแล้ว ยังไม่พบหุ้นที่เข้าเกณฑ์")
+        msg = f"✅ สแกนหุ้น {total_scanned} ตัวแล้ว ({bkk_time}) — ยังไม่พบตัวที่เข้าเกณฑ์"
+        print(msg)
+        requests.post(DISCORD_WEBHOOK_URL, json={"username": "US Stock AI Screener", "content": msg}, timeout=15)
         return
 
     embeds = []
