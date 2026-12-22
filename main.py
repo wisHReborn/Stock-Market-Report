@@ -16,14 +16,23 @@ DISCORD_WEBHOOK_URL = os.environ.get("DISCORD_WEBHOOK_URL", "").strip()
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
 
 
-def get_sp500_and_nasdaq100() -> list[str]:
-    """ดึงรายชื่อหุ้นทั้งหมดใน S&P 500 และ NASDAQ 100"""
+def get_all_tickers() -> list[str]:
+    """ดึงรายชื่อหุ้น S&P 500, NASDAQ, ETFs, หุ้นไทย SET, ฮ่องกง และคริปโต"""
     tickers = {
-        "^GSPC", "VOO", "QQQ", "SCHD", "SMH",
+        # ดัชนี & ETFs สหรัฐฯ
+        "^GSPC", "VOO", "QQQ", "SCHD", "SMH", "SOXX", "XLE", "XLF", "GLD",
+        # หุ้นเด่น NASDAQ / US
         "AAPL", "MSFT", "NVDA", "GOOGL", "AMZN", "META", "TSLA", "AVGO", "COST", "NFLX", "AMD", "PLTR",
+        # หุ้นไทย (SET)
+        "PTT.BK", "AOT.BK", "DELTA.BK", "ADVANC.BK", "BDMS.BK", "CPALL.BK",
+        "SCB.BK", "KBANK.BK", "BBL.BK", "GULF.BK", "PTTEP.BK", "TRUE.BK",
+        # หุ้นฮ่องกง / จีน
+        "0700.HK", "9988.HK", "3690.HK", "1810.HK",
+        # คริปโต
+        "BTC-USD", "ETH-USD", "SOL-USD", "BNB-USD", "XRP-USD",
     }
 
-    # ดึงรายชื่อ S&P 500 ทั้งหมดจาก GitHub Datasets (เสถียรกว่า Wikipedia)
+    # ดึงรายชื่อ S&P 500 ทั้งหมดจาก GitHub Datasets
     try:
         df_sp = pd.read_csv("https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv")
         for sym in df_sp["Symbol"].tolist():
@@ -173,7 +182,7 @@ def send_discord_alert(alerts: list[dict], total_scanned: int) -> None:
 
 
 def main():
-    tickers = get_sp500_and_nasdaq100()
+    tickers = get_all_tickers()
     print(f"กำลังสแกนหุ้นทั้งหมด {len(tickers)} ตัว...")
 
     data = yf.download(tickers, period="1y", group_by="ticker", threads=True, progress=False)
