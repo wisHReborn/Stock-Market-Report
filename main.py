@@ -330,7 +330,12 @@ def main():
             if item.get("logo_url"):
                 embed["thumbnail"] = {"url": item["logo_url"]}
             embeds.append(embed)
-        post_discord(f"🟢 **ฝั่งน่าซื้อ: พบ {len(top_buys)} ตัวลงลึกน่าจับตา**", embeds)
+        post_discord(f"🟢 **ฝั่งน่าซื้อ: พบ {len(buy_candidates)} ตัวลงลึกน่าจับตา (คัด Top {len(top_buys)} มาวิเคราะห์)**", embeds)
+
+        extra_buys = buy_candidates[MAX_BUY_ALERTS:25]
+        if extra_buys:
+            lines = [f"• **{x['symbol']}** | ${x['price']:,.2f} | จาก High {x['drawdown']:.1f}% | RSI {x['rsi']:.1f}" for x in extra_buys]
+            post_discord(f"📋 **รายชื่อน่าซื้อเพิ่มเติม (อันดับ {MAX_BUY_ALERTS + 1}–{MAX_BUY_ALERTS + len(extra_buys)}):**\n" + "\n".join(lines))
 
     # ส่งฝั่ง "น่าขายทำกำไร"
     if top_sells:
@@ -359,7 +364,12 @@ def main():
             if item.get("logo_url"):
                 embed["thumbnail"] = {"url": item["logo_url"]}
             embeds.append(embed)
-        post_discord(f"🟣 **ฝั่งน่าขายทำกำไร: พบ {len(top_sells)} ตัวขึ้นแรงตึงตัว (RSI ≥ 70)**", embeds)
+        post_discord(f"🟣 **ฝั่งน่าขายทำกำไร: พบ {len(sell_candidates)} ตัวขึ้นแรงตึงตัว (คัด Top {len(top_sells)} มาวิเคราะห์)**", embeds)
+
+        extra_sells = sell_candidates[MAX_SELL_ALERTS:20]
+        if extra_sells:
+            lines = [f"• **{x['symbol']}** | ${x['price']:,.2f} | จาก High {x['drawdown']:.1f}% | RSI {x['rsi']:.1f}" for x in extra_sells]
+            post_discord(f"📋 **รายชื่อโซนทำกำไรเพิ่มเติม (อันดับ {MAX_SELL_ALERTS + 1}–{MAX_SELL_ALERTS + len(extra_sells)}):**\n" + "\n".join(lines))
 
     if not top_buys and not top_sells and not portfolio_alerts:
         post_discord(f"✅ สแกนหุ้น {len(tickers)} ตัวแล้ว ({bkk_time}) — ยังไม่พบตัวที่เข้าเกณฑ์ซื้อหรือขาย")
