@@ -1,4 +1,5 @@
 import os
+import json
 import time
 import requests
 import pandas as pd
@@ -6,13 +7,18 @@ import yfinance as yf
 from datetime import datetime, timezone, timedelta
 
 # ==========================================
-# 1. ตั้งค่าพอร์ตส่วนตัว (ใส่หุ้นที่ถืออยู่จริงได้ตรงนี้)
+# 1. โหลดพอร์ตส่วนตัวจากไฟล์ portfolio.json
 # ==========================================
-MY_PORTFOLIO = {
-    # ตัวอย่างวิธีใส่: เอาเครื่องหมาย # ออกแล้วแก้ชื่อหุ้น/ต้นทุนได้เลย
-    # "NVDA": {"cost": 135.0, "tp_pct": 15.0, "sl_pct": -7.0},
-    # "AAPL": {"cost": 220.0, "tp_pct": 12.0, "sl_pct": -5.0},
-}
+def load_portfolio() -> dict:
+    try:
+        with open("portfolio.json", "r", encoding="utf-8") as f:
+            data = json.load(f)
+        # ข้ามคีย์ที่ขึ้นต้นด้วย _ (เช่น _คำแนะนำ หรือ _ตัวอย่าง)
+        return {k: v for k, v in data.items() if not k.startswith("_") and isinstance(v, dict)}
+    except Exception:
+        return {}
+
+MY_PORTFOLIO = load_portfolio()
 
 # ==========================================
 # 2. ตั้งค่าเกณฑ์คัดกรอง "น่าซื้อ" และ "น่าขายทำกำไร"
