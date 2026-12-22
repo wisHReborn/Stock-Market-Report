@@ -19,8 +19,8 @@ GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
 def get_all_tickers() -> list[str]:
     """ดึงรายชื่อหุ้น S&P 500, NASDAQ, ETFs, หุ้นไทย SET, ฮ่องกง และคริปโต"""
     tickers = {
-        # ดัชนี & ETFs สหรัฐฯ
-        "^GSPC", "VOO", "QQQ", "SCHD", "SMH", "SOXX", "XLE", "XLF", "GLD",
+        # ดัชนี & ETFs สหรัฐฯ (รวม S&P 500, NASDAQ, Dow Jones, Russell 2000)
+        "^GSPC", "^DJI", "VOO", "QQQ", "DIA", "IWM", "SCHD", "SMH", "SOXX", "XLE", "XLF", "GLD",
         # หุ้นเด่น NASDAQ / US
         "AAPL", "MSFT", "NVDA", "GOOGL", "AMZN", "META", "TSLA", "AVGO", "COST", "NFLX", "AMD", "PLTR",
         # หุ้นไทย (SET)
@@ -58,25 +58,26 @@ def calculate_rsi(series: pd.Series, period: int = 14) -> float:
     return float(val) if pd.notna(val) else 50.0
 
 
-def get_available_gemini_model() -> str | None:
-    """ดึงรายชื่อโมเดล Gemini สำหรับข้อความที่ใช้งานได้จริง"""
+def get_available_gemini_models() -> list[str]:
+    """ดึงรายชื่อโมเดล Gemini สำหรับข้อความที่ใช้งานได้จริง เรียงตามลำดับความน่าใช้"""
     url = f"https://generativelanguage.googleapis.com/v1beta/models?key={GEMINI_API_KEY}"
     try:
         resp = requests.get(url, timeout=15)
         resp.raise_for_status()
         models = resp.json().get("models", [])
+        excluded = ("image", "tts", "audio", "robotics", "computer", "embedding", "aqa")
         candidates = [
             m["name"] for m in models
             if "generateContent" in m.get("supportedGenerationMethods", [])
+            and not any(ex in m["name"].lower() for ex in excluded)
         ]
-        excluded = ("image", "tts", "audio", "robotics", "computer")
-        for c in candidates:
-            name_lower = c.lower()
-            if "flash" in name_lower and not any(ex in name_lower for ex in excluded):
-                return c
-        return candidates[0] if candidates else None
+        # จัดลำดับ: เอา flash ที่ไม่ใช่ exp/preview ขึ้นก่อน, ตามด้วย flash อื่นๆ, แล้วค่อย pro
+        stable_flash = [c for c in candidates if "flash" in c.lower() and "exp" not in c.lower() and "preview" not in c.lower()]
+        other_flash = [c for c in candidates if "flash" in c.lower() and c not in stable_flash]
+        others = [c for c in candidates if c not in stable_flash and c not in other_flash]
+        return stable_flash + other_flash + others
     except Exception:
-        return None
+        return []
 
 
 def analyze_batch_with_gemini(items: list[dict]) -> tuple[dict[str, dict], str]:
@@ -86,8 +87,8 @@ def analyze_batch_with_gemini(items: list[dict]) -> tuple[dict[str, dict], str]:
     if not items:
         return {}, ""
 
-    model_name = get_available_gemini_model()
-    if not model_name:
+    models = get_available_gemini_models()
+    if not models:
         return {}, "ไม่พบโมเดล Gemini ที่ใช้งานได้"
 
     sections = []
@@ -106,14 +107,16 @@ def analyze_batch_with_gemini(items: list[dict]) -> tuple[dict[str, dict], str]:
         + "\n\n".join(sections)
     )
 
-    url = f"https://generativelanguage.googleapis.com/v1beta/{model_name}:generateContent?key={GEMINI_API_KEY}"
-    payload = {"contents": [{"parts": [{"text": prompt}]}]}
+    last_err = "เรียก Gemini ไม่สำเร็จ"
+    for model_name in models[:5]:  # ลองสลับโมเดลสูงสุด 5 ตัวหากตัวแรกไม่ว่าง (503/429)
+        url = f"https://generativelanguage.googleapis.com/v1beta/{model_name}:generateContent?key={GEMINI_API_KEY}"
+        payload = {"contents": [{"parts": [{"text": prompt}]}]}
 
-    for attempt in range(3):
         try:
             resp = requests.post(url, json=payload, timeout=30)
-            if resp.status_code in (429, 503) and attempt < 2:
-                time.sleep(5)
+            if resp.status_code in (400, 404, 429, 503):
+                last_err = f"Gemini ไม่ว่างชั่วคราว (HTTP {resp.status_code})"
+                time.sleep(2)
                 continue
             resp.raise_for_status()
             text = resp.json()["candidates"][0]["content"]["parts"][0]["text"].strip()
@@ -132,12 +135,10 @@ def analyze_batch_with_gemini(items: list[dict]) -> tuple[dict[str, dict], str]:
                         results[sym] = {"summary": desc.strip(), "is_pick": is_pick}
             return results, ""
         except Exception:
-            if attempt == 2:
-                err_code = getattr(resp, "status_code", "Error")
-                print(f"Gemini Error ({model_name}): {err_code} {getattr(resp, 'text', '')}")
-                return {}, f"Gemini ไม่ว่างชั่วคราว (HTTP {err_code})"
-            time.sleep(5)
-    return {}, "เรียก Gemini ไม่สำเร็จ"
+            last_err = f"Gemini ไม่ว่างชั่วคราว (HTTP {getattr(resp, 'status_code', 'Error')})"
+            time.sleep(2)
+
+    return {}, last_err
 
 
 def send_discord_alert(alerts: list[dict], total_scanned: int) -> None:
