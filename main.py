@@ -110,11 +110,15 @@ def analyze_batch_with_gemini(items: list[dict]) -> dict[str, dict]:
             results = {}
             for line in text.splitlines():
                 line = line.strip()
-                if "|" in line:
-                    sym, desc = line.split("|", 1)
-                    sym = sym.strip().strip("*`[]")
-                    is_pick = "⭐" in desc or "น่าเก็งกำไร" in desc
-                    results[sym] = {"summary": desc.strip(), "is_pick": is_pick}
+                if not line:
+                    continue
+                sep = "|" if "|" in line else (":" if ":" in line else None)
+                if sep:
+                    sym, desc = line.split(sep, 1)
+                    sym = sym.strip().strip("*`[]-• ")
+                    if sym in {it["symbol"] for it in items}:
+                        is_pick = "⭐" in desc or "น่าเก็งกำไร" in desc
+                        results[sym] = {"summary": desc.strip(), "is_pick": is_pick}
             return results
         except Exception:
             if attempt == 2:
