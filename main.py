@@ -209,11 +209,14 @@ def post_discord(content: str, embeds: list[dict] | None = None) -> None:
     if not DISCORD_WEBHOOK_URL:
         print(content)
         return
+    if len(content) > 1950:
+        content = content[:1945] + "\n..."
     payload = {"username": "US Stock AI Screener", "content": content}
     if embeds:
         payload["embeds"] = embeds[:10]
     resp = requests.post(DISCORD_WEBHOOK_URL, json=payload, timeout=15)
     resp.raise_for_status()
+    time.sleep(1)
 
 
 def main():
