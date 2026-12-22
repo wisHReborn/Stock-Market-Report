@@ -1,4 +1,5 @@
 import os
+import time
 import requests
 import pandas as pd
 import yfinance as yf
@@ -93,14 +94,20 @@ def analyze_with_gemini(symbol: str, name: str, price: float, drawdown: float, r
         "contents": [{"parts": [{"text": prompt}]}]
     }
 
-    try:
-        resp = requests.post(url, json=payload, timeout=20)
-        resp.raise_for_status()
-        data = resp.json()
-        return data["candidates"][0]["content"]["parts"][0]["text"].strip()
-    except Exception:
-        print(f"Gemini Error ({model_name}): {getattr(resp, 'status_code', '')} {getattr(resp, 'text', '')}")
-        return f"⚠️ เรียก Gemini AI ไม่สำเร็จ (HTTP {getattr(resp, 'status_code', 'Error')})"
+    for attempt in range(3):
+        try:
+            resp = requests.post(url, json=payload, timeout=20)
+            if resp.status_code in (429, 503) and attempt < 2:
+                time.sleep(3)
+                continue
+            resp.raise_for_status()
+            data = resp.json()
+            return data["candidates"][0]["content"]["parts"][0]["text"].strip()
+        except Exception:
+            if attempt == 2:
+                print(f"Gemini Error ({model_name}): {getattr(resp, 'status_code', '')} {getattr(resp, 'text', '')}")
+                return f"⚠️ เรียก Gemini AI ไม่สำเร็จ (HTTP {getattr(resp, 'status_code', 'Error')})"
+            time.sleep(3)
 
 
 def send_discord_alert(alerts: list[dict]) -> None:
