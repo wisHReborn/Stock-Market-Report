@@ -18,27 +18,18 @@ GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
 
 def get_sp500_and_nasdaq100() -> list[str]:
     """ดึงรายชื่อหุ้นทั้งหมดใน S&P 500 และ NASDAQ 100"""
-    tickers = {"^GSPC", "VOO", "QQQ"}
-    headers = {"User-Agent": "Mozilla/5.0"}
+    tickers = {
+        "^GSPC", "VOO", "QQQ", "SCHD", "SMH",
+        "AAPL", "MSFT", "NVDA", "GOOGL", "AMZN", "META", "TSLA", "AVGO", "COST", "NFLX", "AMD", "PLTR",
+    }
 
+    # ดึงรายชื่อ S&P 500 ทั้งหมดจาก GitHub Datasets (เสถียรกว่า Wikipedia)
     try:
-        sp_resp = requests.get("https://en.wikipedia.org/wiki/List_of_S%26P_500_companies", headers=headers, timeout=15)
-        sp_tables = pd.read_html(sp_resp.text)
-        for sym in sp_tables[0]["Symbol"].tolist():
+        df_sp = pd.read_csv("https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv")
+        for sym in df_sp["Symbol"].tolist():
             tickers.add(str(sym).replace(".", "-"))
     except Exception as e:
         print(f"ดึงรายชื่อ S&P 500 ไม่สำเร็จ: {e}")
-
-    try:
-        nq_resp = requests.get("https://en.wikipedia.org/wiki/Nasdaq-100", headers=headers, timeout=15)
-        nq_tables = pd.read_html(nq_resp.text)
-        for tbl in nq_tables:
-            if "Ticker" in tbl.columns:
-                for sym in tbl["Ticker"].tolist():
-                    tickers.add(str(sym).replace(".", "-"))
-                break
-    except Exception as e:
-        print(f"ดึงรายชื่อ NASDAQ 100 ไม่สำเร็จ: {e}")
 
     return sorted(tickers)
 
