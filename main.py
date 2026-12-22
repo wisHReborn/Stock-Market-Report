@@ -65,49 +65,56 @@ def get_available_gemini_model() -> str | None:
         return None
 
 
-def analyze_with_gemini(symbol: str, name: str, price: float, drawdown: float, rsi: float, news_titles: list[str]) -> str:
-    """ส่งข้อมูลและข่าวให้ Gemini AI สรุปสาเหตุเป็นภาษาไทย"""
-    if not GEMINI_API_KEY:
-        return "⚠️ ยังไม่ได้ตั้งค่า `GEMINI_API_KEY` (ข้ามการวิเคราะห์ข่าวด้วย AI)"
-
-    news_text = "\n".join([f"- {title}" for title in news_titles[:5]]) if news_titles else "ไม่มีข่าวล่าสุด"
-    prompt = f"""คุณเป็นผู้ช่วยวิเคราะห์ข่าวการเงิน
-หุ้น/ดัชนี: {name} ({symbol})
-ราคาปัจจุบัน: {price:.2f} USD
-ลดลงจากจุดสูงสุดรอบ 1 ปี: {drawdown:.2f}%
-ค่า RSI (14 วัน): {rsi:.1f}
-
-ข่าวล่าสุด:
-{news_text}
-
-ช่วยสรุปสั้นๆ เป็นภาษาไทย (ไม่เกิน 3-4 บรรทัด) ว่า:
-1. ช่วงนี้มีข่าวอะไรเด่นที่อาจทำให้ราคาลงหรือน่าจับตา
-2. เป็นการลงระยะสั้นตามตลาด หรือมีประเด็นพื้นฐานเฉพาะตัว
-(ตอบแบบกระชับ อ่านง่าย ไม่ต้องมีคำเตือนทางกฎหมาย)"""
+def analyze_batch_with_gemini(items: list[dict]) -> dict[str, str]:
+    """ส่งข้อมูลหุ้นที่เข้าเกณฑ์ทั้งหมดให้ Gemini AI สรุปในคำขอเดียว (ลดปัญหา Rate Limit 429)"""
+    if not GEMINI_API_KEY or not items:
+        return {}
 
     model_name = get_available_gemini_model()
     if not model_name:
-        return "⚠️ ไม่พบโมเดล Gemini ที่ใช้งานได้สำหรับ API Key นี้"
+        return {}
+
+    sections = []
+    for item in items:
+        news_text = "\n  - ".join(item["news"][:3]) if item["news"] else "ไม่มีข่าวล่าสุด"
+        sections.append(
+            f"[{item['symbol']}] {item['name']} | ราคา ${item['price']:.2f} | ลดลง {item['drawdown']:.2f}% | RSI {item['rsi']:.1f}\n"
+            f"  ข่าวล่าสุด:\n  - {news_text}"
+        )
+
+    prompt = (
+        "คุณเป็นผู้ช่วยวิเคราะห์ข่าวการเงิน สรุปสั้นๆ เป็นภาษาไทยสำหรับแต่ละหุ้นด้านล่าง "
+        "(ตัวละไม่เกิน 2-3 บรรทัด ว่ามีข่าวอะไรเด่น และเป็นการลงระยะสั้นหรือมีประเด็นเฉพาะตัว)\n"
+        "ให้ขึ้นต้นแต่ละตัวด้วยรูปแบบ `SYMBOL: คำอธิบาย` เท่านั้น\n\n"
+        + "\n\n".join(sections)
+    )
 
     url = f"https://generativelanguage.googleapis.com/v1beta/{model_name}:generateContent?key={GEMINI_API_KEY}"
-    payload = {
-        "contents": [{"parts": [{"text": prompt}]}]
-    }
+    payload = {"contents": [{"parts": [{"text": prompt}]}]}
 
     for attempt in range(3):
         try:
-            resp = requests.post(url, json=payload, timeout=20)
+            resp = requests.post(url, json=payload, timeout=30)
             if resp.status_code in (429, 503) and attempt < 2:
-                time.sleep(3)
+                time.sleep(5)
                 continue
             resp.raise_for_status()
-            data = resp.json()
-            return data["candidates"][0]["content"]["parts"][0]["text"].strip()
+            text = resp.json()["candidates"][0]["content"]["parts"][0]["text"].strip()
+
+            summaries = {}
+            for line in text.splitlines():
+                line = line.strip()
+                if ":" in line:
+                    sym, desc = line.split(":", 1)
+                    sym = sym.strip().strip("*`[]")
+                    summaries[sym] = desc.strip()
+            return summaries
         except Exception:
             if attempt == 2:
                 print(f"Gemini Error ({model_name}): {getattr(resp, 'status_code', '')} {getattr(resp, 'text', '')}")
-                return f"⚠️ เรียก Gemini AI ไม่สำเร็จ (HTTP {getattr(resp, 'status_code', 'Error')})"
-            time.sleep(3)
+                return {}
+            time.sleep(5)
+    return {}
 
 
 def send_discord_alert(alerts: list[dict]) -> None:
@@ -178,18 +185,24 @@ def main():
                     if title:
                         news_titles.append(title)
 
-                ai_summary = analyze_with_gemini(symbol, name, current_price, drawdown, rsi, news_titles)
                 alerts.append({
                     "symbol": symbol,
                     "name": name,
                     "price": current_price,
                     "drawdown": drawdown,
                     "rsi": rsi,
-                    "ai_summary": ai_summary,
+                    "news": news_titles,
+                    "ai_summary": "",
                 })
 
         except Exception as e:
             print(f"เกิดข้อผิดพลาดกับ {symbol}: {e}")
+
+    if alerts:
+        summaries = analyze_batch_with_gemini(alerts)
+        for item in alerts:
+            fallback_news = "\n".join([f"• {t}" for t in item["news"][:2]]) if item["news"] else "ไม่มีข่าวล่าสุด"
+            item["ai_summary"] = summaries.get(item["symbol"], f"📰 ข่าวล่าสุด:\n{fallback_news}")
 
     send_discord_alert(alerts)
 
