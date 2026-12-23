@@ -83,13 +83,17 @@ def format_market_cap(mcap: float | None) -> str:
 
 
 def enrich_fundamentals_and_news(items: list[dict]) -> None:
-    """ดึงข้อมูลพื้นฐาน (P/E, Market Cap) และข่าวล่าสุดเฉพาะตัวที่ผ่านเกณฑ์"""
+    """ดึงข้อมูลพื้นฐาน (P/E, Market Cap, ROE, D/E, FCF), โลโก้ และข่าวล่าสุด"""
     for item in items:
         try:
             t = yf.Ticker(item["symbol"])
             info = t.info or {}
             item["pe"] = info.get("trailingPE") or info.get("forwardPE")
             item["mcap"] = info.get("marketCap")
+            item["roe"] = info.get("returnOnEquity")       # เช่น 0.25 = 25%
+            item["de"] = info.get("debtToEquity")          # yfinance คืนค่าเป็น % เช่น 45.0 = 0.45x
+            item["fcf"] = info.get("freeCashflow")
+
             website = info.get("website", "")
             domain = urlparse(website).netloc if website else ""
             item["logo_url"] = f"https://www.google.com/s2/favicons?domain={domain}&sz=64" if domain else None
@@ -104,7 +108,27 @@ def enrich_fundamentals_and_news(items: list[dict]) -> None:
         except Exception:
             item["pe"] = None
             item["mcap"] = None
+            item["roe"] = None
+            item["de"] = None
+            item["fcf"] = None
+            item["logo_url"] = None
             item["news"] = []
+
+
+def calc_buffett_score(item: dict) -> int:
+    """ให้คะแนนความแข็งแกร่งตามเกณฑ์ วอร์เรน บัฟเฟตต์ (เต็ม 5)"""
+    score = 0
+    if item.get("roe") is not None and item["roe"] >= 0.15:
+        score += 1
+    if item.get("de") is not None and item["de"] <= 100:  # D/E <= 1.0x
+        score += 1
+    if item.get("fcf") is not None and item["fcf"] > 0:
+        score += 1
+    if item.get("pe") is not None and 0 < item["pe"] <= 25:
+        score += 1
+    if item.get("drawdown", 0) <= -15.0:
+        score += 1
+    return score
 
 
 def get_available_gemini_models() -> list[str]:
@@ -143,18 +167,20 @@ def analyze_batch_with_gemini(items: list[dict], mode: str) -> tuple[dict[str, d
     for item in items:
         news_text = "\n  - ".join(item["news"][:3]) if item["news"] else "ไม่มีข่าวล่าสุด"
         pe_str = f"{item['pe']:.1f}" if item.get("pe") else "N/A"
+        roe_str = f"{item['roe'] * 100:.1f}%" if item.get("roe") is not None else "N/A"
+        de_str = f"{item['de'] / 100:.2f}x" if item.get("de") is not None else "N/A"
         sections.append(
             f"[{item['symbol']}] ราคา ${item['price']:.2f} | จาก High {item['drawdown']:.2f}% | RSI {item['rsi']:.1f} | "
-            f"ห่าง SMA200 {item['sma200_pct']:+.1f}% | Vol {item['vol_ratio']:.1f}x | P/E {pe_str}\n"
+            f"ห่าง SMA200 {item['sma200_pct']:+.1f}% | P/E {pe_str} | ROE {roe_str} | D/E {de_str}\n"
             f"  ข่าวล่าสุด:\n  - {news_text}"
         )
 
     if mode == "buy":
         instruction = (
-            "คุณเป็นนักวิเคราะห์หุ้น ช่วยวิเคราะห์หุ้น 'ของดีราคาถูก' ด้านล่างเป็นภาษาไทย:\n"
+            "คุณคือ 'วอร์เรน บัฟเฟตต์ (Warren Buffett)' ช่วยวิเคราะห์หุ้นราคาถูกด้านล่างเป็นภาษาไทย:\n"
             "1. แปลและสรุปข่าวล่าสุดสั้นๆ (1-2 บรรทัด)\n"
-            "2. ประเมินความน่าซื้อเก็งกำไร/เก็บของถูก (ดูแนวรับ SMA200, วอลุ่ม, และ P/E ประกอบ) "
-            "ตัวไหนน่าสนใจมากให้ใส่คำว่า [⭐ น่าซื้อเก็งกำไร] นำหน้า พร้อมเหตุผล\n"
+            "2. ประเมินความได้เปรียบคู่แข่ง (Economic Moat) และดูว่าข่าวร้ายที่ทำให้ราคาตกเป็นแค่ 'ปัญหาชั่วคราว (น่าซื้อ)' หรือ 'พื้นฐานพัง'\n"
+            "ตัวไหนเข้าตำราของดีราคาถูกที่สุด ให้ใส่คำว่า [💎 ปู่วอร์เรนแนะนำ] นำหน้า พร้อมเหตุผลสั้นๆ\n"
         )
     else:
         instruction = (
@@ -195,7 +221,7 @@ def analyze_batch_with_gemini(items: list[dict], mode: str) -> tuple[dict[str, d
                     sym, desc = line.split(sep, 1)
                     sym = sym.strip().strip("*`[]-• ")
                     if sym in {it["symbol"] for it in items}:
-                        is_pick = any(tag in desc for tag in ("⭐", "น่าซื้อ", "💰", "น่าแบ่งขาย"))
+                        is_pick = any(tag in desc for tag in ("💎", "ปู่วอร์เรน", "⭐", "น่าซื้อ", "💰", "น่าแบ่งขาย"))
                         results[sym] = {"summary": desc.strip(), "is_pick": is_pick}
             return results, ""
         except Exception:
@@ -309,13 +335,22 @@ def main():
     enrich_fundamentals_and_news(top_buys)
     enrich_fundamentals_and_news(top_sells)
 
-    # ตัดหุ้นรายตัวที่ขาดทุน (P/E <= 0 หรือไม่มีกำไร) ออกจากฝั่งน่าซื้อ (ยกเว้นดัชนี/ETF/คริปโต)
+    # ตัดหุ้นรายตัวที่ขาดทุน (P/E <= 0) หรือพื้นฐานอ่อนแอ (ROE < 10% หรือ FCF ติดลบ) ออกจากฝั่งน่าซื้อ
     etf_or_index = {"VOO", "QQQ", "DIA", "IWM", "SCHD", "SMH", "SOXX", "XLE", "XLF", "GLD"}
-    top_buys = [
-        item for item in top_buys
-        if item["symbol"].startswith("^") or "-USD" in item["symbol"] or item["symbol"] in etf_or_index
-        or (item.get("pe") is not None and item["pe"] > 0)
-    ]
+    filtered_buys = []
+    for item in top_buys:
+        is_special = item["symbol"].startswith("^") or "-USD" in item["symbol"] or item["symbol"] in etf_or_index
+        if is_special:
+            item["buffett_score"] = 5
+            filtered_buys.append(item)
+            continue
+        pe_ok = item.get("pe") is not None and item["pe"] > 0
+        roe_ok = item.get("roe") is None or item["roe"] >= 0.10
+        fcf_ok = item.get("fcf") is None or item["fcf"] > 0
+        if pe_ok and roe_ok and fcf_ok:
+            item["buffett_score"] = calc_buffett_score(item)
+            filtered_buys.append(item)
+    top_buys = filtered_buys
 
     # ส่งฝั่ง "น่าซื้อ"
     if top_buys:
@@ -332,19 +367,21 @@ def main():
 
             vol_tag = f"🔥 {item['vol_ratio']:.1f}x" if item["vol_ratio"] >= 1.8 else f"{item['vol_ratio']:.1f}x"
             pe_str = f"{item['pe']:.1f}" if item.get("pe") else "N/A"
-            mcap_str = format_market_cap(item.get("mcap"))
+            roe_str = f"{item['roe'] * 100:.1f}%" if item.get("roe") is not None else "N/A"
+            de_str = f"{item['de'] / 100:.2f}x" if item.get("de") is not None else "N/A"
+            b_score = item.get("buffett_score", 0)
 
             embed = {
-                "title": f"{'⭐ [น่าซื้อเก็งกำไร] ' if is_pick else '📉 '}{item['symbol']} — ของดีราคาถูก",
+                "title": f"{'💎 [ปู่วอร์เรนแนะนำ] ' if is_pick else '📉 '}{item['symbol']} — Buffett Score: {b_score}/5",
                 "color": 3066993 if is_pick else 15105570,
                 "fields": [
                     {"name": "ราคาปัจจุบัน", "value": f"${item['price']:,.2f}", "inline": True},
                     {"name": "จาก High 1 ปี", "value": f"{item['drawdown']:.2f}%", "inline": True},
                     {"name": "RSI (14)", "value": f"{item['rsi']:.1f}", "inline": True},
                     {"name": "เทียบ SMA200", "value": f"{item['sma200_pct']:+.1f}%", "inline": True},
-                    {"name": "วอลุ่ม", "value": vol_tag, "inline": True},
-                    {"name": "P/E | M.Cap", "value": f"{pe_str} | {mcap_str}", "inline": True},
-                    {"name": "🤖 AI แปลข่าว & วิเคราะห์", "value": summary[:1000], "inline": False},
+                    {"name": "P/E | ROE", "value": f"{pe_str} | {roe_str}", "inline": True},
+                    {"name": "หนี้ D/E | Vol", "value": f"{de_str} | {vol_tag}", "inline": True},
+                    {"name": "👴 ปู่วอร์เรนวิเคราะห์", "value": summary[:1000], "inline": False},
                 ],
                 "footer": {"text": f"สแกนจาก {len(tickers)} ตัว • {bkk_time}"}
             }
