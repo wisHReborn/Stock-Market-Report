@@ -3,110 +3,130 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Buffett AI Portfolio — Dashboard</title>
+  <title>Stock Bot AI — Cyber Wealth Dashboard</title>
+  <link rel="icon" type="image/jpeg" href="./logo.jpg" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800&family=Inter:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     * { font-family: 'Inter', 'Noto Sans Thai', sans-serif; -webkit-tap-highlight-color: transparent; }
+    .font-cyber { font-family: 'Orbitron', 'Noto Sans Thai', sans-serif; }
     body {
-      background: radial-gradient(circle at 15% 15%, rgba(16, 185, 129, 0.12), transparent 40%),
-                  radial-gradient(circle at 85% 80%, rgba(59, 130, 246, 0.12), transparent 45%),
-                  #060913;
-      color: #f8fafc;
+      background: radial-gradient(circle at 15% 10%, rgba(34, 197, 94, 0.16), transparent 42%),
+                  radial-gradient(circle at 85% 85%, rgba(0, 255, 102, 0.12), transparent 45%),
+                  #020604;
+      color: #f0fdf4;
       overflow-x: hidden;
-      padding-bottom: 110px;
+      padding-bottom: 125px;
     }
 
+    /* Slow Ambient Neon Orbs */
     @keyframes floatGlow {
-      0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.5; }
-      50% { transform: translate(20px, -20px) scale(1.08); opacity: 0.85; }
+      0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.45; }
+      50% { transform: translate(28px, -28px) scale(1.12); opacity: 0.85; }
     }
     .bg-orb {
-      position: fixed; border-radius: 9999px; filter: blur(90px); z-index: -1;
-      animation: floatGlow 10s ease-in-out infinite;
+      position: fixed; border-radius: 9999px; filter: blur(110px); z-index: -1;
+      animation: floatGlow 18s ease-in-out infinite;
     }
 
+    /* Slow, Smooth Staggered Card Entrance */
     @keyframes slideUpFade {
-      from { opacity: 0; transform: translateY(20px) scale(0.97); }
+      from { opacity: 0; transform: translateY(28px) scale(0.96); }
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
-    .animate-enter { opacity: 0; animation: slideUpFade 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    .animate-enter {
+      opacity: 0;
+      animation: slideUpFade 1.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
 
+    /* Cyber Glass Card */
     .glass-card {
-      background: rgba(15, 23, 42, 0.68);
-      backdrop-filter: blur(18px);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+      background: rgba(4, 16, 10, 0.72);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(34, 197, 94, 0.22);
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.6s ease,
+                  box-shadow 0.6s ease;
     }
     .glass-card:hover {
-      transform: translateY(-3px) scale(1.01);
-      border-color: rgba(16, 185, 129, 0.4);
-      box-shadow: 0 20px 40px -15px rgba(16, 185, 129, 0.18);
+      transform: translateY(-4px) scale(1.01);
+      border-color: rgba(74, 222, 128, 0.65);
+      box-shadow: 0 20px 45px -12px rgba(34, 197, 94, 0.28);
     }
 
+    /* Smooth Button Interaction */
     .btn-anim {
-      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.2s ease;
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), filter 0.4s ease, box-shadow 0.4s ease;
     }
-    .btn-anim:hover { transform: translateY(-2px) scale(1.03); filter: brightness(1.1); }
-    .btn-anim:active { transform: scale(0.94); }
+    .btn-anim:hover { transform: translateY(-2px) scale(1.03); filter: brightness(1.15); }
+    .btn-anim:active { transform: scale(0.95); }
 
+    /* Slow Shimmer Bar */
     @keyframes shimmer {
       0% { background-position: -200% 0; }
       100% { background-position: 200% 0; }
     }
     .shimmer-bar {
-      background: linear-gradient(90deg, #10b981 0%, #34d399 50%, #10b981 100%);
+      background: linear-gradient(90deg, #16a34a 0%, #4ade80 50%, #16a34a 100%);
       background-size: 200% 100%;
-      animation: shimmer 2.5s linear infinite;
+      animation: shimmer 4.5s linear infinite;
     }
 
+    /* Slow Modal Zoom */
     @keyframes modalPop {
-      from { opacity: 0; transform: scale(0.9) translateY(15px); }
+      from { opacity: 0; transform: scale(0.88) translateY(20px); }
       to { opacity: 1; transform: scale(1) translateY(0); }
     }
-    .modal-pop { animation: modalPop 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    .modal-pop { animation: modalPop 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
 
+    /* Slow Ticker Scroll */
     @keyframes tickerScroll {
       0% { transform: translateX(0); }
       100% { transform: translateX(-50%); }
     }
-    .ticker-track { display: flex; width: max-content; animation: tickerScroll 28s linear infinite; }
+    .ticker-track { display: flex; width: max-content; animation: tickerScroll 48s linear infinite; }
     .ticker-track:hover { animation-play-state: paused; }
 
-    /* Banking-App Curved Bottom Navigation */
-    .bottom-nav-wrap {
-      position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%);
-      width: calc(100% - 24px); max-width: 460px; z-index: 40;
+    /* Futuristic Sci-Fi HUD Bottom Dock */
+    .hud-nav-wrap {
+      position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%);
+      width: calc(100% - 24px); max-width: 480px; z-index: 40;
     }
-    .bottom-nav-bar {
-      background: rgba(15, 23, 42, 0.88);
-      backdrop-filter: blur(22px);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 28px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65), 0 0 25px rgba(16, 185, 129, 0.12);
+    .hud-nav-bar {
+      background: linear-gradient(180deg, rgba(6, 24, 14, 0.92) 0%, rgba(2, 10, 6, 0.96) 100%);
+      backdrop-filter: blur(24px);
+      border: 1px solid rgba(74, 222, 128, 0.35);
+      border-radius: 24px;
+      box-shadow: 0 20px 55px rgba(0, 0, 0, 0.85), 0 0 30px rgba(34, 197, 94, 0.18), inset 0 1px 0 rgba(74, 222, 128, 0.25);
+      clip-path: polygon(16px 0, calc(100% - 16px) 0, 100% 16px, 100% calc(100% - 16px), calc(100% - 16px) 100%, 16px 100%, 0 calc(100% - 16px), 0 16px);
     }
-    .center-fab {
-      transform: translateY(-20px);
-      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+    @keyframes corePulse {
+      0%, 100% { box-shadow: 0 0 20px rgba(74, 222, 128, 0.5), 0 0 40px rgba(34, 197, 94, 0.25); }
+      50% { box-shadow: 0 0 32px rgba(74, 222, 128, 0.85), 0 0 60px rgba(34, 197, 94, 0.45); }
     }
-    .center-fab:hover { transform: translateY(-24px) scale(1.06); }
-    .center-fab:active { transform: translateY(-16px) scale(0.94); }
+    .cyber-core-btn {
+      transform: translateY(-22px);
+      animation: corePulse 3.5s ease-in-out infinite;
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .cyber-core-btn:hover { transform: translateY(-26px) scale(1.07); }
+    .cyber-core-btn:active { transform: translateY(-18px) scale(0.95); }
   </style>
 </head>
-<body class="min-h-screen antialiased selection:bg-emerald-500/30">
-  <div class="bg-orb w-96 h-96 bg-emerald-500/20 top-[-80px] left-[-80px]"></div>
-  <div class="bg-orb w-80 h-80 bg-blue-500/20 bottom-[-60px] right-[-60px]" style="animation-delay: -5s;"></div>
+<body class="min-h-screen antialiased selection:bg-green-500/30">
+  <div class="bg-orb w-96 h-96 bg-green-500/20 top-[-80px] left-[-80px]"></div>
+  <div class="bg-orb w-80 h-80 bg-emerald-400/15 bottom-[-60px] right-[-60px]" style="animation-delay: -9s;"></div>
 
   <!-- Top Live Ticker Bar -->
-  <div class="w-full border-b border-white/10 bg-slate-950/70 backdrop-blur-md overflow-hidden py-2">
-    <div class="ticker-track text-xs font-medium text-slate-300 gap-8 px-4">
-      <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span> LIVE PORTFOLIO & SCREENER</span>
+  <div class="w-full border-b border-green-500/20 bg-black/70 backdrop-blur-md overflow-hidden py-2">
+    <div class="ticker-track text-xs font-medium text-green-300/90 gap-8 px-4">
+      <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-green-400 animate-ping"></span> STOCK BOT LIVE SYSTEM</span>
       <span>💎 S&P 500 + NASDAQ + SET50 (1,001 ตัว)</span>
       <span>👴 WARREN BUFFETT AI</span>
       <span>🔔 DISCORD AUTO-ALERT 06:17 BKK</span>
-      <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span> LIVE PORTFOLIO & SCREENER</span>
+      <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-green-400 animate-ping"></span> STOCK BOT LIVE SYSTEM</span>
       <span>💎 S&P 500 + NASDAQ + SET50 (1,001 ตัว)</span>
       <span>👴 WARREN BUFFETT AI</span>
       <span>🔔 DISCORD AUTO-ALERT 06:17 BKK</span>
@@ -117,15 +137,15 @@
   <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-7 space-y-6">
     <!-- Header -->
     <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 animate-enter">
-      <div class="flex items-center gap-3">
-        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-emerald-400 to-cyan-500 flex items-center justify-center shadow-lg shadow-emerald-500/25 animate-pulse">
-          <span class="text-2xl">📈</span>
+      <div class="flex items-center gap-3.5">
+        <div class="relative w-14 h-14 rounded-full p-0.5 bg-gradient-to-tr from-green-400 to-emerald-600 shadow-lg shadow-green-500/35">
+          <img src="./logo.jpg" alt="Stock Bot Logo" class="w-full h-full object-cover rounded-full" />
         </div>
         <div>
-          <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight bg-gradient-to-r from-white via-emerald-200 to-cyan-200 bg-clip-text text-transparent">
-            Buffett AI Wealth
+          <h1 class="font-cyber text-xl sm:text-2xl font-extrabold tracking-wide bg-gradient-to-r from-white via-green-300 to-emerald-400 bg-clip-text text-transparent">
+            STOCK BOT AI
           </h1>
-          <p class="text-xs text-slate-400 flex items-center gap-1.5">
+          <p class="text-xs text-green-300/70 flex items-center gap-1.5 mt-0.5">
             <span id="dbStatusDot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
             <span id="dbStatusText">กำลังเชื่อมต่อฐานข้อมูล...</span>
           </p>
@@ -133,10 +153,10 @@
       </div>
 
       <div class="flex flex-wrap items-center gap-2.5">
-        <button onclick="openConfigModal()" class="btn-anim px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs sm:text-sm font-medium text-slate-300">
+        <button onclick="openConfigModal()" class="btn-anim px-3.5 py-2 rounded-xl bg-green-950/60 hover:bg-green-900/60 border border-green-500/30 text-xs sm:text-sm font-medium text-green-200">
           ⚙️ ตั้งค่า Supabase
         </button>
-        <button onclick="openAddModal()" class="btn-anim px-4 py-2 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 text-slate-950 font-bold text-xs sm:text-sm shadow-lg shadow-emerald-500/25">
+        <button onclick="openAddModal()" class="btn-anim px-4 py-2 rounded-xl bg-gradient-to-r from-green-400 to-emerald-500 text-black font-bold text-xs sm:text-sm shadow-lg shadow-green-500/30">
           + เพิ่มหุ้นที่ซื้อ
         </button>
       </div>
@@ -148,15 +168,15 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <h2 class="text-lg font-bold text-white flex items-center gap-2">🔍 หุ้นทั้งหมดที่บอทคัดมาล่าสุด</h2>
-            <p id="scanMetaText" class="text-xs text-slate-400 mt-0.5">กำลังโหลดข้อมูลสแกนล่าสุด...</p>
+            <p id="scanMetaText" class="text-xs text-green-300/70 mt-0.5">กำลังโหลดข้อมูลสแกนล่าสุด...</p>
           </div>
           <div class="flex items-center gap-2">
-            <button onclick="setScanTab('buy')" id="tabBuyBtn" class="btn-anim px-3.5 py-1.5 rounded-xl text-xs font-bold bg-emerald-500 text-slate-950">🟢 น่าซื้อทั้งหมด</button>
-            <button onclick="setScanTab('sell')" id="tabSellBtn" class="btn-anim px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white/5 text-slate-300">🟣 น่าขายทั้งหมด</button>
+            <button onclick="setScanTab('buy')" id="tabBuyBtn" class="btn-anim px-3.5 py-1.5 rounded-xl text-xs font-bold bg-green-400 text-black">🟢 น่าซื้อทั้งหมด</button>
+            <button onclick="setScanTab('sell')" id="tabSellBtn" class="btn-anim px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white/5 text-green-200">🟣 น่าขายทั้งหมด</button>
           </div>
         </div>
         <div class="mt-4">
-          <input id="scanSearch" oninput="renderScreener()" type="text" placeholder="ค้นหาชื่อหุ้น เช่น NVDA, NVR, PTT.BK..." class="w-full px-4 py-2.5 rounded-xl bg-slate-900/90 border border-white/10 text-white text-sm focus:border-emerald-400 focus:outline-none" />
+          <input id="scanSearch" oninput="renderScreener()" type="text" placeholder="ค้นหาชื่อหุ้น เช่น NVDA, NVR, PTT.BK..." class="w-full px-4 py-2.5 rounded-xl bg-black/60 border border-green-500/25 text-white text-sm focus:border-green-400 focus:outline-none" />
         </div>
       </div>
 
@@ -166,50 +186,50 @@
     <!-- PAGE 2: PORTFOLIO (CENTER DEFAULT TAB) -->
     <section id="page-portfolio" class="space-y-6">
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div class="glass-card rounded-2xl p-5 animate-enter" style="animation-delay: 0.05s;">
-          <p class="text-xs font-medium text-slate-400">เงินลงทุนรวม (Total Cost)</p>
-          <h2 id="kpiTotalCost" class="text-2xl sm:text-3xl font-extrabold mt-1 text-white">$0.00</h2>
-          <div class="mt-3 h-1.5 w-full bg-white/5 rounded-full overflow-hidden">
+        <div class="glass-card rounded-2xl p-5 animate-enter" style="animation-delay: 0.1s;">
+          <p class="text-xs font-medium text-green-300/70">เงินลงทุนรวม (Total Cost)</p>
+          <h2 id="kpiTotalCost" class="font-cyber text-2xl sm:text-3xl font-extrabold mt-1 text-white">$0.00</h2>
+          <div class="mt-3 h-1.5 w-full bg-green-950 rounded-full overflow-hidden">
             <div class="h-full w-3/4 shimmer-bar rounded-full"></div>
           </div>
         </div>
 
-        <div class="glass-card rounded-2xl p-5 animate-enter" style="animation-delay: 0.1s;">
-          <p class="text-xs font-medium text-slate-400">จำนวนหุ้นในพอร์ต</p>
-          <h2 id="kpiCount" class="text-2xl sm:text-3xl font-extrabold mt-1 text-emerald-400">0 ตัว</h2>
-          <p class="text-xs text-slate-400 mt-2">ซิงค์กับบอท Discord อัตโนมัติ</p>
+        <div class="glass-card rounded-2xl p-5 animate-enter" style="animation-delay: 0.25s;">
+          <p class="text-xs font-medium text-green-300/70">จำนวนหุ้นในพอร์ต</p>
+          <h2 id="kpiCount" class="font-cyber text-2xl sm:text-3xl font-extrabold mt-1 text-green-400">0 ตัว</h2>
+          <p class="text-xs text-green-300/60 mt-2">ซิงค์กับบอท Discord อัตโนมัติ</p>
         </div>
 
-        <div class="glass-card rounded-2xl p-5 animate-enter" style="animation-delay: 0.15s;">
-          <p class="text-xs font-medium text-slate-400">เป้าทำกำไรเฉลี่ย (Avg TP)</p>
-          <h2 id="kpiAvgTp" class="text-2xl sm:text-3xl font-extrabold mt-1 text-cyan-400">+0.0%</h2>
-          <p class="text-xs text-slate-400 mt-2">แจ้งเตือนเมื่อถึงเป้า + AI วิเคราะห์</p>
+        <div class="glass-card rounded-2xl p-5 animate-enter" style="animation-delay: 0.4s;">
+          <p class="text-xs font-medium text-green-300/70">เป้าทำกำไรเฉลี่ย (Avg TP)</p>
+          <h2 id="kpiAvgTp" class="font-cyber text-2xl sm:text-3xl font-extrabold mt-1 text-emerald-300">+0.0%</h2>
+          <p class="text-xs text-green-300/60 mt-2">แจ้งเตือนเมื่อถึงเป้า + AI วิเคราะห์</p>
         </div>
 
-        <div class="glass-card rounded-2xl p-5 animate-enter" style="animation-delay: 0.2s;">
-          <p class="text-xs font-medium text-slate-400">จุดตัดขาดทุนเฉลี่ย (Avg SL)</p>
-          <h2 id="kpiAvgSl" class="text-2xl sm:text-3xl font-extrabold mt-1 text-rose-400">0.0%</h2>
-          <p class="text-xs text-slate-400 mt-2">ป้องกันพอร์ตอัตโนมัติ</p>
+        <div class="glass-card rounded-2xl p-5 animate-enter" style="animation-delay: 0.55s;">
+          <p class="text-xs font-medium text-green-300/70">จุดตัดขาดทุนเฉลี่ย (Avg SL)</p>
+          <h2 id="kpiAvgSl" class="font-cyber text-2xl sm:text-3xl font-extrabold mt-1 text-rose-400">0.0%</h2>
+          <p class="text-xs text-green-300/60 mt-2">ป้องกันพอร์ตอัตโนมัติ</p>
         </div>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <div class="glass-card rounded-2xl p-5 animate-enter flex flex-col justify-between" style="animation-delay: 0.25s;">
+        <div class="glass-card rounded-2xl p-5 animate-enter flex flex-col justify-between" style="animation-delay: 0.7s;">
           <div>
             <h3 class="text-base font-bold text-white flex items-center gap-2">📊 สัดส่วนพอร์ต (Allocation)</h3>
-            <p class="text-xs text-slate-400 mt-0.5">แสดงสัดส่วนเงินลงทุนแต่ละตัว</p>
+            <p class="text-xs text-green-300/70 mt-0.5">แสดงสัดส่วนเงินลงทุนแต่ละตัว</p>
           </div>
           <div class="relative h-64 w-full my-4 flex items-center justify-center">
             <canvas id="portfolioChart"></canvas>
           </div>
-          <div class="text-center text-xs text-slate-500">อัปเดตแบบเรียลไทม์เมื่อเพิ่ม/ลบหุ้น</div>
+          <div class="text-center text-xs text-green-300/50">อัปเดตแบบเรียลไทม์เมื่อเพิ่ม/ลบหุ้น</div>
         </div>
 
-        <div class="glass-card rounded-2xl p-5 lg:col-span-2 animate-enter" style="animation-delay: 0.3s;">
+        <div class="glass-card rounded-2xl p-5 lg:col-span-2 animate-enter" style="animation-delay: 0.85s;">
           <div class="flex items-center justify-between mb-4">
             <div>
               <h3 class="text-base font-bold text-white flex items-center gap-2">💼 รายการหุ้นที่ถืออยู่</h3>
-              <p class="text-xs text-slate-400 mt-0.5">บอทจะดึงรายการนี้ไปเช็คทุกวันเวลา 06:17 น.</p>
+              <p class="text-xs text-green-300/70 mt-0.5">บอทจะดึงรายการนี้ไปเช็คทุกวันเวลา 06:17 น.</p>
             </div>
           </div>
           <div id="holdingsContainer" class="space-y-3"></div>
@@ -219,83 +239,88 @@
 
     <!-- PAGE 3: BUFFETT AI INSIGHTS (RIGHT TAB) -->
     <section id="page-buffett" class="hidden space-y-5">
-      <div class="glass-card rounded-2xl p-6 animate-enter bg-gradient-to-br from-emerald-950/40 to-slate-900/70">
+      <div class="glass-card rounded-2xl p-6 animate-enter bg-gradient-to-br from-green-950/60 to-black/80">
         <div class="flex items-start justify-between gap-4">
           <div>
-            <span class="px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold">👴 WARREN BUFFETT WISDOM</span>
-            <p id="buffettQuoteBox" class="text-base sm:text-lg font-semibold text-white mt-3 leading-relaxed">
+            <span class="px-2.5 py-1 rounded-full bg-green-500/20 text-green-300 text-xs font-bold">👴 WARREN BUFFETT WISDOM</span>
+            <p id="buffettQuoteBox" class="text-base sm:text-lg font-semibold text-white mt-3 leading-relaxed transition-opacity duration-500">
               "Rule No. 1: Never lose money. Rule No. 2: Never forget Rule No. 1."
             </p>
           </div>
-          <button onclick="nextQuote()" class="btn-anim shrink-0 px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold text-white">
+          <button onclick="nextQuote()" class="btn-anim shrink-0 px-3 py-2 rounded-xl bg-green-500/20 hover:bg-green-500/30 border border-green-500/30 text-xs font-semibold text-green-200">
             🎲 สุ่มคำคม
           </button>
         </div>
       </div>
 
-      <div class="glass-card rounded-2xl p-5 animate-enter">
+      <div class="glass-card rounded-2xl p-5 animate-enter" style="animation-delay: 0.2s;">
         <h3 class="text-base font-bold text-white mb-3">💎 บทวิเคราะห์ Top Picks ล่าสุดจากปู่วอร์เรน AI</h3>
         <div id="aiPicksContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
       </div>
     </section>
   </main>
 
-  <!-- Banking-App Style Curved Bottom Navigation -->
-  <nav class="bottom-nav-wrap">
-    <div class="bottom-nav-bar px-6 py-2.5 flex items-center justify-between relative">
+  <!-- Futuristic Sci-Fi HUD Bottom Dock -->
+  <nav class="hud-nav-wrap">
+    <div class="hud-nav-bar px-6 py-2.5 flex items-center justify-between relative">
       <!-- Left: Screener -->
-      <button onclick="switchPage('screener')" id="nav-screener" class="btn-anim flex flex-col items-center gap-1 text-slate-400 hover:text-white w-20">
-        <span class="text-xl">🔍</span>
-        <span class="text-[11px] font-semibold">สแกนทั้งหมด</span>
+      <button onclick="switchPage('screener')" id="nav-screener" class="btn-anim flex flex-col items-center gap-1 text-green-300/60 hover:text-green-300 w-24">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z" />
+        </svg>
+        <span class="text-[11px] font-bold tracking-wide">สแกนทั้งหมด</span>
       </button>
 
-      <!-- Center: Big Curved FAB (Portfolio) -->
-      <button onclick="switchPage('portfolio')" id="nav-portfolio" class="center-fab w-16 h-16 rounded-full bg-gradient-to-br from-emerald-400 via-teal-400 to-cyan-500 text-slate-950 flex flex-col items-center justify-center shadow-xl shadow-emerald-500/35 border-4 border-[#060913]">
-        <span class="text-2xl leading-none">💼</span>
-        <span class="text-[10px] font-extrabold mt-0.5">พอร์ต</span>
+      <!-- Center: Cyber-Core FAB (Portfolio) -->
+      <button onclick="switchPage('portfolio')" id="nav-portfolio" class="cyber-core-btn w-18 h-18 p-1 rounded-full bg-gradient-to-tr from-green-400 via-emerald-300 to-green-500 border-4 border-[#020604] flex items-center justify-center">
+        <div class="w-14 h-14 rounded-full overflow-hidden bg-black flex items-center justify-center">
+          <img src="./logo.jpg" alt="Portfolio" class="w-full h-full object-cover" />
+        </div>
       </button>
 
       <!-- Right: Buffett AI -->
-      <button onclick="switchPage('buffett')" id="nav-buffett" class="btn-anim flex flex-col items-center gap-1 text-slate-400 hover:text-white w-20">
-        <span class="text-xl">👴</span>
-        <span class="text-[11px] font-semibold">ปู่วอร์เรน</span>
+      <button onclick="switchPage('buffett')" id="nav-buffett" class="btn-anim flex flex-col items-center gap-1 text-green-300/60 hover:text-green-300 w-24">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+        </svg>
+        <span class="text-[11px] font-bold tracking-wide">ปู่วอร์เรน AI</span>
       </button>
     </div>
   </nav>
 
   <!-- Add Stock Modal -->
-  <div id="addModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4">
-    <div class="glass-card modal-pop w-full max-w-md rounded-2xl p-6 space-y-4 border border-emerald-500/30">
+  <div id="addModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-md p-4">
+    <div class="glass-card modal-pop w-full max-w-md rounded-2xl p-6 space-y-4 border border-green-500/40">
       <div class="flex items-center justify-between">
         <h3 class="text-lg font-bold text-white">➕ เพิ่มหุ้นเข้าพอร์ต</h3>
-        <button onclick="closeAddModal()" class="text-slate-400 hover:text-white text-xl">&times;</button>
+        <button onclick="closeAddModal()" class="text-green-300 hover:text-white text-xl">&times;</button>
       </div>
       <form onsubmit="saveStock(event)" class="space-y-3.5">
         <div>
-          <label class="block text-xs font-medium text-slate-300 mb-1">ชื่อย่อหุ้น (เช่น NVDA, NVR, PTT.BK)</label>
-          <input id="inSymbol" type="text" required placeholder="NVDA" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-white/10 text-white text-sm focus:border-emerald-400 focus:outline-none uppercase" />
+          <label class="block text-xs font-medium text-green-200 mb-1">ชื่อย่อหุ้น (เช่น NVDA, NVR, PTT.BK)</label>
+          <input id="inSymbol" type="text" required placeholder="NVDA" class="w-full px-3.5 py-2.5 rounded-xl bg-black/70 border border-green-500/30 text-white text-sm focus:border-green-400 focus:outline-none uppercase" />
         </div>
         <div class="grid grid-cols-2 gap-3">
           <div>
-            <label class="block text-xs font-medium text-slate-300 mb-1">ราคาทุน ($ / ฿)</label>
-            <input id="inCost" type="number" step="0.01" required placeholder="135.50" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-white/10 text-white text-sm focus:border-emerald-400 focus:outline-none" />
+            <label class="block text-xs font-medium text-green-200 mb-1">ราคาทุน ($ / ฿)</label>
+            <input id="inCost" type="number" step="0.01" required placeholder="135.50" class="w-full px-3.5 py-2.5 rounded-xl bg-black/70 border border-green-500/30 text-white text-sm focus:border-green-400 focus:outline-none" />
           </div>
           <div>
-            <label class="block text-xs font-medium text-slate-300 mb-1">จำนวนหุ้น (Shares)</label>
-            <input id="inShares" type="number" step="0.0001" required value="1" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-white/10 text-white text-sm focus:border-emerald-400 focus:outline-none" />
+            <label class="block text-xs font-medium text-green-200 mb-1">จำนวนหุ้น (Shares)</label>
+            <input id="inShares" type="number" step="0.0001" required value="1" class="w-full px-3.5 py-2.5 rounded-xl bg-black/70 border border-green-500/30 text-white text-sm focus:border-green-400 focus:outline-none" />
           </div>
         </div>
         <div class="grid grid-cols-2 gap-3">
           <div>
-            <label class="block text-xs font-medium text-emerald-400 mb-1">เป้ากำไร (TP %)</label>
-            <input id="inTp" type="number" step="0.5" required value="15" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-white/10 text-white text-sm focus:border-emerald-400 focus:outline-none" />
+            <label class="block text-xs font-medium text-green-400 mb-1">เป้ากำไร (TP %)</label>
+            <input id="inTp" type="number" step="0.5" required value="15" class="w-full px-3.5 py-2.5 rounded-xl bg-black/70 border border-green-500/30 text-white text-sm focus:border-green-400 focus:outline-none" />
           </div>
           <div>
             <label class="block text-xs font-medium text-rose-400 mb-1">จุดตัดขาดทุน (SL %)</label>
-            <input id="inSl" type="number" step="0.5" required value="-7" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-white/10 text-white text-sm focus:border-rose-400 focus:outline-none" />
+            <input id="inSl" type="number" step="0.5" required value="-7" class="w-full px-3.5 py-2.5 rounded-xl bg-black/70 border border-rose-500/30 text-white text-sm focus:border-rose-400 focus:outline-none" />
           </div>
         </div>
-        <button type="submit" class="btn-anim w-full py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 text-slate-950 font-bold text-sm shadow-lg shadow-emerald-500/25">
+        <button type="submit" class="btn-anim w-full py-3 rounded-xl bg-gradient-to-r from-green-400 to-emerald-500 text-black font-bold text-sm shadow-lg shadow-green-500/30">
           บันทึกข้อมูลเข้าฐานข้อมูล
         </button>
       </form>
@@ -303,17 +328,17 @@
   </div>
 
   <!-- Supabase Config Modal -->
-  <div id="configModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4">
-    <div class="glass-card modal-pop w-full max-w-md rounded-2xl p-6 space-y-4 border border-blue-500/30">
+  <div id="configModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-md p-4">
+    <div class="glass-card modal-pop w-full max-w-md rounded-2xl p-6 space-y-4 border border-green-500/40">
       <div class="flex items-center justify-between">
         <h3 class="text-lg font-bold text-white">⚙️ เชื่อมต่อ Supabase</h3>
-        <button onclick="closeConfigModal()" class="text-slate-400 hover:text-white text-xl">&times;</button>
+        <button onclick="closeConfigModal()" class="text-green-300 hover:text-white text-xl">&times;</button>
       </div>
-      <p class="text-xs text-slate-400">วาง Project URL และ Publishable Key จาก Supabase เพื่อซิงค์ข้อมูลกับบอท Discord</p>
+      <p class="text-xs text-green-300/70">วาง Project URL และ Publishable Key จาก Supabase เพื่อซิงค์ข้อมูลกับบอท Discord</p>
       <div class="space-y-3">
-        <input id="cfgUrl" type="text" placeholder="https://xxxx.supabase.co" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-white/10 text-white text-sm focus:border-blue-400 focus:outline-none" />
-        <input id="cfgKey" type="password" placeholder="sb_publishable_..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-white/10 text-white text-sm focus:border-blue-400 focus:outline-none" />
-        <button onclick="saveConfig()" class="btn-anim w-full py-2.5 rounded-xl bg-blue-500 hover:bg-blue-400 text-slate-950 font-bold text-sm">
+        <input id="cfgUrl" type="text" placeholder="https://xxxx.supabase.co" class="w-full px-3.5 py-2.5 rounded-xl bg-black/70 border border-green-500/30 text-white text-sm focus:border-green-400 focus:outline-none" />
+        <input id="cfgKey" type="password" placeholder="sb_publishable_..." class="w-full px-3.5 py-2.5 rounded-xl bg-black/70 border border-green-500/30 text-white text-sm focus:border-green-400 focus:outline-none" />
+        <button onclick="saveConfig()" class="btn-anim w-full py-2.5 rounded-xl bg-green-400 hover:bg-green-300 text-black font-bold text-sm">
           บันทึกการเชื่อมต่อ
         </button>
       </div>
@@ -341,15 +366,15 @@
       setTimeout(() => {
         box.textContent = `"${QUOTES[Math.floor(Math.random() * QUOTES.length)]}"`;
         box.style.opacity = 1;
-      }, 150);
+      }, 300);
     }
 
     function switchPage(page) {
       ['screener', 'portfolio', 'buffett'].forEach(p => {
         document.getElementById(`page-${p}`).classList.toggle('hidden', p !== page);
       });
-      document.getElementById('nav-screener').classList.toggle('text-emerald-400', page === 'screener');
-      document.getElementById('nav-buffett').classList.toggle('text-emerald-400', page === 'buffett');
+      document.getElementById('nav-screener').classList.toggle('text-green-400', page === 'screener');
+      document.getElementById('nav-buffett').classList.toggle('text-green-400', page === 'buffett');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -373,11 +398,11 @@
     function setScanTab(tab) {
       currentScanTab = tab;
       document.getElementById('tabBuyBtn').className = tab === 'buy'
-        ? 'btn-anim px-3.5 py-1.5 rounded-xl text-xs font-bold bg-emerald-500 text-slate-950'
-        : 'btn-anim px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white/5 text-slate-300';
+        ? 'btn-anim px-3.5 py-1.5 rounded-xl text-xs font-bold bg-green-400 text-black'
+        : 'btn-anim px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white/5 text-green-200';
       document.getElementById('tabSellBtn').className = tab === 'sell'
         ? 'btn-anim px-3.5 py-1.5 rounded-xl text-xs font-bold bg-purple-500 text-white'
-        : 'btn-anim px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white/5 text-slate-300';
+        : 'btn-anim px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white/5 text-green-200';
       renderScreener();
     }
 
@@ -388,21 +413,21 @@
       const grid = document.getElementById('screenerGrid');
 
       if (!filtered.length) {
-        grid.innerHTML = `<div class="col-span-full text-center py-10 text-slate-500 text-sm">ไม่พบรายการหุ้นในหมวดนี้</div>`;
+        grid.innerHTML = `<div class="col-span-full text-center py-10 text-green-300/50 text-sm">ไม่พบรายการหุ้นในหมวดนี้</div>`;
         return;
       }
 
       grid.innerHTML = filtered.slice(0, 120).map((x, idx) => `
-        <div class="glass-card rounded-xl p-4 animate-enter" style="animation-delay: ${Math.min(idx * 0.02, 0.4)}s;">
+        <div class="glass-card rounded-xl p-4 animate-enter" style="animation-delay: ${Math.min(idx * 0.05, 1.2)}s;">
           <div class="flex items-center justify-between">
-            <span class="font-extrabold text-white text-base">${x.symbol}</span>
-            <span class="px-2 py-0.5 rounded-lg text-xs font-bold ${currentScanTab === 'buy' ? 'bg-emerald-500/15 text-emerald-400' : 'bg-purple-500/15 text-purple-300'}">
+            <span class="font-cyber font-bold text-white text-base">${x.symbol}</span>
+            <span class="px-2 py-0.5 rounded-lg text-xs font-bold ${currentScanTab === 'buy' ? 'bg-green-500/20 text-green-300' : 'bg-purple-500/20 text-purple-300'}">
               RSI ${x.rsi.toFixed(1)}
             </span>
           </div>
-          <div class="mt-2 flex items-center justify-between text-xs text-slate-300">
+          <div class="mt-2 flex items-center justify-between text-xs text-green-200/80">
             <span>ราคา: <b>$${x.price.toLocaleString('en-US', {maximumFractionDigits: 2})}</b></span>
-            <span class="${x.drawdown <= -15 ? 'text-rose-400' : 'text-emerald-400'}">จาก High: ${x.drawdown.toFixed(1)}%</span>
+            <span class="${x.drawdown <= -15 ? 'text-rose-400' : 'text-green-400'}">จาก High: ${x.drawdown.toFixed(1)}%</span>
           </div>
         </div>
       `).join('');
@@ -412,16 +437,16 @@
       const box = document.getElementById('aiPicksContainer');
       const picks = scanData.top_buys_ai || [];
       if (!picks.length) {
-        box.innerHTML = `<div class="col-span-full text-center py-8 text-slate-500 text-sm">ยังไม่มีบทวิเคราะห์ล่าสุด</div>`;
+        box.innerHTML = `<div class="col-span-full text-center py-8 text-green-300/50 text-sm">ยังไม่มีบทวิเคราะห์ล่าสุด</div>`;
         return;
       }
       box.innerHTML = picks.map((p, idx) => `
-        <div class="glass-card rounded-xl p-4 space-y-2 animate-enter" style="animation-delay: ${idx * 0.05}s;">
+        <div class="glass-card rounded-xl p-4 space-y-2 animate-enter" style="animation-delay: ${idx * 0.15}s;">
           <div class="flex items-center justify-between">
-            <span class="font-bold text-white">${p.symbol} <span class="text-xs text-emerald-400">(${p.buffett_score}/5)</span></span>
-            <span class="text-xs text-slate-400">$${p.price.toFixed(2)} | RSI ${p.rsi.toFixed(1)}</span>
+            <span class="font-cyber font-bold text-white">${p.symbol} <span class="text-xs text-green-400">(${p.buffett_score}/5)</span></span>
+            <span class="text-xs text-green-300/70">$${p.price.toFixed(2)} | RSI ${p.rsi.toFixed(1)}</span>
           </div>
-          <p class="text-xs text-slate-300 leading-relaxed">${p.ai_summary || 'ไม่มีบทวิเคราะห์'}</p>
+          <p class="text-xs text-green-100/85 leading-relaxed">${p.ai_summary || 'ไม่มีบทวิเคราะห์'}</p>
         </div>
       `).join('');
     }
@@ -434,7 +459,7 @@
 
       if (url && key) {
         supabaseClient = supabase.createClient(url, key);
-        dot.className = 'w-2 h-2 rounded-full bg-emerald-400 animate-ping';
+        dot.className = 'w-2 h-2 rounded-full bg-green-400 animate-ping';
         txt.textContent = 'เชื่อมต่อ Supabase แล้ว (ซิงค์กับบอท)';
         loadHoldings();
       } else {
@@ -501,32 +526,32 @@
       const avgTp = holdings.length ? holdings.reduce((a, h) => a + h.tp_pct, 0) / holdings.length : 0;
       const avgSl = holdings.length ? holdings.reduce((a, h) => a + h.sl_pct, 0) / holdings.length : 0;
 
-      animateValue(document.getElementById('kpiTotalCost'), 0, totalCost, 700, '$');
-      animateValue(document.getElementById('kpiCount'), 0, holdings.length, 500, '', ' ตัว');
-      animateValue(document.getElementById('kpiAvgTp'), 0, avgTp, 600, '+', '%');
-      animateValue(document.getElementById('kpiAvgSl'), 0, avgSl, 600, '', '%');
+      animateValue(document.getElementById('kpiTotalCost'), 0, totalCost, 1800, '$');
+      animateValue(document.getElementById('kpiCount'), 0, holdings.length, 1500, '', ' ตัว');
+      animateValue(document.getElementById('kpiAvgTp'), 0, avgTp, 1700, '+', '%');
+      animateValue(document.getElementById('kpiAvgSl'), 0, avgSl, 1700, '', '%');
 
       const container = document.getElementById('holdingsContainer');
       if (!holdings.length) {
-        container.innerHTML = `<div class="text-center py-10 text-slate-500 text-sm animate-pulse">ยังไม่มีหุ้นในพอร์ต — กด "+ เพิ่มหุ้นที่ซื้อ" ด้านบนได้เลย!</div>`;
+        container.innerHTML = `<div class="text-center py-10 text-green-300/50 text-sm animate-pulse">ยังไม่มีหุ้นในพอร์ต — กด "+ เพิ่มหุ้นที่ซื้อ" ด้านบนได้เลย!</div>`;
       } else {
         container.innerHTML = holdings.map((h, idx) => `
-          <div class="glass-card rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 animate-enter" style="animation-delay: ${idx * 0.06}s;">
+          <div class="glass-card rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 animate-enter" style="animation-delay: ${idx * 0.15}s;">
             <div class="flex items-center gap-3">
-              <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center font-bold text-emerald-400 text-sm">
+              <div class="w-10 h-10 rounded-xl bg-green-500/15 border border-green-500/40 flex items-center justify-center font-cyber font-bold text-green-400 text-xs">
                 ${h.symbol.slice(0, 4)}
               </div>
               <div>
-                <h4 class="font-bold text-white text-sm">${h.symbol} <span class="text-xs font-normal text-slate-400">(${h.shares} หุ้น)</span></h4>
-                <p class="text-xs text-slate-400">ทุน $${Number(h.cost).toLocaleString()} • มูลค่า $${(h.cost * h.shares).toLocaleString('en-US', {maximumFractionDigits: 2})}</p>
+                <h4 class="font-bold text-white text-sm">${h.symbol} <span class="text-xs font-normal text-green-300/70">(${h.shares} หุ้น)</span></h4>
+                <p class="text-xs text-green-200/70">ทุน $${Number(h.cost).toLocaleString()} • มูลค่า $${(h.cost * h.shares).toLocaleString('en-US', {maximumFractionDigits: 2})}</p>
               </div>
             </div>
             <div class="flex items-center justify-between sm:justify-end gap-4">
               <div class="text-right text-xs">
-                <span class="px-2 py-1 rounded-lg bg-emerald-500/15 text-emerald-400 font-semibold">TP +${h.tp_pct}%</span>
-                <span class="px-2 py-1 rounded-lg bg-rose-500/15 text-rose-400 font-semibold ml-1">SL ${h.sl_pct}%</span>
+                <span class="px-2 py-1 rounded-lg bg-green-500/20 text-green-300 font-semibold">TP +${h.tp_pct}%</span>
+                <span class="px-2 py-1 rounded-lg bg-rose-500/20 text-rose-400 font-semibold ml-1">SL ${h.sl_pct}%</span>
               </div>
-              <button onclick="deleteStock(${h.id})" class="btn-anim p-2 rounded-lg bg-white/5 hover:bg-rose-500/20 text-slate-400 hover:text-rose-400 text-xs">🗑️</button>
+              <button onclick="deleteStock(${h.id})" class="btn-anim p-2 rounded-lg bg-white/5 hover:bg-rose-500/20 text-green-200 hover:text-rose-400 text-xs">🗑️</button>
             </div>
           </div>
         `).join('');
@@ -539,14 +564,14 @@
       if (chartInstance) chartInstance.destroy();
       const labels = holdings.length ? holdings.map(h => h.symbol) : ['ว่าง'];
       const data = holdings.length ? holdings.map(h => h.cost * h.shares) : [1];
-      const colors = holdings.length ? ['#10b981', '#06b6d4', '#3b82f6', '#8b5cf6', '#f59e0b', '#ec4899'] : ['rgba(255,255,255,0.08)'];
+      const colors = holdings.length ? ['#22c55e', '#4ade80', '#10b981', '#84cc16', '#06b6d4', '#eab308'] : ['rgba(34, 197, 94, 0.15)'];
       chartInstance = new Chart(ctx, {
         type: 'doughnut',
-        data: { labels, datasets: [{ data, backgroundColor: colors, borderWidth: 0, hoverOffset: 8 }] },
+        data: { labels, datasets: [{ data, backgroundColor: colors, borderWidth: 0, hoverOffset: 10 }] },
         options: {
           responsive: true, maintainAspectRatio: false, cutout: '72%',
-          animation: { animateScale: true, animateRotate: true, duration: 900 },
-          plugins: { legend: { position: 'bottom', labels: { color: '#94a3b8', font: { size: 11 } } } }
+          animation: { animateScale: true, animateRotate: true, duration: 2000 },
+          plugins: { legend: { position: 'bottom', labels: { color: '#bbf7d0', font: { size: 11 } } } }
         }
       });
     }
