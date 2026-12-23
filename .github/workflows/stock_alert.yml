@@ -31,3 +31,10 @@ jobs:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
         run: python main.py
+
+      - name: Commit latest scan data for Web Dashboard
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action"
+          git add docs/latest_scan.json
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Update latest_scan.json" && git push)

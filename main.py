@@ -504,6 +504,31 @@ def main():
             lines = [f"• **{x['symbol']}** | ${x['price']:,.2f} | จาก High {x['drawdown']:.1f}% | RSI {x['rsi']:.1f}" for x in extra_sells]
             post_discord(f"📋 **รายชื่อโซนทำกำไรเพิ่มเติม (อันดับ {MAX_SELL_ALERTS + 1}–{MAX_SELL_ALERTS + len(extra_sells)}):**\n" + "\n".join(lines))
 
+    # บันทึกผลสแกนทั้งหมดลง docs/latest_scan.json เพื่อให้หน้าเว็บแสดงครบทุกตัว
+    try:
+        os.makedirs("docs", exist_ok=True)
+        scan_payload = {
+            "updated_at": bkk_time,
+            "total_scanned": len(tickers),
+            "buys": buy_candidates,
+            "sells": sell_candidates,
+            "top_buys_ai": [
+                {
+                    "symbol": x["symbol"],
+                    "price": x["price"],
+                    "drawdown": x["drawdown"],
+                    "rsi": x["rsi"],
+                    "buffett_score": x.get("buffett_score", 0),
+                    "ai_summary": x.get("ai_summary", ""),
+                }
+                for x in top_buys
+            ],
+        }
+        with open("docs/latest_scan.json", "w", encoding="utf-8") as f:
+            json.dump(scan_payload, f, ensure_ascii=False, indent=2)
+    except Exception as e:
+        print(f"บันทึก latest_scan.json ไม่สำเร็จ: {e}")
+
     if not top_buys and not top_sells and not portfolio_alerts:
         post_discord(f"✅ สแกนหุ้น {len(tickers)} ตัวแล้ว ({bkk_time}) — ยังไม่พบตัวที่เข้าเกณฑ์ซื้อหรือขาย")
     else:
