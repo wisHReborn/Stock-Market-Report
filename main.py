@@ -338,8 +338,9 @@ def main():
                 elif pnl_pct <= cfg["sl_pct"]:
                     portfolio_alerts.append(f"🚨 **{symbol}** ขาดทุน **{pnl_pct:.1f}%** (ราคา ${current_price:,.2f} / ทุน ${cfg['cost']:,.2f}) — หลุดจุด Stop Loss!")
 
-            # 2. คัดหุ้นฝั่ง "น่าซื้อ" (ลงลึก + RSI ต่ำ)
-            if drawdown <= BUY_DRAWDOWN_THRESHOLD and rsi <= BUY_RSI_THRESHOLD:
+            # 2. คัดหุ้นฝั่ง "น่าซื้อ" (ลงลึก + RSI ต่ำ + ตัดหุ้นปั่นราคาต่ำกว่า $5 ออก)
+            is_thai_or_crypto = symbol.endswith(".BK") or "-USD" in symbol
+            if drawdown <= BUY_DRAWDOWN_THRESHOLD and rsi <= BUY_RSI_THRESHOLD and (is_thai_or_crypto or current_price >= 5.0):
                 buy_candidates.append({
                     "symbol": symbol,
                     "price": current_price,
@@ -366,15 +367,15 @@ def main():
     if portfolio_alerts:
         post_discord("📌 **แจ้งเตือนพอร์ตส่วนตัว (My Portfolio)**\n" + "\n".join(portfolio_alerts))
 
-    # เรียงและคัดตัวเด่น
+    # เรียงตาม RSI ต่ำสุด แล้วดึงข้อมูลพื้นฐานมาคัดกรองก่อนค่อยตัด Top MAX_BUY_ALERTS
     buy_candidates.sort(key=lambda x: x["rsi"])
-    top_buys = buy_candidates[:MAX_BUY_ALERTS]
+    top_buys_pool = buy_candidates[:20]
 
     sell_candidates.sort(key=lambda x: x["rsi"], reverse=True)
     top_sells = sell_candidates[:MAX_SELL_ALERTS]
 
     # ดึง P/E, Market Cap และข่าวเฉพาะตัวที่ผ่านเกณฑ์
-    enrich_fundamentals_and_news(top_buys)
+    enrich_fundamentals_and_news(top_buys_pool)
     enrich_fundamentals_and_news(top_sells)
 
     # ตัดหุ้นรายตัวที่ขาดทุน (P/E <= 0) หรือพื้นฐานอ่อนแอ (ROE < 10% หรือ FCF ติดลบ) ออกจากฝั่งน่าซื้อ
@@ -383,7 +384,7 @@ def main():
         "VT", "VXUS", "EEM", "VGK", "EWJ", "MCHI", "INDA", "EWY", "EWT", "VNM", "SLV", "USO", "TLT",
     }
     filtered_buys = []
-    for item in top_buys:
+    for item in top_buys_pool:
         is_special = item["symbol"].startswith("^") or "-USD" in item["symbol"] or item["symbol"] in etf_or_index
         if is_special:
             item["buffett_score"] = 5
@@ -395,7 +396,7 @@ def main():
         if pe_ok and roe_ok and fcf_ok:
             item["buffett_score"] = calc_buffett_score(item)
             filtered_buys.append(item)
-    top_buys = filtered_buys
+    top_buys = filtered_buys[:MAX_BUY_ALERTS]
 
     # ส่งฝั่ง "น่าซื้อ"
     if top_buys:
