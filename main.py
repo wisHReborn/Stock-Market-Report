@@ -254,17 +254,19 @@ def analyze_batch_with_gemini(items: list[dict], mode: str) -> tuple[dict[str, d
             text = resp.json()["candidates"][0]["content"]["parts"][0]["text"].strip()
 
             results = {}
+            valid_symbols = {it["symbol"] for it in items}
             for line in text.splitlines():
                 line = line.strip()
                 if not line:
                     continue
                 sep = "|" if "|" in line else (":" if ":" in line else None)
                 if sep:
-                    sym, desc = line.split(sep, 1)
-                    sym = sym.strip().strip("*`[]-• ")
-                    if sym in {it["symbol"] for it in items}:
+                    sym_part, desc = line.split(sep, 1)
+                    tokens = sym_part.replace("[", " ").replace("]", " ").replace("*", " ").replace("`", " ").split()
+                    matched = next((t for t in tokens if t in valid_symbols), None)
+                    if matched:
                         is_pick = any(tag in desc for tag in ("💎", "ปู่วอร์เรน", "⭐", "น่าซื้อ", "💰", "น่าแบ่งขาย"))
-                        results[sym] = {"summary": desc.strip(), "is_pick": is_pick}
+                        results[matched] = {"summary": desc.strip(), "is_pick": is_pick}
             return results, ""
         except Exception:
             last_err = f"Gemini ไม่ว่างชั่วคราว (HTTP {getattr(resp, 'status_code', 'Error')})"
