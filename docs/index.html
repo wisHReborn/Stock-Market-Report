@@ -95,13 +95,18 @@
       width: calc(100% - 24px); max-width: 480px; z-index: 40;
     }
     .hud-nav-bar {
-      background: linear-gradient(180deg, rgba(6, 24, 14, 0.92) 0%, rgba(2, 10, 6, 0.96) 100%);
+      position: relative;
+      background: linear-gradient(180deg, rgba(6, 24, 14, 0.94) 0%, rgba(2, 10, 6, 0.98) 100%);
       backdrop-filter: blur(24px);
-      border: 1px solid rgba(74, 222, 128, 0.35);
-      border-radius: 24px;
-      box-shadow: 0 20px 55px rgba(0, 0, 0, 0.85), 0 0 30px rgba(34, 197, 94, 0.18), inset 0 1px 0 rgba(74, 222, 128, 0.25);
-      clip-path: polygon(16px 0, calc(100% - 16px) 0, 100% 16px, 100% calc(100% - 16px), calc(100% - 16px) 100%, 16px 100%, 0 calc(100% - 16px), 0 16px);
+      border: 1px solid rgba(74, 222, 128, 0.4);
+      border-radius: 26px;
+      box-shadow: 0 20px 55px rgba(0, 0, 0, 0.85), 0 0 30px rgba(34, 197, 94, 0.2), inset 0 1px 0 rgba(74, 222, 128, 0.25);
     }
+    @keyframes splashFadeOut {
+      0% { opacity: 1; transform: scale(1); }
+      100% { opacity: 0; transform: scale(1.06); pointer-events: none; visibility: hidden; }
+    }
+    .splash-hide { animation: splashFadeOut 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
     @keyframes corePulse {
       0%, 100% { box-shadow: 0 0 20px rgba(74, 222, 128, 0.5), 0 0 40px rgba(34, 197, 94, 0.25); }
       50% { box-shadow: 0 0 32px rgba(74, 222, 128, 0.85), 0 0 60px rgba(34, 197, 94, 0.45); }
@@ -116,6 +121,20 @@
   </style>
 </head>
 <body class="min-h-screen antialiased selection:bg-green-500/30">
+  <!-- Cyber Boot Splash Intro -->
+  <div id="cyberSplash" class="fixed inset-0 z-50 bg-[#020604] flex flex-col items-center justify-center gap-5">
+    <div class="relative w-28 h-28 rounded-full p-1 bg-gradient-to-tr from-green-400 to-emerald-600 shadow-2xl shadow-green-500/50 animate-bounce">
+      <img src="./logo.jpg" alt="Stock Bot" class="w-full h-full object-cover rounded-full" />
+    </div>
+    <div class="text-center space-y-2">
+      <h2 class="font-cyber text-2xl font-extrabold tracking-widest text-green-400 animate-pulse">STOCK BOT AI</h2>
+      <p class="text-xs text-green-300/70">INITIALIZING BUFFETT NEURAL ENGINE...</p>
+    </div>
+    <div class="w-56 h-1.5 bg-green-950 rounded-full overflow-hidden">
+      <div class="h-full w-full shimmer-bar rounded-full"></div>
+    </div>
+  </div>
+
   <div class="bg-orb w-96 h-96 bg-green-500/20 top-[-80px] left-[-80px]"></div>
   <div class="bg-orb w-80 h-80 bg-emerald-400/15 bottom-[-60px] right-[-60px]" style="animation-delay: -9s;"></div>
 
@@ -593,6 +612,10 @@
 
     initSupabase();
     loadLatestScan();
+    setTimeout(() => {
+      const splash = document.getElementById('cyberSplash');
+      if (splash) splash.classList.add('splash-hide');
+    }, 1500);
   </script>
 </body>
 </html>
