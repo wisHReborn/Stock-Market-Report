@@ -443,6 +443,9 @@ def main():
             lines = [f"• **{x['symbol']}** | ${x['price']:,.2f} | จาก High {x['drawdown']:.1f}% | RSI {x['rsi']:.1f}" for x in extra_buys]
             post_discord(f"📋 **รายชื่อน่าซื้อเพิ่มเติม (อันดับ {MAX_BUY_ALERTS + 1}–{MAX_BUY_ALERTS + len(extra_buys)}):**\n" + "\n".join(lines))
 
+        if top_sells:
+            post_discord("────────────────────────────")
+
     # ส่งฝั่ง "น่าขายทำกำไร"
     if top_sells:
         ai_res, ai_err = analyze_batch_with_gemini(top_sells, mode="sell")
