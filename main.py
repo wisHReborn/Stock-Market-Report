@@ -30,7 +30,7 @@ SELL_RSI_THRESHOLD = 70.0       # RSI สูงกว่า 70 (เข้าเ�
 SELL_NEAR_HIGH_PCT = -2.0       # ราคาอยู่ใกล้จุดสูงสุด 1 ปี (ไม่เกิน 2%)
 
 MAX_BUY_ALERTS = 6
-MAX_SELL_ALERTS = 5
+MAX_SELL_ALERTS = 3
 
 DISCORD_WEBHOOK_URL = os.environ.get("DISCORD_WEBHOOK_URL", "").strip()
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
