@@ -22,6 +22,9 @@
       width: 0;
       height: 0;
     }
+    body.booting *:not(#cyberSplash):not(#cyberSplash *) {
+      animation-play-state: paused !important;
+    }
     body {
       background: radial-gradient(circle at 15% 10%, rgba(34, 197, 94, 0.16), transparent 42%),
                   radial-gradient(circle at 85% 85%, rgba(0, 255, 102, 0.12), transparent 45%),
@@ -141,7 +144,7 @@
     .cyber-core-btn:active { transform: translateY(-18px) scale(0.95); }
   </style>
 </head>
-<body class="min-h-screen antialiased selection:bg-green-500/30">
+<body class="min-h-screen antialiased selection:bg-green-500/30 booting">
   <!-- Cyber Boot Splash Intro -->
   <div id="cyberSplash" class="fixed inset-0 z-50 bg-[#020604] flex flex-col items-center justify-center gap-5">
     <div class="relative w-28 h-28 rounded-full p-1 bg-gradient-to-tr from-green-400 to-emerald-600 shadow-2xl shadow-green-500/50 animate-bounce">
@@ -681,7 +684,10 @@
     updateStockSuggestions();
     setTimeout(() => {
       const splash = document.getElementById('cyberSplash');
-      if (splash) splash.classList.add('splash-hide');
+      if (splash) {
+        splash.classList.add('splash-hide');
+        setTimeout(() => document.body.classList.remove('booting'), 850);
+      }
     }, 2450);
   </script>
 </body>
