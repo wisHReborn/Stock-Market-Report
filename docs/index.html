@@ -487,12 +487,21 @@
     function stockLogoUrl(stock) {
       if (stock && stock.logo_url) return stock.logo_url;
       const symbol = encodeURIComponent((stock && stock.symbol) || '');
-      return `https://financialmodelingprep.com/image-stock/${symbol}.png`;
+      return `https://assets.parqet.com/logos/symbol/${symbol}?format=png`;
     }
 
     function stockLogoFallback(img) {
-      img.onerror = null;
-      img.src = 'https://www.google.com/s2/favicons?domain=finance.yahoo.com&sz=64';
+      const symbol = img.dataset.symbol || '';
+      const step = Number(img.dataset.logoFallback || 0);
+      if (step === 0) {
+        img.dataset.logoFallback = '1';
+        img.src = `https://financialmodelingprep.com/image-stock/${encodeURIComponent(symbol)}.png`;
+      } else if (step === 1) {
+        img.dataset.logoFallback = '2';
+        img.src = 'https://www.google.com/s2/favicons?domain=finance.yahoo.com&sz=64';
+      } else {
+        img.onerror = null;
+      }
     }
 
     function renderScreener() {
@@ -651,7 +660,8 @@
                 <span class="px-2 py-1 rounded-lg bg-green-500/20 text-green-300 font-semibold">TP +${h.tp_pct}%</span>
                 <span class="px-2 py-1 rounded-lg bg-rose-500/20 text-rose-400 font-semibold ml-1">SL ${h.sl_pct}%</span>
               </div>
-              <button onclick="deleteStock(${h.id})" class="btn-anim p-2 rounded-lg bg-white/5 hover:bg-rose-500/20 text-green-200 hover:text-rose-400 text-xs">🗑️</button>
+              <button onclick="openAddModal('${h.symbol}')" class="btn-anim px-2.5 py-2 rounded-lg bg-green-500/15 hover:bg-green-500/30 text-green-300 text-xs font-bold" title="ซื้อเพิ่ม">+ ซื้อเพิ่ม</button>
+              <button onclick="deleteStock(${h.id})" class="btn-anim p-2 rounded-lg bg-white/5 hover:bg-rose-500/20 text-green-200 hover:text-rose-400 text-xs" title="ลบหุ้น">🗑️</button>
             </div>
           </div>
         `).join('');
@@ -676,7 +686,16 @@
       });
     }
 
-    function openAddModal() { document.getElementById('addModal').classList.replace('hidden', 'flex'); }
+    function openAddModal(symbol = '') {
+      document.getElementById('addModal').classList.replace('hidden', 'flex');
+      const input = document.getElementById('inSymbol');
+      if (symbol) {
+        input.value = symbol;
+        updateStockSuggestions();
+        loadCurrentStockPrice();
+      }
+      setTimeout(() => input.focus(), 100);
+    }
     function closeAddModal() { document.getElementById('addModal').classList.replace('flex', 'hidden'); }
     function openConfigModal() {
       document.getElementById('cfgUrl').value = localStorage.getItem('sb_url') || '';
