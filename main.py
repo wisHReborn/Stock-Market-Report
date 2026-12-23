@@ -56,13 +56,19 @@ def get_all_tickers() -> list[str]:
         # ดัชนี & ETFs สหรัฐฯ & ทั่วโลก (Global + Regional + Commodities)
         "^GSPC", "^DJI", "VOO", "QQQ", "DIA", "IWM", "SCHD", "SMH", "SOXX", "XLE", "XLF", "GLD",
         "VT", "VXUS", "EEM", "VGK", "EWJ", "MCHI", "INDA", "EWY", "EWT", "VNM", "SLV", "USO", "TLT",
-        # หุ้นเด่น NASDAQ / US
+        # หุ้นเด่น NASDAQ / US & หุ้นเติบโตยอดนิยม
         "AAPL", "MSFT", "NVDA", "GOOGL", "AMZN", "META", "TSLA", "AVGO", "COST", "NFLX", "AMD", "PLTR",
-        # หุ้นยักษ์ใหญ่ระดับโลก (ยุโรป & เอเชีย)
-        "ASML", "NVO", "MC.PA", "SAP", "TSM", "7203.T", "6758.T", "9984.T", "1211.HK",
-        # หุ้นไทย (SET)
+        "ARM", "SMCI", "SNOW", "CRWD", "PANW", "SHOP", "COIN", "MSTR", "HOOD", "SOFI", "RIVN", "NIO",
+        "BABA", "PDD", "JD", "BIDU", "SE", "GRAB", "ASML", "NVO", "MC.PA", "SAP", "TSM",
+        # หุ้นยักษ์ใหญ่เอเชีย
+        "7203.T", "6758.T", "9984.T", "1211.HK",
+        # หุ้นไทย (SET50 ตัวท็อป)
         "PTT.BK", "AOT.BK", "DELTA.BK", "ADVANC.BK", "BDMS.BK", "CPALL.BK",
         "SCB.BK", "KBANK.BK", "BBL.BK", "GULF.BK", "PTTEP.BK", "TRUE.BK",
+        "CPN.BK", "CRC.BK", "OR.BK", "TOP.BK", "IVL.BK", "SCC.BK",
+        "TISCO.BK", "KTB.BK", "TTB.BK", "BH.BK", "BEM.BK", "BTS.BK", "MINT.BK", "OSP.BK", "CBG.BK",
+        "BANPU.BK", "EGCO.BK", "RATCH.BK", "GPSC.BK", "BGRIM.BK", "HMPRO.BK", "COM7.BK", "TIDLOR.BK",
+        "AWC.BK", "LH.BK", "TU.BK", "KCE.BK", "HANA.BK", "SAWAD.BK", "MTC.BK",
         # หุ้นฮ่องกง / จีน
         "0700.HK", "9988.HK", "3690.HK", "1810.HK",
         # คริปโต
