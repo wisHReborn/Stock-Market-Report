@@ -608,6 +608,9 @@
     }
 
     async function deleteStock(id) {
+      const stock = holdings.find(h => h.id === id);
+      const symbol = stock?.symbol || 'หุ้นรายการนี้';
+      if (!window.confirm(`ยืนยันการลบ ${symbol} ออกจากพอร์ตหรือไม่?\n\nการลบนี้ไม่สามารถย้อนกลับได้`)) return;
       if (supabaseClient) {
         await supabaseClient.from('portfolio').delete().eq('id', id);
         await loadHoldings();
