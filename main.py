@@ -83,24 +83,19 @@ def get_all_tickers() -> list[str]:
     except Exception as e:
         print(f"ดึงรายชื่อ S&P 500 ไม่สำเร็จ: {e}")
 
-    # ดึงรายชื่อ S&P 400 MidCap (หุ้นขนาดกลางสหรัฐฯ อีก 400 ตัว)
+    # ดึงรายชื่อหุ้น NASDAQ เพิ่มเติมอีก 400 ตัวจาก GitHub Datasets (เสถียร ไม่โดนบล็อก)
     try:
-        sp400_resp = requests.get(
-            "https://en.wikipedia.org/wiki/List_of_S%26P_400_companies",
-            headers={"User-Agent": "Mozilla/5.0"},
-            timeout=15,
-        )
-        sp400_tables = pd.read_html(sp400_resp.text)
-        for tbl in sp400_tables:
-            if len(tbl) < 300:
-                continue
-            col = next((c for c in tbl.columns if "symbol" in str(c).lower() or "ticker" in str(c).lower()), None)
-            if col:
-                for sym in tbl[col].tolist():
-                    tickers.add(str(sym).replace(".", "-"))
-                break
+        df_nq = pd.read_csv("https://raw.githubusercontent.com/datasets/nasdaq-listings/main/data/nasdaq-listed.csv")
+        added = 0
+        for sym in df_nq["Symbol"].tolist():
+            s = str(sym).strip()
+            if s.isalpha() and len(s) <= 4 and s not in tickers:
+                tickers.add(s)
+                added += 1
+                if added >= 400:
+                    break
     except Exception as e:
-        print(f"ดึงรายชื่อ S&P 400 ไม่สำเร็จ: {e}")
+        print(f"ดึงรายชื่อ NASDAQ เพิ่มเติมไม่สำเร็จ: {e}")
 
     return sorted(tickers)
 
@@ -408,7 +403,8 @@ def main():
         embeds = []
         for item in top_buys:
             res = ai_res.get(item["symbol"])
-            is_pick = res["is_pick"] if res else False
+            b_score = item.get("buffett_score", 0)
+            is_pick = b_score >= 4  # ให้ป้ายแนะนำตาม Buffett Score >= 4/5 ชัดเจน
             if res:
                 summary = res["summary"]
             else:
@@ -454,7 +450,8 @@ def main():
         embeds = []
         for item in top_sells:
             res = ai_res.get(item["symbol"])
-            is_pick = res["is_pick"] if res else False
+            b_score = item.get("buffett_score", 0)
+            is_pick = b_score >= 4  # ให้ป้ายแนะนำตาม Buffett Score >= 4/5 ชัดเจน
             if res:
                 summary = res["summary"]
             else:
