@@ -403,8 +403,7 @@ def main():
         embeds = []
         for item in top_buys:
             res = ai_res.get(item["symbol"])
-            b_score = item.get("buffett_score", 0)
-            is_pick = b_score >= 4  # ให้ป้ายแนะนำตาม Buffett Score >= 4/5 ชัดเจน
+            is_pick = res["is_pick"] if res else False
             if res:
                 summary = res["summary"]
             else:
@@ -450,8 +449,7 @@ def main():
         embeds = []
         for item in top_sells:
             res = ai_res.get(item["symbol"])
-            b_score = item.get("buffett_score", 0)
-            is_pick = b_score >= 4  # ให้ป้ายแนะนำตาม Buffett Score >= 4/5 ชัดเจน
+            is_pick = res["is_pick"] if res else False
             if res:
                 summary = res["summary"]
             else:
