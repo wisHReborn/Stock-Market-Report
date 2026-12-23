@@ -92,7 +92,9 @@ def get_all_tickers() -> list[str]:
         )
         sp400_tables = pd.read_html(sp400_resp.text)
         for tbl in sp400_tables:
-            col = "Symbol" if "Symbol" in tbl.columns else ("Ticker" if "Ticker" in tbl.columns else None)
+            if len(tbl) < 300:
+                continue
+            col = next((c for c in tbl.columns if "symbol" in str(c).lower() or "ticker" in str(c).lower()), None)
             if col:
                 for sym in tbl[col].tolist():
                     tickers.add(str(sym).replace(".", "-"))
