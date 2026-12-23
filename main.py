@@ -135,6 +135,7 @@ def enrich_fundamentals_and_news(items: list[dict]) -> None:
             item["roe"] = info.get("returnOnEquity")       # เช่น 0.25 = 25%
             item["de"] = info.get("debtToEquity")          # yfinance คืนค่าเป็น % เช่น 45.0 = 0.45x
             item["fcf"] = info.get("freeCashflow")
+            item["rev_growth"] = info.get("revenueGrowth")
 
             website = info.get("website", "")
             domain = urlparse(website).netloc if website else ""
@@ -153,6 +154,7 @@ def enrich_fundamentals_and_news(items: list[dict]) -> None:
             item["roe"] = None
             item["de"] = None
             item["fcf"] = None
+            item["rev_growth"] = None
             item["logo_url"] = None
             item["news"] = []
 
@@ -211,9 +213,10 @@ def analyze_batch_with_gemini(items: list[dict], mode: str) -> tuple[dict[str, d
         pe_str = f"{item['pe']:.1f}" if item.get("pe") else "N/A"
         roe_str = f"{item['roe'] * 100:.1f}%" if item.get("roe") is not None else "N/A"
         de_str = f"{item['de'] / 100:.2f}x" if item.get("de") is not None else "N/A"
+        rev_str = f"{item['rev_growth'] * 100:+.1f}%" if item.get("rev_growth") is not None else "N/A"
         sections.append(
             f"[{item['symbol']}] ราคา ${item['price']:.2f} | จาก High {item['drawdown']:.2f}% | RSI {item['rsi']:.1f} | "
-            f"ห่าง SMA200 {item['sma200_pct']:+.1f}% | P/E {pe_str} | ROE {roe_str} | D/E {de_str}\n"
+            f"ห่าง SMA200 {item['sma200_pct']:+.1f}% | P/E {pe_str} | ROE {roe_str} | D/E {de_str} | RevGrowth {rev_str}\n"
             f"  ข่าวล่าสุด:\n  - {news_text}"
         )
 
@@ -392,10 +395,13 @@ def main():
             item["buffett_score"] = 5
             filtered_buys.append(item)
             continue
+        min_mcap = 1e10 if item["symbol"].endswith(".BK") else 2e9
+        mcap_ok = item.get("mcap") is not None and item["mcap"] >= min_mcap
         pe_ok = item.get("pe") is not None and item["pe"] > 0
-        roe_ok = item.get("roe") is None or item["roe"] >= 0.10
+        roe_ok = item.get("roe") is not None and item["roe"] >= 0.10
         fcf_ok = item.get("fcf") is None or item["fcf"] > 0
-        if pe_ok and roe_ok and fcf_ok:
+        rev_ok = item.get("rev_growth") is None or item["rev_growth"] >= -0.10
+        if mcap_ok and pe_ok and roe_ok and fcf_ok and rev_ok:
             item["buffett_score"] = calc_buffett_score(item)
             filtered_buys.append(item)
     filtered_buys.sort(key=lambda x: (-x.get("buffett_score", 0), x["rsi"]))
