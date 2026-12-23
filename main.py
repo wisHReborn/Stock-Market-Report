@@ -9,13 +9,30 @@ from datetime import datetime, timezone, timedelta
 from urllib.parse import urlparse
 
 # ==========================================
-# 1. โหลดพอร์ตส่วนตัวจากไฟล์ portfolio.json
+# 1. โหลดพอร์ตส่วนตัว (จาก Supabase หรือ portfolio.json)
 # ==========================================
+SUPABASE_URL = os.environ.get("SUPABASE_URL", "").strip()
+SUPABASE_KEY = os.environ.get("SUPABASE_KEY", "").strip()
+
+
 def load_portfolio() -> dict:
+    if SUPABASE_URL and SUPABASE_KEY:
+        try:
+            url = f"{SUPABASE_URL}/rest/v1/portfolio?select=*"
+            headers = {"apikey": SUPABASE_KEY, "Authorization": f"Bearer {SUPABASE_KEY}"}
+            resp = requests.get(url, headers=headers, timeout=15)
+            if resp.ok:
+                rows = resp.json()
+                return {
+                    r["symbol"]: {"cost": float(r["cost"]), "tp_pct": float(r["tp_pct"]), "sl_pct": float(r["sl_pct"])}
+                    for r in rows if r.get("symbol")
+                }
+        except Exception as e:
+            print(f"โหลดพอร์ตจาก Supabase ไม่สำเร็จ: {e}")
+
     try:
         with open("portfolio.json", "r", encoding="utf-8") as f:
             data = json.load(f)
-        # ข้ามคีย์ที่ขึ้นต้นด้วย _ (เช่น _คำแนะนำ หรือ _ตัวอย่าง)
         return {k: v for k, v in data.items() if not k.startswith("_") and isinstance(v, dict)}
     except Exception:
         return {}
