@@ -1,6 +1,7 @@
 import os
 import json
 import time
+import random
 import requests
 import pandas as pd
 import yfinance as yf
@@ -34,6 +35,19 @@ MAX_SELL_ALERTS = 3
 
 DISCORD_WEBHOOK_URL = os.environ.get("DISCORD_WEBHOOK_URL", "").strip()
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
+
+BUFFETT_QUOTES = [
+    "Rule No. 1: Never lose money. Rule No. 2: Never forget Rule No. 1. (กฎข้อที่ 1: อย่าขาดทุน / กฎข้อที่ 2: อย่าลืมกฎข้อที่ 1)",
+    "Be fearful when others are greedy, and greedy only when others are fearful. (จงกลัวเมื่อคนอื่นโลภ และจงโลภเมื่อคนอื่นกลัว)",
+    "Price is what you pay. Value is what you get. (ราคาคือสิ่งที่คุณจ่าย แต่มูลค่าคือสิ่งที่คุณได้รับ)",
+    "If you aren't willing to own a stock for 10 years, don't even think about owning it for 10 minutes. (ถ้าไม่คิดจะถือหุ้นตัวนั้นนาน 10 ปี ก็อย่าคิดจะถือมันแม้แต่ 10 นาที)",
+    "Only when the tide goes out do you discover who's been swimming naked. (ต่อเมื่อน้ำลดเท่านั้น คุณถึงจะรู้ว่าใครแก้ผ้าว่ายน้ำอยู่)",
+    "The stock market is a device for transferring money from the impatient to the patient. (ตลาดหุ้นคือเครื่องมือย้ายเงินจากคนใจร้อน ไปสู่คนใจเย็น)",
+    "It's far better to buy a wonderful company at a fair price than a fair company at a wonderful price. (ซื้อบริษัทที่ยอดเยี่ยมในราคายุติธรรม ดีกว่าซื้อบริษัทธรรมดาในราคาถูกแสนถูก)",
+    "Risk comes from not knowing what you're doing. (ความเสี่ยงเกิดจากการที่คุณไม่รู้ว่าตัวเองกำลังทำอะไรอยู่)",
+    "Someone's sitting in the shade today because someone planted a tree a long time ago. (วันนี้มีคนได้นั่งพักใต้ร่มไม้ เพราะมีคนปลูกต้นไม้นั้นไว้เมื่อนานมาแล้ว)",
+    "Opportunities come infrequently. When it rains gold, put out the bucket, not the thimble. (โอกาสดีๆ ไม่ได้มาบ่อย เมื่อฝนตกเป็นทอง จงเอาถังมารอง อย่าเอาแค่ช้อน)",
+]
 
 
 def get_all_tickers() -> list[str]:
@@ -431,6 +445,13 @@ def main():
 
     if not top_buys and not top_sells and not portfolio_alerts:
         post_discord(f"✅ สแกนหุ้น {len(tickers)} ตัวแล้ว ({bkk_time}) — ยังไม่พบตัวที่เข้าเกณฑ์ซื้อหรือขาย")
+    else:
+        quote = random.choice(BUFFETT_QUOTES)
+        post_discord(
+            f"🏁 **จบการสแกนรอบ {bkk_time}** | ฝั่งน่าซื้อ {len(buy_candidates)} ตัว • ฝั่งน่าขาย {len(sell_candidates)} ตัว\n"
+            f"💡 *\"{quote}\"*\n"
+            f"━━━━━━━━━━━━━━━━━━━━"
+        )
 
 
 if __name__ == "__main__":
