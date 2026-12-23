@@ -53,11 +53,19 @@ BUFFETT_QUOTES = [
 def get_all_tickers() -> list[str]:
     """ดึงรายชื่อหุ้น S&P 500, NASDAQ, Dow Jones, Russell 2000 (ETF), หุ้นไทย SET, ฮ่องกง และคริปโต"""
     tickers = {
+        # ดัชนี & ETFs สหรัฐฯ & ทั่วโลก (Global + Regional + Commodities)
         "^GSPC", "^DJI", "VOO", "QQQ", "DIA", "IWM", "SCHD", "SMH", "SOXX", "XLE", "XLF", "GLD",
+        "VT", "VXUS", "EEM", "VGK", "EWJ", "MCHI", "INDA", "EWY", "EWT", "VNM", "SLV", "USO", "TLT",
+        # หุ้นเด่น NASDAQ / US
         "AAPL", "MSFT", "NVDA", "GOOGL", "AMZN", "META", "TSLA", "AVGO", "COST", "NFLX", "AMD", "PLTR",
+        # หุ้นยักษ์ใหญ่ระดับโลก (ยุโรป & เอเชีย)
+        "ASML", "NVO", "MC.PA", "SAP", "TSM", "7203.T", "6758.T", "9984.T", "1211.HK",
+        # หุ้นไทย (SET)
         "PTT.BK", "AOT.BK", "DELTA.BK", "ADVANC.BK", "BDMS.BK", "CPALL.BK",
         "SCB.BK", "KBANK.BK", "BBL.BK", "GULF.BK", "PTTEP.BK", "TRUE.BK",
+        # หุ้นฮ่องกง / จีน
         "0700.HK", "9988.HK", "3690.HK", "1810.HK",
+        # คริปโต
         "BTC-USD", "ETH-USD", "SOL-USD", "BNB-USD", "XRP-USD",
     }
     tickers.update(MY_PORTFOLIO.keys())
@@ -68,6 +76,23 @@ def get_all_tickers() -> list[str]:
             tickers.add(str(sym).replace(".", "-"))
     except Exception as e:
         print(f"ดึงรายชื่อ S&P 500 ไม่สำเร็จ: {e}")
+
+    # ดึงรายชื่อ S&P 400 MidCap (หุ้นขนาดกลางสหรัฐฯ อีก 400 ตัว)
+    try:
+        sp400_resp = requests.get(
+            "https://en.wikipedia.org/wiki/List_of_S%26P_400_companies",
+            headers={"User-Agent": "Mozilla/5.0"},
+            timeout=15,
+        )
+        sp400_tables = pd.read_html(sp400_resp.text)
+        for tbl in sp400_tables:
+            col = "Symbol" if "Symbol" in tbl.columns else ("Ticker" if "Ticker" in tbl.columns else None)
+            if col:
+                for sym in tbl[col].tolist():
+                    tickers.add(str(sym).replace(".", "-"))
+                break
+    except Exception as e:
+        print(f"ดึงรายชื่อ S&P 400 ไม่สำเร็จ: {e}")
 
     return sorted(tickers)
 
@@ -350,7 +375,10 @@ def main():
     enrich_fundamentals_and_news(top_sells)
 
     # ตัดหุ้นรายตัวที่ขาดทุน (P/E <= 0) หรือพื้นฐานอ่อนแอ (ROE < 10% หรือ FCF ติดลบ) ออกจากฝั่งน่าซื้อ
-    etf_or_index = {"VOO", "QQQ", "DIA", "IWM", "SCHD", "SMH", "SOXX", "XLE", "XLF", "GLD"}
+    etf_or_index = {
+        "VOO", "QQQ", "DIA", "IWM", "SCHD", "SMH", "SOXX", "XLE", "XLF", "GLD",
+        "VT", "VXUS", "EEM", "VGK", "EWJ", "MCHI", "INDA", "EWY", "EWT", "VNM", "SLV", "USO", "TLT",
+    }
     filtered_buys = []
     for item in top_buys:
         is_special = item["symbol"].startswith("^") or "-USD" in item["symbol"] or item["symbol"] in etf_or_index
