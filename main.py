@@ -436,6 +436,7 @@ def main():
             else:
                 fallback = "\n".join([f"• {t}" for t in item["news"][:2]]) if item["news"] else "ไม่มีข่าวล่าสุด"
                 summary = f"{f'⚠️ ({ai_err})' + chr(10) if ai_err else ''}📰 ข่าวล่าสุด:\n{fallback}"
+            item["ai_summary"] = summary
 
             vol_tag = f"🔥 {item['vol_ratio']:.1f}x" if item["vol_ratio"] >= 1.8 else f"{item['vol_ratio']:.1f}x"
             pe_str = f"{item['pe']:.1f}" if item.get("pe") else "N/A"
