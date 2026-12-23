@@ -427,6 +427,7 @@
       cost.placeholder = 'ดึงราคาไม่ได้ — กรอกเองได้';
     }
     let holdings = [];
+    let holdingPrices = {};
     let scanData = { buys: [], sells: [], top_buys_ai: [], updated_at: '', total_scanned: 0 };
     let currentScanTab = 'buy';
 
@@ -571,13 +572,38 @@
         txt.textContent = 'โหมดทดลอง (Local) — กด "ตั้งค่า Supabase" เพื่อซิงค์บอท';
         holdings = JSON.parse(localStorage.getItem('demo_holdings') || '[]');
         renderAll();
+        refreshHoldingPrices();
       }
     }
 
     async function loadHoldings() {
       if (!supabaseClient) return;
       const { data, error } = await supabaseClient.from('portfolio').select('*').order('created_at', { ascending: false });
-      if (!error && data) { holdings = data; renderAll(); }
+      if (!error && data) { holdings = data; renderAll(); refreshHoldingPrices(); }
+    }
+
+    async function getCurrentPrice(symbol) {
+      const yahooUrl = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(symbol)}?range=1d&interval=1m`;
+      const urls = [yahooUrl, `https://api.allorigins.win/raw?url=${encodeURIComponent(yahooUrl)}`];
+      for (const url of urls) {
+        try {
+          const response = await fetch(url, { cache: 'no-store' });
+          if (!response.ok) continue;
+          const data = await response.json();
+          const price = data.chart?.result?.[0]?.meta?.regularMarketPrice;
+          if (typeof price === 'number' && Number.isFinite(price)) return price;
+        } catch (error) { /* ลอง endpoint สำรอง */ }
+      }
+      return null;
+    }
+
+    async function refreshHoldingPrices() {
+      const symbols = [...new Set(holdings.map(h => h.symbol).filter(Boolean))];
+      await Promise.all(symbols.map(async symbol => {
+        const price = await getCurrentPrice(symbol);
+        if (price !== null) holdingPrices[symbol] = price;
+      }));
+      renderAll();
     }
 
     async function saveStock(e) {
@@ -603,6 +629,7 @@
         localStorage.setItem('demo_holdings', JSON.stringify(holdings));
         renderAll();
       }
+      refreshHoldingPrices();
       closeAddModal();
       e.target.reset();
     }
@@ -633,6 +660,18 @@
       window.requestAnimationFrame(step);
     }
 
+    function formatHoldingPnl(h) {
+      const invested = Number(h.invested_amount ?? (h.cost * h.shares));
+      const currentPrice = holdingPrices[h.symbol];
+      if (currentPrice == null) return '<div class="text-xs text-green-200/70 mt-1">กำลังดึงราคาปัจจุบัน...</div>';
+      const currentValue = currentPrice * Number(h.shares);
+      const pnl = currentValue - invested;
+      const pnlPct = invested ? (pnl / invested) * 100 : 0;
+      const color = pnl >= 0 ? 'text-green-400' : 'text-rose-400';
+      const sign = pnl >= 0 ? '+' : '';
+      return `<div class="text-xs ${color} mt-1">ราคาปัจจุบัน $${currentPrice.toLocaleString('en-US', {maximumFractionDigits: 6})} • มูลค่า $${currentValue.toLocaleString('en-US', {maximumFractionDigits: 2})} • ${sign}$${pnl.toLocaleString('en-US', {maximumFractionDigits: 2})} (${sign}${pnlPct.toFixed(2)}%)</div>`;
+    }
+
     function renderAll() {
       const totalCost = holdings.reduce((acc, h) => acc + (h.cost * h.shares), 0);
       const avgTp = holdings.length ? holdings.reduce((a, h) => a + h.tp_pct, 0) / holdings.length : 0;
@@ -656,6 +695,7 @@
               <div>
                 <h4 class="font-bold text-white text-sm">${h.symbol} <span class="text-xs font-normal text-green-300/70">(${h.shares} หุ้น)</span></h4>
                 <p class="text-xs text-green-200/70">ทุนรวม $${Number(h.invested_amount ?? (h.cost * h.shares)).toLocaleString('en-US', {maximumFractionDigits: 2})} • หุ้นละ $${Number(h.cost).toLocaleString('en-US', {maximumFractionDigits: 2})}${h.buy_date ? ` • ${h.buy_date}` : ''}</p>
+                ${formatHoldingPnl(h)}
               </div>
             </div>
             <div class="flex items-center justify-between sm:justify-end gap-4">
