@@ -397,19 +397,24 @@
       if (!symbol) return;
       input.value = symbol;
       cost.placeholder = 'กำลังดึงราคาปัจจุบัน...';
-      try {
-        const response = await fetch(`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(symbol)}?range=1d&interval=1m`);
-        const data = await response.json();
-        const price = data.chart.result?.[0]?.meta?.regularMarketPrice;
-        if (typeof price === 'number' && !Number.isNaN(price)) {
-          cost.value = price.toFixed(2);
-          cost.placeholder = 'แก้ไขราคาได้ตามต้องการ';
-        } else {
-          cost.placeholder = 'ไม่พบราคา — กรอกเองได้';
+      const yahooUrl = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(symbol)}?range=1d&interval=1m`;
+      const urls = [yahooUrl, `https://api.allorigins.win/raw?url=${encodeURIComponent(yahooUrl)}`];
+      for (const url of urls) {
+        try {
+          const response = await fetch(url, { cache: 'no-store' });
+          if (!response.ok) continue;
+          const data = await response.json();
+          const price = data.chart?.result?.[0]?.meta?.regularMarketPrice;
+          if (typeof price === 'number' && Number.isFinite(price)) {
+            cost.value = price.toFixed(2);
+            cost.placeholder = 'แก้ไขราคาได้ตามต้องการ';
+            return;
+          }
+        } catch (error) {
+          // ลอง endpoint ถัดไปเมื่อ browser บล็อก CORS หรือ Yahoo ไม่ตอบสนอง
         }
-      } catch (error) {
-        cost.placeholder = 'ดึงราคาไม่ได้ — กรอกเองได้';
       }
+      cost.placeholder = 'ดึงราคาไม่ได้ — กรอกเองได้';
     }
     let holdings = [];
     let scanData = { buys: [], sells: [], top_buys_ai: [], updated_at: '', total_scanned: 0 };
