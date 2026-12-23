@@ -396,6 +396,7 @@ def main():
         if pe_ok and roe_ok and fcf_ok:
             item["buffett_score"] = calc_buffett_score(item)
             filtered_buys.append(item)
+    filtered_buys.sort(key=lambda x: (-x.get("buffett_score", 0), x["rsi"]))
     top_buys = filtered_buys[:MAX_BUY_ALERTS]
 
     # ส่งฝั่ง "น่าซื้อ"
