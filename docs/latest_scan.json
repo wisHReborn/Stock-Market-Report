@@ -1,16 +1,16 @@
 {
-  "updated_at": "30/12/2026 10:32 น.",
+  "updated_at": "31/12/2026 10:42 น.",
   "total_scanned": 1001,
   "buys": [
     {
       "symbol": "AGXI",
-      "price": 6.0,
-      "drawdown": -96.93877551020408,
-      "rsi": 2.1099388974616886,
-      "sma200_pct": -44.83164506065814,
-      "vol_ratio": 0.17701736844054364,
+      "price": 5.460000038146973,
+      "drawdown": -97.21428569482298,
+      "rsi": 5.053191438769247,
+      "sma200_pct": -49.7144963121131,
+      "vol_ratio": 0.5537951893993951,
       "pe": null,
-      "mcap": 195514848,
+      "mcap": 177918512,
       "roe": null,
       "de": null,
       "fcf": -25606500,
@@ -23,14 +23,41 @@
       ]
     },
     {
+      "symbol": "LEN",
+      "price": 60.630001068115234,
+      "drawdown": -50.29517639171992,
+      "rsi": 6.666698678088338,
+      "sma200_pct": -27.58492787451907,
+      "vol_ratio": 0.7506259203194153,
+      "pe": 11.570611,
+      "mcap": 14423891968,
+      "roe": 0.03853,
+      "de": 29.024,
+      "fcf": null,
+      "rev_growth": -0.184,
+      "logo_url": "https://www.google.com/s2/favicons?domain=www.lennar.com&sz=64",
+      "news": [
+        "Billionaires Quietly Loaded Up on These 5 Stocks Before the Sell-Off",
+        "Lennar (LEN) Spent Nearly Twice as Much on Buybacks as on Dividends in Fiscal 2026",
+        "NVR Stock Is Having a Worse Year Than 2007 or 2008",
+        "David Einhorn Has 18% of His Stock Portfolio in Green Brick Partners. It’s Slid 26% Since Sept. 30",
+        "The Housing Market Is Struggling but These 3 Homebuilder Stocks Keep Returning Cash to Shareholders",
+        "CRH Can Rise Without A Housing Recovery",
+        "Will Lennar's 2027 Delivery Target Hold Up Amid Housing Headwinds?",
+        "Greg Abel’s First Year Running Berkshire Hathaway Has Turned $1,000 Into More Than $1,100, Well Ahead of the S&P 500",
+        "Does Greg Abel Know Something Wall Street Doesn’t? Berkshire Hathaway’s Buying a Stock Just 13% of Analysts Rate a Buy.",
+        "MarketBeat Week in Review - 12/21 - 12/25"
+      ]
+    },
+    {
       "symbol": "ACOG",
-      "price": 8.28499984741211,
-      "drawdown": -24.818516304368522,
-      "rsi": 9.265146515492503,
-      "sma200_pct": 5.971698553276618,
-      "vol_ratio": 0.49316490742342967,
-      "pe": -14.433798,
-      "mcap": 182612464,
+      "price": 8.130000114440918,
+      "drawdown": -26.225047398130798,
+      "rsi": 9.235644608425261,
+      "sma200_pct": 3.833739879896245,
+      "vol_ratio": 0.3930525814894123,
+      "pe": -14.163763,
+      "mcap": 179196064,
       "roe": -0.67574996,
       "de": null,
       "fcf": -27578432,
@@ -50,157 +77,50 @@
       ]
     },
     {
-      "symbol": "CRM",
-      "price": 156.2899932861328,
-      "drawdown": -41.474780339397746,
-      "rsi": 15.625257814365767,
-      "sma200_pct": -19.63024543155964,
-      "vol_ratio": 0.5885902512769258,
-      "pe": 13.929589,
-      "mcap": 124406833152,
-      "roe": 0.19033001,
-      "de": 103.174,
-      "fcf": 17157874688,
-      "rev_growth": 0.134,
-      "logo_url": "https://www.google.com/s2/favicons?domain=www.salesforce.com&sz=64",
+      "symbol": "PHM",
+      "price": 110.5199966430664,
+      "drawdown": -22.847830967086995,
+      "rsi": 11.720041059831487,
+      "sma200_pct": -9.440091649190844,
+      "vol_ratio": 0.6464048912051166,
+      "pe": 11.807693,
+      "mcap": 20345268224,
+      "roe": 0.13859999,
+      "de": 18.435,
+      "fcf": 844184000,
+      "rev_growth": -0.098,
+      "logo_url": "https://www.google.com/s2/favicons?domain=pultegroupinc.com&sz=64",
       "news": [
-        "Some of the wildest stuff tech CEOs said in 2026",
-        "Salesforce CEO Marc Benioff unfollows everyone on X except Elon Musk in dramatic social media purge",
-        "The SaaSpocalypse isn't over. It's just gone into stealth mode",
-        "Mizuho Picks Bloom Energy Over Nvidia and Micron as Its Top Stock for 2027",
-        "All 30 Dow Jones Stocks Ranked: Buy, Sell or Hold?",
-        "Salesforce Is Down Roughly 40% This Year but Has Raised Its Dividend Twice Since 2024",
-        "ServiceNow Fell 39%, But The Business Changed Far Less",
-        "Snowflake Was “Left for Dead.” Now It’s Growing 45% on $7 Billion. Time to Buy?",
-        "Stock market's geopolitical blind spots, a holiday sanity check, and crypto traders' fears",
-        "Will Anthropic Buy Salesforce? It Would Cost Just 6% of Anthropic’s Market Value"
-      ],
-      "buffett_score": 4,
-      "ai_summary": "ข่าวสะท้อนความผันผวนของหุ้นเทคและความกังวลเรื่อง SaaS: Moat สูงจากความเหนียวแน่นของลูกค้า (Switching Cost) ปัญหาเป็นแค่ความตื่นตระหนกของตลาดระยะสั้น พื้นฐานยังเติบโตดี (RevGrowth +13.4%)"
-    },
-    {
-      "symbol": "ASBP",
-      "price": 7.159999847412109,
-      "drawdown": -96.51072127003097,
-      "rsi": 19.676539010252213,
-      "sma200_pct": -26.221431282259154,
-      "vol_ratio": 1.0430247718383312,
-      "pe": 0.29783693,
-      "mcap": 11264563,
-      "roe": -1.50009,
-      "de": 241.884,
-      "fcf": -17823656,
-      "rev_growth": 14634.0,
-      "logo_url": "https://www.google.com/s2/favicons?domain=aspirelakewoodholdings.com&sz=64",
-      "news": [
-        "EXCLUSIVE: Aspire Biopharma Buys Its Way Into Global Auto Market With $30 Million DCS Deal",
-        "EXCLUSIVE: Aspire Biopharma Buys Its Way Into Global Auto Market With $30 Million DCS Deal",
-        "Aspire Biopharma Acquires Automotive Supplier Dura Driver Control Systems in $30M Deal (ASBP)",
-        "ASBP Stock Heads For Best Week In Over 2 Months – Why This Drug Delivery Tech Firm Is Buying An Auto Supplier?",
-        "Aspire Biopharma (ASBP) Authorizes $5M Share Repurchase Program",
-        "BC-Most Active Stocks",
-        "BC-Most Active Stocks",
-        "BC-Most Active Stocks"
-      ]
-    },
-    {
-      "symbol": "ATLO",
-      "price": 27.93000030517578,
-      "drawdown": -20.635955670964886,
-      "rsi": 19.960480938385473,
-      "sma200_pct": -7.000684620023057,
-      "vol_ratio": 0.6975213862689186,
-      "pe": 9.731708,
-      "mcap": 247382160,
-      "roe": 0.12528,
-      "de": null,
-      "fcf": null,
-      "rev_growth": 0.276,
-      "logo_url": "https://www.google.com/s2/favicons?domain=www.amesnational.com&sz=64",
-      "news": [
-        "Are Finance Stocks Lagging  Assurant (AIZ) This Year?",
-        "CSBB Trades at a Discount: Should You Buy, Sell or Hold?",
-        "Is Ames National (ATLO) Stock Outpacing Its Finance Peers This Year?",
-        "Are Finance Stocks Lagging  Ames National (ATLO) This Year?",
-        "What Makes Ames National (ATLO) a New Strong Buy Stock",
-        "Is Ames National (ATLO) Stock Outpacing Its Finance Peers This Year?",
-        "Best Income Stocks to Buy for October 22nd",
-        "Ames National (ATLO) Stock Stays Quiet As Q3 Earnings Lift Profitability",
-        "Ames National (ATLO) Surpasses Q3 Earnings and Revenue Estimates",
-        "Ames National: Q3 Earnings Snapshot"
-      ]
-    },
-    {
-      "symbol": "LEN",
-      "price": 63.290000915527344,
-      "drawdown": -48.11449651211665,
-      "rsi": 19.963143969265772,
-      "sma200_pct": -24.559420868940695,
-      "vol_ratio": 0.5757703293994009,
-      "pe": 12.078245,
-      "mcap": 15056706560,
-      "roe": 0.03853,
-      "de": 29.024,
-      "fcf": null,
-      "rev_growth": -0.184,
-      "logo_url": "https://www.google.com/s2/favicons?domain=www.lennar.com&sz=64",
-      "news": [
-        "David Einhorn Has 18% of His Stock Portfolio in Green Brick Partners. It’s Slid 26% Since Sept. 30",
+        "Here's Why PulteGroup (PHM) Fell More Than Broader Market",
+        "NVR Stock Is Having a Worse Year Than 2007 or 2008",
+        "What to Expect From PulteGroup’s Next Quarterly Earnings Report",
         "The Housing Market Is Struggling but These 3 Homebuilder Stocks Keep Returning Cash to Shareholders",
-        "CRH Can Rise Without A Housing Recovery",
         "Will Lennar's 2027 Delivery Target Hold Up Amid Housing Headwinds?",
-        "Greg Abel’s First Year Running Berkshire Hathaway Has Turned $1,000 Into More Than $1,100, Well Ahead of the S&P 500",
-        "Does Greg Abel Know Something Wall Street Doesn’t? Berkshire Hathaway’s Buying a Stock Just 13% of Analysts Rate a Buy.",
-        "MarketBeat Week in Review - 12/21 - 12/25",
-        "Salesforce Stock Is Having Its Worst December Ever, Weeks After Record Revenue",
+        "PulteGroup, Inc. (PHM) is Attracting Investor Attention: Here is What You Should Know",
         "Michael Burry Found a Homebuilder at 0.6 Times Book. It’s Not Lennar",
-        "Earnings Calendar and Analysis for This Week"
-      ]
-    },
-    {
-      "symbol": "STZ",
-      "price": 131.94000244140625,
-      "drawdown": -19.96847158244072,
-      "rsi": 21.239349813790852,
-      "sma200_pct": -3.729511817147118,
-      "vol_ratio": 0.878218342023362,
-      "pe": 11.843806,
-      "mcap": 22327445504,
-      "roe": 0.24014999,
-      "de": 116.176,
-      "fcf": 1118400000,
-      "rev_growth": 0.061,
-      "logo_url": "https://www.google.com/s2/favicons?domain=www.cbrands.com&sz=64",
-      "news": [
-        "$1 Million In Coca-Cola Paid Off, Mostly In 2026",
-        "Zacks Industry Outlook Highlights Anheuser-Busch InBev, Diageo, Constellation Brands, Brown-Forman and The Boston Beer Company",
-        "5 Alcohol Stocks to Watch as Tariffs Threaten Profit Margins",
-        "Constellation Brands’ Quarterly Earnings Preview: What You Need to Know",
-        "Better Dividend Stock for Retirees: PepsiCo vs. Constellation Brands",
-        "Constellation Brands vs. Energy Transfer: Which Dividend Stock Pays You More in 10 Years?",
-        "3 Dirt Cheap Consumer Stocks Trading Below Their Historical Valuations",
-        "McCormick or Constellation Brands: I Can Only Pick One Dividend Stock for the Next 10 Years. Here’s Mine",
-        "Wednesday’s Biggest Dividend Stock Calls From Wall Street: Constellation Brands, KB Home, Paychex, Viper Energy and More",
-        "Which Dates Could Move Constellation Brands Stock Most?"
+        "LEN, DHI, PHM Stock In Focus: US Homebuilder Lennar Set For Worst Year Since 2008, While Most Real Estate Stocks Tumble Amid Sales Lull",
+        "KB Home Stock Is Back at 2023 Prices After Earnings. Is It Time to Buy the Dip?",
+        "Lennar Stock Dives 29% in Past 6 Months: Should Investors Steer Clear?"
       ],
       "buffett_score": 4,
-      "ai_summary": "ข่าวสะท้อนความกังวลเรื่องภาษีนำเข้าที่อาจกระทบมาร์จิ้น: Moat แกร่งจากแบรนด์เครื่องดื่มในมือที่แข็งแกร่ง (คล้ายแนวคิดลงทุนโคคา-โคล่า) ปัญหาเรื่องภาษีเป็นเรื่องชั่วคราว และบริษัทยังทำกำไรได้ดี"
+      "ai_summary": "ข่าวหุ้นร่วงตามกลุ่มอสังหาริมทรัพย์จากความกังวลตลาดบ้าน แต่ด้วย D/E ต่ำแค่ 0.18x และ P/E 11.8x ทำให้ความกังวลนี้เป็นเพียงปัญหาชั่วคราว ธุรกิจยังแข็งแกร่ง"
     },
     {
       "symbol": "NVR",
-      "price": 4770.169921875,
-      "drawdown": -41.827196074695124,
-      "rsi": 21.644484053355157,
-      "sma200_pct": -22.484753850088325,
-      "vol_ratio": 0.7520351466597751,
-      "pe": 13.186007,
-      "mcap": 12620858368,
+      "price": 4703.8701171875,
+      "drawdown": -42.635730278201216,
+      "rsi": 12.773814593905797,
+      "sma200_pct": -23.446304974771724,
+      "vol_ratio": 1.0260416666666667,
+      "pe": 13.002737,
+      "mcap": 12445443072,
       "roe": 0.28297,
       "de": 32.173,
       "fcf": 706486656,
       "rev_growth": -0.082,
       "logo_url": "https://www.google.com/s2/favicons?domain=www.nvrinc.com&sz=64",
       "news": [
+        "NVR Stock Is Having a Worse Year Than 2007 or 2008",
         "How Much Could You Lose In KB Home Stock?",
         "Lennar Stock Dives 29% in Past 6 Months: Should Investors Steer Clear?",
         "Powell Industries and NVR have been highlighted as Zacks Bull and Bear of the Day",
@@ -209,131 +129,49 @@
         "How Is NVR’s Stock Performance Compared to Other Home Construction Stocks?",
         "Top homebuilder stocks to watch over the next 6 to 12 months",
         "Own D.R. Horton? You're Also Betting On Rates",
-        "Invesco S&P 500 Equal Weight (RSP) Buys $2.7 Million More Moderna on Nov. 25",
-        "NVR Stock: Is Wall Street Bullish or Bearish?"
+        "Invesco S&P 500 Equal Weight (RSP) Buys $2.7 Million More Moderna on Nov. 25"
       ],
       "buffett_score": 5,
-      "ai_summary": "ข่าวสะท้อนภาพรวมกลุ่มอสังหาฯ ที่ซบเซา: Moat แกร่งมากจากโมเดลธุรกิจที่ไม่เหมือนใครและการเงินสะอาด (D/E ต่ำ 0.32x) ราคาตกจากวัฏจักรชั่วคราวไม่ใช่พื้นฐานพัง ROE สูงถึง 28.3% ในราคาที่ถูกเหลือเชื่อ"
+      "ai_summary": "หุ้นรับสร้างบ้านยอดเยี่ยมที่มี Economic Moat สูงจากโมเดลธุรกิจที่ไม่ต้องซื้อที่ดินล่วงหน้า ROE สูงถึง 28.3% ข่าวร้ายเรื่องวิกฤตราคาหุ้นเป็นเพียงปัญหาวัฏจักรชั่วคราวจากอัตราดอกเบี้ย ถือเป็นธุรกิจชั้นยอดในราคาที่ถูกเหลือเชื่อ"
     },
     {
-      "symbol": "GL",
-      "price": 142.97000122070312,
-      "drawdown": -25.212560698231822,
-      "rsi": 21.75157163275503,
-      "sma200_pct": -11.385514123285098,
-      "vol_ratio": 0.6989449886963075,
-      "pe": 9.5696125,
-      "mcap": 10785618944,
-      "roe": 0.19264,
-      "de": 52.087,
-      "fcf": 1490551680,
-      "rev_growth": 0.055,
-      "logo_url": "https://www.google.com/s2/favicons?domain=home.globelifeinsurance.com&sz=64",
+      "symbol": "DHI",
+      "price": 127.08999633789062,
+      "drawdown": -25.111316802587414,
+      "rsi": 12.928053434504022,
+      "sma200_pct": -12.105286460622272,
+      "vol_ratio": 0.7373945474088792,
+      "pe": 12.570723,
+      "mcap": 33972006912,
+      "roe": 0.12124,
+      "de": 26.057,
+      "fcf": 2339000064,
+      "rev_growth": -0.032,
+      "logo_url": "https://www.google.com/s2/favicons?domain=www.drhorton.com&sz=64",
       "news": [
-        "Can GL Sustain Life Insurance Growth Amid Weak Sales Momentum?",
-        "How Is Globe Life's Stock Performance Compared to Other Insurance Stocks?",
-        "Globe Life (GL) Stock Gets Fair Value Trim As Analysts Weigh Health Margin Pressure",
-        "Globe Life (GL) Stock Could Be Undervalued On Its Earnings Strength",
-        "Why Is Globe Life (GL) Down 8.8% Since Last Earnings Report?",
-        "Are Wall Street Analysts Bullish on Globe Life’s Stock?",
-        "GL Stock Gains 22.3% in a Year: Here's What Investors Should Know",
-        "Zacks Industry Outlook Highlights Aflac, Unum, Globe, Trupanion and Employers",
-        "5 Accident & Health Insurers to Watch Despite Cost Pressure",
-        "1 S&P 500 stock to consider right now and 2 we avoid"
+        "NVR Stock Is Having a Worse Year Than 2007 or 2008",
+        "D.R. Horton’s Q1 2027 Earnings: What to Expect",
+        "David Einhorn Has 18% of His Stock Portfolio in Green Brick Partners. It’s Slid 26% Since Sept. 30",
+        "The Housing Market Is Struggling but These 3 Homebuilder Stocks Keep Returning Cash to Shareholders",
+        "CRH Can Rise Without A Housing Recovery",
+        "Michael Burry Found a Homebuilder at 0.6 Times Book. It’s Not Lennar",
+        "Opinion: Mortgage Rates Will “Stay Above 7% in 2027.” Home Depot’s Housing Rebound Will Have to Wait",
+        "KB Home (KBH) Misses Q4 Earnings Estimates",
+        "‘Your Husband Is a Bankruptcy Looking for a Place to Happen’: Dave Ramsey to Wife of Contractor With $600K in Debt",
+        "Lennar Stock Just Had Its Worst Week Since April 2020. Is Berkshire Early or Wrong?"
       ],
-      "buffett_score": 5,
-      "ai_summary": "ข่าวสะท้อนแรงกดดันยอดขายประกันและมาร์จิ้น: Moat ปานกลางในธุรกิจประกันภัย ปัญหามาจากปัจจัยชั่วคราวเรื่องต้นทุนและภาพรวมตลาด แต่พื้นฐานยังแน่นและ P/E ต่ำเพียง 9.6x"
-    },
-    {
-      "symbol": "ACIW",
-      "price": 44.08000183105469,
-      "drawdown": -30.14262615373436,
-      "rsi": 22.70032956938644,
-      "sma200_pct": -10.177562720809464,
-      "vol_ratio": 0.4972611331800125,
-      "pe": 27.042946,
-      "mcap": 4416575488,
-      "roe": 0.112349994,
-      "de": 57.484,
-      "fcf": 307488512,
-      "rev_growth": -0.115,
-      "logo_url": "https://www.google.com/s2/favicons?domain=www.aciworldwide.com&sz=64",
-      "news": [
-        "ACI Worldwide (ACIW) Stock Still Looks Cheap Following Its 55% Three Year Run",
-        "How AI Shopping Launch At ACI Worldwide (ACIW) Has Changed Its Investment Story",
-        "ACI Worldwide (ACIW) Launches Agentic Commerce As Fair Value Questions Return",
-        "ACI Worldwide (ACIW) Launches AI Shopping Tool For Merchants",
-        "ACI Worldwide introduces suite for AI-initiated purchases",
-        "UiPath And 2 More Undervalued AI Stocks",
-        "ACI Worldwide partners with Aevi on European retail payments",
-        "ACI’s CFO Talks Move to Interim CEO Seat",
-        "NEOPAY expands ACI Worldwide partnership for payments growth",
-        "What ACI Worldwide (ACIW)'s CEO Resignation Means For Shareholders"
-      ]
-    },
-    {
-      "symbol": "ADV",
-      "price": 20.940000534057617,
-      "drawdown": -55.86933572736066,
-      "rsi": 23.586431940542482,
-      "sma200_pct": -34.7874815771559,
-      "vol_ratio": 1.2635359991548254,
-      "pe": 3.065886,
-      "mcap": 267385072,
-      "roe": -0.58979,
-      "de": 402.848,
-      "fcf": 185289744,
-      "rev_growth": -0.001,
-      "logo_url": "https://www.google.com/s2/favicons?domain=www.youradv.com&sz=64",
-      "news": [
-        "Advantage Solutions: 3 Key Takeaways for Long-Term Investors",
-        "Advantage Solutions Inc (ADV) (Q3 2026) Earnings Call Highlights: Fourth Straight Quarter of ...",
-        "Advantage Solutions Inc. Q3 2026 Earnings Call Summary",
-        "Advantage (ADV) Q3 2026 Earnings Call Transcript",
-        "Advantage Solutions Q3 Earnings Call Highlights",
-        "Advantage Solutions Inc. (ADV) Reports Q3 Loss, Misses Revenue Estimates",
-        "Implied Volatility Surging for Advantage Solutions Stock Options",
-        "Advantage Solutions Highlights 18% Event Growth, Targets Deleveraging With Cash Flow",
-        "Advantage Solutions (ADV) Q2 2026 Earnings Call Transcript",
-        "Advantage Solutions Inc (ADV) (Q2 2026) Earnings Call Highlights: Experiential Growth Offsets ..."
-      ]
-    },
-    {
-      "symbol": "ALCO",
-      "price": 34.970001220703125,
-      "drawdown": -22.11065232779198,
-      "rsi": 23.713715644324125,
-      "sma200_pct": -11.227604795237388,
-      "vol_ratio": 0.40214477211796246,
-      "pe": 39.73864,
-      "mcap": 259529088,
-      "roe": 0.05583,
-      "de": 84.539,
-      "fcf": 15676000,
-      "rev_growth": 1.303,
-      "logo_url": "https://www.google.com/s2/favicons?domain=www.alicoinc.com&sz=64",
-      "news": [
-        "5 Agriculture Operations Stocks to Watch Amid Cost Pressures",
-        "Alico Continues Post-Citrus Transformation – Quarterly Update Report",
-        "Alico Continues Post-Citrus Transformation – Downloadable Quarterly Update Report",
-        "Alico (ALCO) Q4 2026 Earnings Call Transcript",
-        "Alico Inc (ALCO) (Q4 2026) Earnings Call Highlights: Citrus Wind-Down Complete as Land Strategy ...",
-        "Alico Q4 Earnings Call Highlights",
-        "Alico, Inc. Q4 2026 Earnings Call Summary",
-        "4 Unexpected Dividend Payers Income Investors Completely Overlook",
-        "Alico Maps Shift From Citrus to Florida Land Development at IDEAS Conference",
-        "Alico (ALCO) Q3 2026 Earnings Call Transcript"
-      ]
+      "buffett_score": 4,
+      "ai_summary": "ข่าวความกังวลเรื่องผลประกอบการและหุ้นอสังหาฯ ที่ปรับตัวลง แต่นี่เป็นเพียงวัฏจักรขาลงชั่วคราว D.R. Horton คือยักษ์ใหญ่ที่มีงบดุลแข็งแกร่งและ Moat จากการประหยัดต่อขนาด (Scale)"
     },
     {
       "symbol": "ARVN",
-      "price": 5.920000076293945,
-      "drawdown": -59.20055146167182,
-      "rsi": 24.267780590252613,
-      "sma200_pct": -30.378741298265133,
-      "vol_ratio": 1.3585744966306006,
-      "pe": -1.8636278,
-      "mcap": 387671264,
+      "price": 5.869999885559082,
+      "drawdown": -59.54514270871633,
+      "rsi": 17.333327399359817,
+      "sma200_pct": -30.70557698394749,
+      "vol_ratio": 1.5836229820036052,
+      "pe": -1.8478876,
+      "mcap": 384396992,
       "roe": -0.01762,
       "de": 1.44,
       "fcf": -46575000,
@@ -353,88 +191,125 @@
       ]
     },
     {
-      "symbol": "AMAL",
-      "price": 41.880001068115234,
-      "drawdown": -19.653579964964184,
-      "rsi": 24.382233461704757,
-      "sma200_pct": -7.2234785497970995,
-      "vol_ratio": 0.5624786840517354,
-      "pe": 10.289927,
-      "mcap": 1244043392,
-      "roe": 0.15296,
+      "symbol": "ATLO",
+      "price": 27.100000381469727,
+      "drawdown": -22.994428639756663,
+      "rsi": 17.97153163805588,
+      "sma200_pct": -9.775655158202317,
+      "vol_ratio": 0.7353277003882165,
+      "pe": 9.44251,
+      "mcap": 240030672,
+      "roe": 0.12528,
       "de": null,
       "fcf": null,
-      "rev_growth": 0.221,
-      "logo_url": "https://www.google.com/s2/favicons?domain=www.amalgamatedbank.com&sz=64",
+      "rev_growth": 0.276,
+      "logo_url": "https://www.google.com/s2/favicons?domain=www.amesnational.com&sz=64",
       "news": [
-        "Amalgamated Financial (AMAL) Stock Still Looks Undervalued After Its 172% Run",
-        "Is the Options Market Predicting a Spike in Amalgamated Financial Stock?",
-        "Are Finance Stocks Lagging  Agri Bank China (ACGBY) This Year?",
-        "27 Banks Hold Apartment Loans Worth Twice Their Capital",
-        "Is Agri Bank China (ACGBY) Stock Outpacing Its Finance Peers This Year?",
-        "How Investors May Respond To Amalgamated Financial (AMAL) New Risk And Sustainability Chiefs",
-        "Are Finance Stocks Lagging  Amalgamated Financial (AMAL) This Year?",
-        "Amalgamated: 3 Key Takeaways for Long-Term Investors",
-        "2 surging  stocks worth your attention and 1 we find risky",
-        "Are Finance Stocks Lagging  Arch Capital Group (ACGL) This Year?"
+        "Are Finance Stocks Lagging  Assurant (AIZ) This Year?",
+        "CSBB Trades at a Discount: Should You Buy, Sell or Hold?",
+        "Is Ames National (ATLO) Stock Outpacing Its Finance Peers This Year?",
+        "Are Finance Stocks Lagging  Ames National (ATLO) This Year?",
+        "What Makes Ames National (ATLO) a New Strong Buy Stock",
+        "Is Ames National (ATLO) Stock Outpacing Its Finance Peers This Year?",
+        "Best Income Stocks to Buy for October 22nd",
+        "Ames National (ATLO) Stock Stays Quiet As Q3 Earnings Lift Profitability",
+        "Ames National (ATLO) Surpasses Q3 Earnings and Revenue Estimates",
+        "Ames National: Q3 Earnings Snapshot"
       ]
     },
     {
-      "symbol": "DHI",
-      "price": 130.47999572753906,
-      "drawdown": -23.113742651588666,
-      "rsi": 24.61487089346106,
-      "sma200_pct": -9.803423111886211,
-      "vol_ratio": 0.6361931096934856,
-      "pe": 12.9060335,
-      "mcap": 34878177280,
-      "roe": 0.12124,
-      "de": 26.057,
-      "fcf": 2339000064,
-      "rev_growth": -0.032,
-      "logo_url": "https://www.google.com/s2/favicons?domain=www.drhorton.com&sz=64",
+      "symbol": "CRM",
+      "price": 152.9499969482422,
+      "drawdown": -42.725487293984735,
+      "rsi": 18.078686544968917,
+      "sma200_pct": -21.259747048939246,
+      "vol_ratio": 0.686048557267521,
+      "pe": 13.6319065,
+      "mcap": 121748201472,
+      "roe": 0.19033001,
+      "de": 103.174,
+      "fcf": 17157874688,
+      "rev_growth": 0.134,
+      "logo_url": "https://www.google.com/s2/favicons?domain=www.salesforce.com&sz=64",
       "news": [
-        "D.R. Horton’s Q1 2027 Earnings: What to Expect",
-        "David Einhorn Has 18% of His Stock Portfolio in Green Brick Partners. It’s Slid 26% Since Sept. 30",
-        "The Housing Market Is Struggling but These 3 Homebuilder Stocks Keep Returning Cash to Shareholders",
-        "CRH Can Rise Without A Housing Recovery",
-        "Michael Burry Found a Homebuilder at 0.6 Times Book. It’s Not Lennar",
-        "Opinion: Mortgage Rates Will “Stay Above 7% in 2027.” Home Depot’s Housing Rebound Will Have to Wait",
-        "KB Home (KBH) Misses Q4 Earnings Estimates",
-        "‘Your Husband Is a Bankruptcy Looking for a Place to Happen’: Dave Ramsey to Wife of Contractor With $600K in Debt",
-        "Lennar Stock Just Had Its Worst Week Since April 2020. Is Berkshire Early or Wrong?",
-        "D.R. Horton (DHI) Draws Fresh Focus As Charter Changes Put Valuation In View"
+        "CrowdStrike and Datadog surge as SaaSpocalypse 2.0 leaves Salesforce and ServiceNow in the dust: Chart of the Day",
+        "Bill Ackman Says Stocks Are “Stupid Cheap.” 5 Undervalued Stocks With Massive Upside According to Wall Street",
+        "Oracle Is Down 40% in 2026 While Palantir Is Up 28%: Which Is the Better Buy?",
+        "Salesforce Posted Record Revenue and Is Down 38.5% in 2026. Time to Sell, or Load Up?",
+        "Which ETFs Hold Palo Alto Networks As Software Stocks Slip?",
+        "ServiceNow, Salesforce, and Datadog: three SaaS stocks to watch in 2027",
+        "Salesforce Is Down 21% in a Month. What Will It Take to Get CRM Stock Back to $195?",
+        "Salesforce (CRM) Faces AI Agent Pressure, Is It Still A Bargain?",
+        "About 1 Billion Anthropic Shares Unlock by Feb. 2. Who Buys the Unlocked Shares?",
+        "How Much Further Could Oracle Stock Fall?"
       ],
       "buffett_score": 4,
-      "ai_summary": "ข่าวสะท้อนความซบเซาของตลาดที่อยู่อาศัยสหรัฐฯ: Moat ดีในฐานะผู้นำรับสร้างบ้านรายใหญ่ ปัญหาเกิดจากวัฏจักรตลาดชั่วคราว งบการเงินแข็งแกร่ง (D/E ต่ำ 0.26x) น่าสนใจสะสมเมื่อตลาดตกใจ"
+      "ai_summary": "ข่าวความกังวลเรื่องความกดดันในกลุ่ม SaaS (SaaSpocalypse 2.0) ทำให้ราคาหุ้นร่วงหนัก แม้บริษัทจะมีรายได้เติบโตดี 13.4% และ ROE 19% แต่ธุรกิจเทคโนโลยีมีความเปลี่ยนแปลงเร็ว เกินกว่าวงกลมความสามารถ (Circle of Competence) ของผม"
     },
     {
-      "symbol": "AFRI",
-      "price": 11.0600004196167,
-      "drawdown": -21.33712596348404,
-      "rsi": 24.91101294554616,
-      "sma200_pct": 1.3351815682838395,
-      "vol_ratio": 2.478555064201609,
-      "pe": null,
-      "mcap": 307242176,
-      "roe": -2.02205,
-      "de": 2394.262,
-      "fcf": 11987750,
-      "rev_growth": -0.222,
-      "logo_url": "https://www.google.com/s2/favicons?domain=forafric.com&sz=64",
+      "symbol": "STZ",
+      "price": 128.13999938964844,
+      "drawdown": -22.2734590509579,
+      "rsi": 18.993855884471714,
+      "sma200_pct": -6.435532092557819,
+      "vol_ratio": 1.4824802841937117,
+      "pe": 11.502692,
+      "mcap": 21684391936,
+      "roe": 0.24014999,
+      "de": 116.176,
+      "fcf": 1118400000,
+      "rev_growth": 0.061,
+      "logo_url": "https://www.google.com/s2/favicons?domain=www.cbrands.com&sz=64",
       "news": [
-        "The past three years for Forafric Global (NASDAQ:AFRI) investors has not been profitable"
+        "Constellation Brands or Aflac: Only One Gets My Dividend Dollars for the Next 10 Years",
+        "Sin Stocks Investing: Can Resilient Demand Fuel Long-Term Gains?",
+        "$1 Million In Coca-Cola Paid Off, Mostly In 2026",
+        "Zacks Industry Outlook Highlights Anheuser-Busch InBev, Diageo, Constellation Brands, Brown-Forman and The Boston Beer Company",
+        "5 Alcohol Stocks to Watch as Tariffs Threaten Profit Margins",
+        "Constellation Brands’ Quarterly Earnings Preview: What You Need to Know",
+        "Better Dividend Stock for Retirees: PepsiCo vs. Constellation Brands",
+        "Constellation Brands vs. Energy Transfer: Which Dividend Stock Pays You More in 10 Years?",
+        "3 Dirt Cheap Consumer Stocks Trading Below Their Historical Valuations",
+        "McCormick or Constellation Brands: I Can Only Pick One Dividend Stock for the Next 10 Years. Here’s Mine"
+      ],
+      "buffett_score": 4
+    },
+    {
+      "symbol": "ACNB",
+      "price": 56.90999984741211,
+      "drawdown": -15.791409984996696,
+      "rsi": 19.532030075187976,
+      "sma200_pct": -1.8700032538704965,
+      "vol_ratio": 0.34107809763030045,
+      "pe": 10.697368,
+      "mcap": 578452160,
+      "roe": 0.13375,
+      "de": null,
+      "fcf": null,
+      "rev_growth": 0.023,
+      "logo_url": "https://www.google.com/s2/favicons?domain=www.acnb.com&sz=64",
+      "news": [
+        "Bullish upgraded, Coinbase downgraded: Wall Street's top analyst calls",
+        "Is American Tower (AMT) Stock Outpacing Its Finance Peers This Year?",
+        "ACNB (ACNB) Q3 Earnings and Revenues Top Estimates",
+        "ACNB: Q3 Earnings Snapshot",
+        "Why ACNB (ACNB) is a Great Dividend Stock Right Now",
+        "Why ACNB (ACNB) is a Top Dividend Stock for Your Portfolio",
+        "Has ACNB (ACNB) Outpaced Other Finance Stocks This Year?",
+        "ACNB (ACNB) is a Top Dividend Stock Right Now: Should You Buy?",
+        "Is Brookfield Infrastructure Partners (BIP) Outperforming Other Finance Stocks This Year?",
+        "This is Why  ACNB (ACNB) is a Great Dividend Stock"
       ]
     },
     {
       "symbol": "AMRN",
-      "price": 10.84000015258789,
-      "drawdown": -37.3772357768369,
-      "rsi": 25.000041106589393,
-      "sma200_pct": -19.916960982419496,
-      "vol_ratio": 2.4803260258572233,
-      "pe": 11.061224,
-      "mcap": 455739072,
+      "price": 10.270000457763672,
+      "drawdown": -40.67012839619081,
+      "rsi": 19.594637262596535,
+      "sma200_pct": -23.98335757216134,
+      "vol_ratio": 2.1535641814492372,
+      "pe": 10.479592,
+      "mcap": 431774944,
       "roe": -0.042379998,
       "de": 1.713,
       "fcf": 39855376,
@@ -454,41 +329,41 @@
       ]
     },
     {
-      "symbol": "AMCR",
-      "price": 41.2599983215332,
-      "drawdown": -15.754705101236032,
-      "rsi": 25.678058350475354,
-      "sma200_pct": -0.46939568228956563,
-      "vol_ratio": 0.7430892670933946,
-      "pe": 17.708155,
-      "mcap": 19055753216,
-      "roe": 0.092530005,
-      "de": 133.986,
-      "fcf": 896625024,
-      "rev_growth": 0.067,
-      "logo_url": "https://www.google.com/s2/favicons?domain=www.amcor.com&sz=64",
+      "symbol": "ARWR",
+      "price": 43.47999954223633,
+      "drawdown": -54.46643573679108,
+      "rsi": 20.236917994907216,
+      "sma200_pct": -36.561689518097396,
+      "vol_ratio": 0.5579044541887838,
+      "pe": -11.519193,
+      "mcap": 6146680320,
+      "roe": -2.58931,
+      "de": 2786.66,
+      "fcf": -586995392,
+      "rev_growth": -0.853,
+      "logo_url": "https://www.google.com/s2/favicons?domain=arrowheadpharma.com&sz=64",
       "news": [
-        "Better Dividend Stock: Atlantic Union Bankshares vs. Amcor",
-        "If You Ran IP, What Would You Do?",
-        "How Is Amcor’s Stock Performance Compared to Other Materials Stocks?",
-        "Better Dividend Stock for Retirees: Bank of America vs. Amcor",
-        "Verizon or Amcor: Only One Gets My Dividend Dollars for the Next 10 Years",
-        "How Investors Are Reacting To Amcor (AMCR) Lowered Earnings Outlook",
-        "Amcor (AMCR) Could Be 17% Undervalued On Lowered Earnings Outlook",
-        "Amcor (AMCR) Stock Still Looks Undervalued Following A 10% Five Year Decline",
-        "How Much Higher Can AMCR Stock Climb From Here?",
-        "Packaging Stocks Could Benefit From Lower Oil, Interest Rates and Dollar, BofA Says"
+        "Arrowhead (ARWR) Cut Triglycerides by About 80%. Can It Turn Data Into Sales?",
+        "UBS names top small- and mid-cap biotech picks for 2027",
+        "Piper Sandler names top picks in biotech for 2027",
+        "ARWR: ARO-ALK7 Demonstrates Promising Incremental Weight Loss and Improved Body Composition",
+        "Absci dips on ‘noisy’ hair loss data; Capricor CEO resigns",
+        "Did Better Obesity Combo Data Just Shift Arrowhead Pharmaceuticals' (ARWR) Investment Narrative?",
+        "Arrowhead Pharmaceuticals’ Obesity Drug Combo Shows Greater Weight Loss in Early Study",
+        "Arrowhead Pharmaceuticals Maps REDEMPLO Expansion, Targets 2027 Approval",
+        "Arrowhead Pharmaceuticals Awaits FDA Decision on REDEMPLO Expansion as Pipeline Advances",
+        "Arrowhead details updated data for RNAi obesity drug"
       ]
     },
     {
       "symbol": "CLX",
-      "price": 104.23999786376953,
-      "drawdown": -15.952474668200423,
-      "rsi": 27.758868104939225,
-      "sma200_pct": 8.74005351460766,
-      "vol_ratio": 0.9910701774499688,
-      "pe": 18.748201,
-      "mcap": 12628404224,
+      "price": 102.73999786376953,
+      "drawdown": -17.16191279348469,
+      "rsi": 20.272888466190295,
+      "sma200_pct": 7.203876041684014,
+      "vol_ratio": 0.6522193211488251,
+      "pe": 18.478416,
+      "mcap": 12446683136,
       "roe": 5.34363,
       "de": 4623.14,
       "fcf": 207124992,
@@ -506,788 +381,1439 @@
         "Is Clorox (CLX) Below Fair Value on Future Cash Flow?",
         "Clorox (CLX) Faces A Leadership Change, Is The Stock Already Pricey?"
       ],
-      "buffett_score": 4,
-      "ai_summary": "ข่าวสะท้อนความกังวลเรื่องความสามารถในการทำกำไรและปันผล: Moat สูงจากความเป็นสินค้าอุปโภคบริโภคผูกขาดในใจผู้บริโภค แต่ D/E สูงถึง 46x ทำให้ปู่กังวลเรื่องภาระหนี้สินแม้ ROE จะดูสูงมากก็ตาม"
+      "buffett_score": 4
     },
     {
-      "symbol": "NTRS",
-      "price": 156.2899932861328,
-      "drawdown": -19.377637903640615,
-      "rsi": 27.804328200097075,
-      "sma200_pct": -6.934914282616983,
-      "vol_ratio": 0.5031961515915625,
-      "pe": 12.172118,
-      "mcap": 28306900992,
-      "roe": 0.1844,
-      "de": null,
-      "fcf": null,
-      "rev_growth": 0.121,
-      "logo_url": "https://www.google.com/s2/favicons?domain=www.northerntrust.com&sz=64",
+      "symbol": "GL",
+      "price": 141.1300048828125,
+      "drawdown": -26.1750606161205,
+      "rsi": 20.329204140505695,
+      "sma200_pct": -12.531850094691373,
+      "vol_ratio": 0.5511821955655518,
+      "pe": 9.446453,
+      "mcap": 10646810624,
+      "roe": 0.19264,
+      "de": 52.087,
+      "fcf": 1490551680,
+      "rev_growth": 0.055,
+      "logo_url": "https://www.google.com/s2/favicons?domain=home.globelifeinsurance.com&sz=64",
       "news": [
-        "Is SSB Well-Positioned to Maintain Its Capital Return Strategy?",
-        "Northern Trust Stock Rises 14.6% YTD: Is There Room for Further Gains?",
-        "What You Need to Know Ahead of Northern Trust's Earnings Release",
-        "3 U.S. Dividend Stocks That Look Stronger as Treasury Yields Stay Higher",
-        "Can NTRS' Strong Liquidity Sustain Buybacks and Dividend Growth?",
-        "Is Northern Trust STOXX Global ESG Select ETF (ESGG) a Strong ETF Right Now?",
-        "3 Financial Stocks Where Higher Rates Could Reshape Cash Management Fees",
-        "A Northern Trust Director Just Bought $503,000 of Stock. Even Wall Street’s Lowest Target Is Above What He Paid",
-        "How Is Northern Trust’s Stock Performance Compared to Other Financial Stocks?",
-        "Northern Trust Is Down Nearly 13% in a Month and These 3 Custody Banks Keep Growing Their Dividends"
+        "Can GL Sustain Life Insurance Growth Amid Weak Sales Momentum?",
+        "How Is Globe Life's Stock Performance Compared to Other Insurance Stocks?",
+        "Globe Life (GL) Stock Gets Fair Value Trim As Analysts Weigh Health Margin Pressure",
+        "Globe Life (GL) Stock Could Be Undervalued On Its Earnings Strength",
+        "Why Is Globe Life (GL) Down 8.8% Since Last Earnings Report?",
+        "Are Wall Street Analysts Bullish on Globe Life’s Stock?",
+        "GL Stock Gains 22.3% in a Year: Here's What Investors Should Know",
+        "Zacks Industry Outlook Highlights Aflac, Unum, Globe, Trupanion and Employers",
+        "5 Accident & Health Insurers to Watch Despite Cost Pressure",
+        "1 S&P 500 stock to consider right now and 2 we avoid"
       ],
-      "buffett_score": 3
+      "buffett_score": 5,
+      "ai_summary": "ข่าวระบุว่ายอดขายประกันชะลอตัวและมาร์จิ้นกดดัน แต่นี่คือปัญหาชั่วคราว บริษัทมี Moat จากฐานลูกค้าประกันชีวิตที่มั่นคง P/E ต่ำเพียง 9.4x และ ROE แข็งแกร่ง 19.3% น่าสนใจสะสม"
     },
     {
-      "symbol": "BMY",
-      "price": 56.40999984741211,
-      "drawdown": -16.966460028699686,
-      "rsi": 28.441053343981608,
-      "sma200_pct": -5.2196767270784585,
-      "vol_ratio": 0.5712715208386502
+      "symbol": "HD",
+      "price": 324.489990234375,
+      "drawdown": -16.073492454071513,
+      "rsi": 20.8825409780317,
+      "sma200_pct": 0.16667215526085574,
+      "vol_ratio": 0.6552529721867782,
+      "pe": 22.771227,
+      "mcap": 323793059840,
+      "roe": 0.94803,
+      "de": 341.739,
+      "fcf": 11576625152,
+      "rev_growth": 0.049,
+      "logo_url": "https://www.google.com/s2/favicons?domain=www.homedepot.com&sz=64",
+      "news": [
+        "New Year’s Day 2027: What’s open & what’s closed?",
+        "Home Depot (HD) Falls More Steeply Than Broader Market: What Investors Need to Know",
+        "Home Depot (HD) Detracted in Q3 Amid Frozen Housing Market Conditions",
+        "Buy, Sell Or Hold Lowe's Stock At $220?",
+        "The Home Depot Has Fallen 4% This Year: TD Cowen Says 27% Gains to Come in 2027",
+        "Home Depot Stock Needs Sales, Not A Housing Rebound",
+        "$1 Million In Consumer Fund XLY Fell To $410,000 By 2009. It Healed Before The S&P 500",
+        "Better Dividend Stock for Retirees: Altria vs. Home Depot",
+        "Home Depot Pays a Bigger Dividend but Lowe’s Is Growing Its Payout More Than Twice as Fast",
+        "All 30 Dow Jones Stocks Ranked: Buy, Sell or Hold?"
+      ],
+      "buffett_score": 4
     },
     {
-      "symbol": "AGYS",
-      "price": 106.87999725341797,
-      "drawdown": -15.174605354430184,
-      "rsi": 29.072390054170995,
-      "sma200_pct": 9.20357645134023,
-      "vol_ratio": 0.5772249728293685
-    },
-    {
-      "symbol": "TTWO",
-      "price": 208.82000732421875,
-      "drawdown": -21.478526958264794,
-      "rsi": 29.279666041971254,
-      "sma200_pct": -5.2400423824004445,
-      "vol_ratio": 0.37500203169443314
-    },
-    {
-      "symbol": "MTB",
-      "price": 191.39999389648438,
-      "drawdown": -24.099127613849415,
-      "rsi": 29.33332429109268,
-      "sma200_pct": -12.734324649682796,
-      "vol_ratio": 0.5718608863110113
-    },
-    {
-      "symbol": "ASMB",
-      "price": 22.75,
-      "drawdown": -38.53012420494068,
-      "rsi": 29.629610941120433,
-      "sma200_pct": -13.078197212168202,
-      "vol_ratio": 1.0232809962100704
-    },
-    {
-      "symbol": "ALRS",
-      "price": 29.170000076293945,
-      "drawdown": -17.18387692198709,
-      "rsi": 30.289690185643934,
-      "sma200_pct": -2.1647129610155655,
-      "vol_ratio": 0.6853046594982078
-    },
-    {
-      "symbol": "AROW",
-      "price": 33.5099983215332,
-      "drawdown": -20.30145033689398,
-      "rsi": 30.384623849172883,
-      "sma200_pct": -9.326508947718217,
-      "vol_ratio": 0.4483119959907057
-    },
-    {
-      "symbol": "KEY",
-      "price": 18.1200008392334,
-      "drawdown": -23.22479209525503,
-      "rsi": 30.508473480408284,
-      "sma200_pct": -13.050289754578815,
-      "vol_ratio": 0.4528401273950174
-    },
-    {
-      "symbol": "TROW",
-      "price": 94.37999725341797,
-      "drawdown": -20.557942870508434,
-      "rsi": 30.689763534187804,
-      "sma200_pct": -7.587169592919136,
-      "vol_ratio": 0.7348233268798927
-    },
-    {
-      "symbol": "RF",
-      "price": 24.5,
-      "drawdown": -22.94717252263888,
-      "rsi": 30.712514937788498,
-      "sma200_pct": -11.763612614984458,
-      "vol_ratio": 0.5585714504702959
-    },
-    {
-      "symbol": "PHM",
-      "price": 113.43000030517578,
-      "drawdown": -20.8163972658696,
-      "rsi": 30.813359090964227,
-      "sma200_pct": -7.095957316306739,
-      "vol_ratio": 0.5806313383802314
-    },
-    {
-      "symbol": "ADSK",
-      "price": 220.17999267578125,
-      "drawdown": -27.010544983482205,
-      "rsi": 31.006842016745097,
-      "sma200_pct": -5.470828635307283,
-      "vol_ratio": 0.5897363829390533
-    },
-    {
-      "symbol": "XYZ",
-      "price": 72.63999938964844,
-      "drawdown": -18.74265661680911,
-      "rsi": 31.049575489849346,
-      "sma200_pct": -2.832492093439979,
-      "vol_ratio": 0.6608968879748482
-    },
-    {
-      "symbol": "LYB",
-      "price": 48.40999984741211,
-      "drawdown": -40.411241248025014,
-      "rsi": 31.75728302140891,
-      "sma200_pct": -22.15216293954245,
-      "vol_ratio": 0.6160871011782523
-    },
-    {
-      "symbol": "TOP.BK",
-      "price": 53.25,
-      "drawdown": -32.594936708860764,
-      "rsi": 31.818181818181827,
-      "sma200_pct": -3.3840083359487543,
-      "vol_ratio": 0.023715990467280287
-    },
-    {
-      "symbol": "ADBT",
-      "price": 6.0,
-      "drawdown": -99.54545454545455,
-      "rsi": 31.884057908417716,
-      "sma200_pct": -87.23564735568945,
-      "vol_ratio": 4.653920640202026
-    },
-    {
-      "symbol": "WSM",
-      "price": 175.14999389648438,
-      "drawdown": -36.18145887916374,
-      "rsi": 32.16800935746578,
-      "sma200_pct": -18.545535523487715,
-      "vol_ratio": 0.6919395195533271
-    },
-    {
-      "symbol": "CARR",
-      "price": 50.529998779296875,
-      "drawdown": -33.65174238036931,
-      "rsi": 32.36319825278875,
-      "sma200_pct": -15.452758245657,
-      "vol_ratio": 0.49909965314357213
-    },
-    {
-      "symbol": "AMZD",
-      "price": 7.739999771118164,
-      "drawdown": -32.4722190278778,
-      "rsi": 32.5334041202437,
-      "sma200_pct": -11.481702395788924,
-      "vol_ratio": 0.3867493556595486
-    },
-    {
-      "symbol": "MC.PA",
-      "price": 375.5,
-      "drawdown": -40.85260977816659,
-      "rsi": 32.69513057844999,
-      "sma200_pct": -13.634076313177932,
-      "vol_ratio": 0.4599434010984066
-    },
-    {
-      "symbol": "BABA",
-      "price": 81.68000030517578,
-      "drawdown": -54.4836299794685,
-      "rsi": 32.72133112606305,
-      "sma200_pct": -27.54363086375547,
-      "vol_ratio": 1.1006150406219253
-    },
-    {
-      "symbol": "ACT",
-      "price": 41.95000076293945,
-      "drawdown": -16.485476178166987,
-      "rsi": 32.72357644782048,
-      "sma200_pct": -5.748451994975486,
-      "vol_ratio": 0.7200865596278931
-    },
-    {
-      "symbol": "ACN",
-      "price": 230.7100067138672,
-      "drawdown": -18.460598878735464,
-      "rsi": 32.75414512355459,
-      "sma200_pct": 21.163794330562048,
-      "vol_ratio": 0.35303531036982455
-    },
-    {
-      "symbol": "ARWR",
-      "price": 43.68000030517578,
-      "drawdown": -54.25698891784278,
-      "rsi": 32.87903536850027,
-      "sma200_pct": -36.334395648014336,
-      "vol_ratio": 0.6770884526373165
-    },
-    {
-      "symbol": "AOS",
-      "price": 61.720001220703125,
-      "drawdown": -23.265201074563542,
-      "rsi": 33.10612290683741,
-      "sma200_pct": 1.5560664480352904,
-      "vol_ratio": 0.5648075591701346
-    },
-    {
-      "symbol": "RJF",
-      "price": 152.77999877929688,
-      "drawdown": -16.103602621254744,
-      "rsi": 33.79525797386157,
-      "sma200_pct": -4.0460673176821285,
-      "vol_ratio": 0.5667337215457914
-    },
-    {
-      "symbol": "EFX",
-      "price": 172.72000122070312,
-      "drawdown": -23.548580375296297,
-      "rsi": 33.804176059518596,
-      "sma200_pct": 0.4589539786004267,
-      "vol_ratio": 0.7271209158225483
-    },
-    {
-      "symbol": "GLD",
-      "price": 324.239990234375,
-      "drawdown": -36.386112915635096,
-      "rsi": 33.866645138897624,
-      "sma200_pct": -16.692480027943333,
-      "vol_ratio": 0.8798550676582032
-    },
-    {
-      "symbol": "EBAY",
-      "price": 98.86000061035156,
-      "drawdown": -22.384370417813205,
-      "rsi": 34.44928011164917,
-      "sma200_pct": -8.280073365250146,
-      "vol_ratio": 0.6414144421224831
-    },
-    {
-      "symbol": "ALGN",
-      "price": 146.17999267578125,
-      "drawdown": -27.07044956332336,
-      "rsi": 34.45848174980404,
-      "sma200_pct": -11.213775644730074,
-      "vol_ratio": 0.7454126931930286
-    },
-    {
-      "symbol": "USB",
-      "price": 53.31999969482422,
-      "drawdown": -18.55345966496457,
-      "rsi": 34.76784127399685,
-      "sma200_pct": -7.439772910028183,
-      "vol_ratio": 0.6234195033798823
-    },
-    {
-      "symbol": "UBER",
-      "price": 58.86000061035156,
-      "drawdown": -33.29555526369873,
-      "rsi": 34.879717371462846,
-      "sma200_pct": -17.105420569408018,
-      "vol_ratio": 0.9398675893507268
-    },
-    {
-      "symbol": "GIS",
-      "price": 30.979999542236328,
-      "drawdown": -34.14514567652561,
-      "rsi": 34.89581436194203,
-      "sma200_pct": -9.878665506322523,
-      "vol_ratio": 0.6827510463029712
-    },
-    {
-      "symbol": "AGEN",
-      "price": 5.630000114440918,
-      "drawdown": -45.39282361493611,
-      "rsi": 34.92407997582923,
-      "sma200_pct": -0.10202515127183541,
-      "vol_ratio": 0.9395251476744853
+      "symbol": "ACIW",
+      "price": 43.25,
+      "drawdown": -31.45800151209525,
+      "rsi": 21.250022517295932,
+      "sma200_pct": -11.902079984563521,
+      "vol_ratio": 0.6769835554770542,
+      "pe": 26.533743,
+      "mcap": 4333413888,
+      "roe": 0.112349994,
+      "de": 57.484,
+      "fcf": 307488512,
+      "rev_growth": -0.115,
+      "logo_url": "https://www.google.com/s2/favicons?domain=www.aciworldwide.com&sz=64",
+      "news": [
+        "ACI Worldwide (ACIW) Stock Still Looks Cheap Following Its 55% Three Year Run",
+        "How AI Shopping Launch At ACI Worldwide (ACIW) Has Changed Its Investment Story",
+        "ACI Worldwide (ACIW) Launches Agentic Commerce As Fair Value Questions Return",
+        "ACI Worldwide (ACIW) Launches AI Shopping Tool For Merchants",
+        "ACI Worldwide introduces suite for AI-initiated purchases",
+        "UiPath And 2 More Undervalued AI Stocks",
+        "ACI Worldwide partners with Aevi on European retail payments",
+        "ACI’s CFO Talks Move to Interim CEO Seat",
+        "NEOPAY expands ACI Worldwide partnership for payments growth",
+        "What ACI Worldwide (ACIW)'s CEO Resignation Means For Shareholders"
+      ]
     },
     {
       "symbol": "LOW",
-      "price": 220.0,
-      "drawdown": -23.622630101904768,
-      "rsi": 34.95935643742017,
-      "sma200_pct": 2.0768222433565198,
-      "vol_ratio": 0.788113524303031
+      "price": 215.5500030517578,
+      "drawdown": -25.167534933546985,
+      "rsi": 21.261028495435113,
+      "sma200_pct": 0.06412389972910294,
+      "vol_ratio": 0.8341366309413127,
+      "pe": 18.083054,
+      "mcap": 120933883904,
+      "roe": null,
+      "de": null,
+      "fcf": 6155500032,
+      "rev_growth": 0.093,
+      "logo_url": "https://www.google.com/s2/favicons?domain=corporate.lowes.com&sz=64",
+      "news": [
+        "Buy, Sell Or Hold Lowe's Stock At $220?",
+        "The Home Depot Has Fallen 4% This Year: TD Cowen Says 27% Gains to Come in 2027",
+        "Lowe's (LOW) Stock Could Be Cheap Based On Future Cash Flow",
+        "Home Depot Pays a Bigger Dividend but Lowe’s Is Growing Its Payout More Than Twice as Fast",
+        "Lowe's Is Growing Around Its Do-It-Yourself Slowdown",
+        "Home Depot's Repair & Maintenance Sales Rise: Is It Sustainable?",
+        "Archer-Daniels-Midland or Lowe’s: The One Dividend Stock I’d Hold for the Next 10 Years",
+        "Home Depot or Lowe’s? $1,000 in the Smaller Rival Came Out More Than $300 Ahead Over the Past Decade",
+        "Avient or Lowe’s: Only One Gets My Dividend Dollars for the Next 10 Years",
+        "Lowe’s or Spire: Only One Gets My Dividend Dollars for the Next 20 Years"
+      ]
     },
     {
-      "symbol": "AMDD",
-      "price": 23.200000762939453,
-      "drawdown": -75.88249164772843,
-      "rsi": 35.04101714123773,
-      "sma200_pct": -34.62345585040891,
-      "vol_ratio": 0.3324733956788133
-    },
-    {
-      "symbol": "IT",
-      "price": 176.91000366210938,
-      "drawdown": -30.7972132356088,
-      "rsi": 35.0586769679511,
-      "sma200_pct": 3.856658547605206,
-      "vol_ratio": 0.45118269992082344
+      "symbol": "HAS",
+      "price": 103.9000015258789,
+      "drawdown": -16.130480692956407,
+      "rsi": 22.484817841139133,
+      "sma200_pct": 8.894816731828364,
+      "vol_ratio": 0.6383372022205402,
+      "pe": 15.484352,
+      "mcap": 14531723264,
+      "roe": 1.3978101,
+      "de": 410.35,
+      "fcf": 804499968,
+      "rev_growth": 0.15,
+      "logo_url": "https://www.google.com/s2/favicons?domain=corporate.hasbro.com&sz=64",
+      "news": [
+        "T-Bills Now Pay About What SPYD Does: Switch?",
+        "Hasbro (HAS) Sees a More Significant Dip Than Broader Market: Some Facts to Know",
+        "Billionaire Andreas Halvorsen Increased His Stake in This Toy Company by 64% as a Single Card Game Generated $600 Million in Quarterly Revenue",
+        "Hasbro vs. JAKKS Pacific: Which Toy Stock Is a Better Buy for 2027?",
+        "Retail Therapy: Consumer ETFs Diverge As EVGO, GM And Albertsons Rally — ELF, HAS And SIG Drag",
+        "Is Hasbro Stock Outperforming the Nasdaq?",
+        "Christmas Toy Prices Jump 8.7%, but There's a Bigger Twist",
+        "Hasbro (HAS) Advances While Market Declines: Some Information for Investors",
+        "Hasbro Was the S&P 500’s Worst Stock Monday, Days Before Christmas",
+        "Can Hasbro's $700M Licensing Engine Accelerate Growth in 2027?"
+      ],
+      "buffett_score": 4
     },
     {
       "symbol": "VNM",
-      "price": 14.989999771118164,
-      "drawdown": -23.405923790747917,
-      "rsi": 35.09352671036346,
-      "sma200_pct": -13.003879428015258,
-      "vol_ratio": 0.8028185433208554
+      "price": 14.890000343322754,
+      "drawdown": -23.91688869471015,
+      "rsi": 22.81873168103553,
+      "sma200_pct": -13.529873373435256,
+      "vol_ratio": 0.9256997185193053,
+      "pe": 10.615333,
+      "mcap": null,
+      "roe": null,
+      "de": null,
+      "fcf": null,
+      "rev_growth": null,
+      "logo_url": null,
+      "news": [
+        "Vietnam Consumer Stocks With Cost Relief Tailwinds Investors Should Watch",
+        "3 Emerging Markets ETFs to Maximize Exposure to High-Potential Countries"
+      ],
+      "buffett_score": 5,
+      "ai_summary": "ข่าวสะท้อนโอกาสจากต้นทุนที่ลดลงในเวียดนาม แม้ข้อมูลการเงินจะจำกัด แต่เป็นตัวแทนที่ดีในการลงทุนตลาดเกิดใหม่ เป็นปัญหาชั่วคราวตามภาวะตลาด"
     },
     {
-      "symbol": "ADBE",
-      "price": 205.00999450683594,
-      "drawdown": -42.29459260659742,
-      "rsi": 35.11187150520094,
-      "sma200_pct": -14.545040248367064,
-      "vol_ratio": 0.547657946291542
+      "symbol": "GLD",
+      "price": 322.2300109863281,
+      "drawdown": -36.78045845220739,
+      "rsi": 23.281942851272916,
+      "sma200_pct": -17.06165881079539,
+      "vol_ratio": 0.7683628595939658
     },
     {
-      "symbol": "ABSI",
-      "price": 7.900000095367432,
-      "drawdown": -37.026703488859155,
-      "rsi": 35.15112070187914,
-      "sma200_pct": 1.3167989920905774,
-      "vol_ratio": 0.35441386593775237
+      "symbol": "APOG",
+      "price": 42.060001373291016,
+      "drawdown": -16.215867263730818,
+      "rsi": 23.42690733123925,
+      "sma200_pct": 5.983718201707119,
+      "vol_ratio": 0.43843970139838084
     },
     {
-      "symbol": "TFC",
-      "price": 42.790000915527344,
-      "drawdown": -20.683723969078464,
-      "rsi": 35.301497844646846,
-      "sma200_pct": -10.531725148543428,
-      "vol_ratio": 0.6105713784756721
+      "symbol": "AMAL",
+      "price": 41.150001525878906,
+      "drawdown": -21.054077776569024,
+      "rsi": 23.529447439393962,
+      "sma200_pct": -8.876630053129709,
+      "vol_ratio": 0.7767191921289686
     },
     {
-      "symbol": "CFG",
-      "price": 55.75,
-      "drawdown": -25.40241993928456,
-      "rsi": 35.36842747738487,
-      "sma200_pct": -13.332918250923695,
-      "vol_ratio": 0.4592135189756867
+      "symbol": "AMCR",
+      "price": 40.720001220703125,
+      "drawdown": -16.85727943120554,
+      "rsi": 23.745772248085956,
+      "sma200_pct": -1.7949052836987316,
+      "vol_ratio": 0.6504982191609961
     },
     {
-      "symbol": "FITB",
-      "price": 47.060001373291016,
-      "drawdown": -20.250409484212202,
-      "rsi": 35.41943181766233,
-      "sma200_pct": -8.591615283808997,
-      "vol_ratio": 0.5283336923506187
+      "symbol": "CARR",
+      "price": 49.400001525878906,
+      "drawdown": -35.13548175678839,
+      "rsi": 23.819998224553757,
+      "sma200_pct": -17.30324301700834,
+      "vol_ratio": 0.6977225441978099
     },
     {
-      "symbol": "WDAY",
-      "price": 167.72000122070312,
-      "drawdown": -26.273683603325154,
-      "rsi": 35.62912796384772,
-      "sma200_pct": 4.941223150565137,
-      "vol_ratio": 0.7309652833931228
-    },
-    {
-      "symbol": "PFG",
-      "price": 99.25,
-      "drawdown": -17.45864384025587,
-      "rsi": 35.80285045066863,
-      "sma200_pct": -5.299733426154756,
-      "vol_ratio": 0.43668264772507864
+      "symbol": "ALCO",
+      "price": 34.90999984741211,
+      "drawdown": -22.244301232109308,
+      "rsi": 23.92781888588746,
+      "sma200_pct": -11.34270358596103,
+      "vol_ratio": 0.6519421172886519
     },
     {
       "symbol": "SLV",
-      "price": 37.08000183105469,
-      "drawdown": -66.23873148241155,
-      "rsi": 35.80343417980734,
-      "sma200_pct": -34.37115548878232,
-      "vol_ratio": 0.8441018854525932
+      "price": 36.41999816894531,
+      "drawdown": -66.83966351473968,
+      "rsi": 23.952109095714903,
+      "sma200_pct": -35.32870021340162,
+      "vol_ratio": 0.9638077441887386
     },
     {
-      "symbol": "AUMI",
-      "price": 79.25499725341797,
-      "drawdown": -34.88580778092534,
-      "rsi": 35.80992719894101,
-      "sma200_pct": -9.727084838801836,
-      "vol_ratio": 0.25773195876288657
+      "symbol": "AROW",
+      "price": 32.86000061035156,
+      "drawdown": -21.847373269161828,
+      "rsi": 24.558293765396115,
+      "sma200_pct": -11.099862122565003,
+      "vol_ratio": 0.44131264539151255
     },
     {
-      "symbol": "DOV",
-      "price": 196.9499969482422,
-      "drawdown": -16.26037232260299,
-      "rsi": 36.302750581922204,
-      "sma200_pct": -4.41062535440389,
-      "vol_ratio": 0.43722020440915615
-    },
-    {
-      "symbol": "CDNS",
-      "price": 279.0199890136719,
-      "drawdown": -33.03895284770916,
-      "rsi": 36.50914542181535,
-      "sma200_pct": -15.264651258102427,
-      "vol_ratio": 0.6308234809616143
-    },
-    {
-      "symbol": "TT",
-      "price": 392.42999267578125,
-      "drawdown": -22.05254455893565,
-      "rsi": 36.53973245593647,
-      "sma200_pct": -12.244618454480234,
-      "vol_ratio": 0.5930963526179643
-    },
-    {
-      "symbol": "ANAB",
-      "price": 48.220001220703125,
-      "drawdown": -33.36097178832121,
-      "rsi": 36.5428036291154,
-      "sma200_pct": -9.2998506565109,
-      "vol_ratio": 0.506049034652582
+      "symbol": "TTWO",
+      "price": 205.77999877929688,
+      "drawdown": -22.62164514921528,
+      "rsi": 24.594001185430585,
+      "sma200_pct": -6.61551398081222,
+      "vol_ratio": 0.5926269370957862
     },
     {
       "symbol": "PNR",
-      "price": 66.3499984741211,
-      "drawdown": -38.27251790064183,
-      "rsi": 36.8932006146611,
-      "sma200_pct": -4.4902090749381305,
-      "vol_ratio": 0.5174510954336659
+      "price": 64.9000015258789,
+      "drawdown": -39.62149116181132,
+      "rsi": 25.669847009864128,
+      "sma200_pct": -6.4238600577640845,
+      "vol_ratio": 0.5053479330797928
     },
     {
-      "symbol": "AICH",
-      "price": 17.469999313354492,
-      "drawdown": -38.31214865250397,
-      "rsi": 36.97182330033644,
-      "sma200_pct": -17.29400164668417,
-      "vol_ratio": 0.09341825902335456
-    },
-    {
-      "symbol": "COF",
-      "price": 169.5800018310547,
-      "drawdown": -33.650541405072964,
-      "rsi": 37.06321943060217,
-      "sma200_pct": -12.866439185295523,
-      "vol_ratio": 0.48991461263959646
-    },
-    {
-      "symbol": "IFF",
-      "price": 79.30999755859375,
-      "drawdown": -16.32997457973449,
-      "rsi": 37.09001057615741,
-      "sma200_pct": 0.19038415759034286,
-      "vol_ratio": 0.7893476545738923
-    },
-    {
-      "symbol": "CTSH",
-      "price": 61.40999984741211,
-      "drawdown": -27.78638477936083,
-      "rsi": 37.26871091826634,
-      "sma200_pct": 8.703052845348285,
-      "vol_ratio": 0.4787806995819695
+      "symbol": "EL",
+      "price": 101.12999725341797,
+      "drawdown": -15.730228090655194,
+      "rsi": 25.741292341588405,
+      "sma200_pct": 10.68615379767057,
+      "vol_ratio": 0.6384906374764627
     },
     {
       "symbol": "AGMI",
-      "price": 51.861000061035156,
-      "drawdown": -41.93267274731835,
-      "rsi": 37.449853075005535,
-      "sma200_pct": -19.405628423854875,
-      "vol_ratio": 1.5909090909090908
+      "price": 51.01300048828125,
+      "drawdown": -42.882154412602155,
+      "rsi": 25.862434742684997,
+      "sma200_pct": -20.611370039633737,
+      "vol_ratio": 1.0666666666666667
     },
     {
-      "symbol": "EXPE",
-      "price": 232.52999877929688,
-      "drawdown": -31.77608635899475,
-      "rsi": 37.49838057684201,
-      "sma200_pct": -10.822904636146747,
-      "vol_ratio": 0.5613579080025205
+      "symbol": "ADV",
+      "price": 21.100000381469727,
+      "drawdown": -55.53213900483273,
+      "rsi": 26.146012248482535,
+      "sma200_pct": -34.305823935174246,
+      "vol_ratio": 0.9712744008887478
     },
     {
-      "symbol": "SYK",
-      "price": 295.6700134277344,
-      "drawdown": -23.406141537109782,
-      "rsi": 37.58338247425945,
-      "sma200_pct": -5.153434698726218,
-      "vol_ratio": 0.8568760303080716
-    },
-    {
-      "symbol": "ADUR",
-      "price": 7.349999904632568,
-      "drawdown": -59.59318477824688,
-      "rsi": 37.591245131345126,
-      "sma200_pct": -40.137927971902506,
-      "vol_ratio": 0.9867679811345473
-    },
-    {
-      "symbol": "SYF",
-      "price": 62.709999084472656,
-      "drawdown": -28.14825061144792,
-      "rsi": 37.59874217475044,
-      "sma200_pct": -13.170910413672393,
-      "vol_ratio": 1.2034566755596798
-    },
-    {
-      "symbol": "ADM",
-      "price": 62.56999969482422,
-      "drawdown": -28.966891227463147,
-      "rsi": 37.72541612435584,
-      "sma200_pct": -16.89939519883069,
-      "vol_ratio": 0.5788837616661121
-    },
-    {
-      "symbol": "NOW",
-      "price": 80.25,
-      "drawdown": -49.686520376175544,
-      "rsi": 37.7685895697901,
-      "sma200_pct": -27.05102532193199,
-      "vol_ratio": 0.6609824851081507
-    },
-    {
-      "symbol": "ASPS",
-      "price": 5.150000095367432,
-      "drawdown": -47.39530014877904,
-      "rsi": 37.77778405711307,
-      "sma200_pct": -15.465675795993436,
-      "vol_ratio": 0.5572998430141287
-    },
-    {
-      "symbol": "SWK",
-      "price": 101.55999755859375,
-      "drawdown": -16.579239097627735,
-      "rsi": 37.82133645113645,
-      "sma200_pct": 14.016116154573998,
-      "vol_ratio": 0.5653712155994275
-    },
-    {
-      "symbol": "CVS",
-      "price": 80.38999938964844,
-      "drawdown": -26.394396772487838,
-      "rsi": 37.83335643341518,
-      "sma200_pct": -9.635820128669996,
-      "vol_ratio": 0.5229508713021442
+      "symbol": "BMY",
+      "price": 56.040000915527344,
+      "drawdown": -17.511085470697477,
+      "rsi": 26.188688458136795,
+      "sma200_pct": -5.827094878784111,
+      "vol_ratio": 0.6186190157505033
     },
     {
       "symbol": "AUGO",
-      "price": 64.56999969482422,
-      "drawdown": -39.66522594187698,
-      "rsi": 38.356731822070685,
-      "sma200_pct": -12.368622609001061,
-      "vol_ratio": 0.4435748041125447
+      "price": 63.11000061035156,
+      "drawdown": -41.02946614154072,
+      "rsi": 26.237630561526146,
+      "sma200_pct": -14.28493466123367,
+      "vol_ratio": 0.43981712009415597
     },
     {
-      "symbol": "DOW",
-      "price": 26.920000076293945,
-      "drawdown": -34.88098570302054,
-      "rsi": 38.46153375900221,
-      "sma200_pct": -14.793098075967775,
-      "vol_ratio": 0.7617910134781303
+      "symbol": "AUMI",
+      "price": 78.16899871826172,
+      "drawdown": -35.778040697692596,
+      "rsi": 26.265255104824192,
+      "sma200_pct": -10.866769693603642,
+      "vol_ratio": 2.5474254742547426
     },
     {
-      "symbol": "GPC",
-      "price": 118.22000122070312,
-      "drawdown": -19.11165793013471,
-      "rsi": 38.461545233186435,
-      "sma200_pct": 1.3760437328622708,
-      "vol_ratio": 0.5108180770707976
+      "symbol": "ALRS",
+      "price": 28.459999084472656,
+      "drawdown": -19.199630414287167,
+      "rsi": 26.38190526422342,
+      "sma200_pct": -4.633957733604499,
+      "vol_ratio": 0.5634512287266578
     },
     {
-      "symbol": "STT",
-      "price": 157.2100067138672,
-      "drawdown": -19.337105316577137,
-      "rsi": 38.52920512870553,
-      "sma200_pct": -4.63559490675595,
-      "vol_ratio": 0.5449312884813925
+      "symbol": "TROW",
+      "price": 92.5999984741211,
+      "drawdown": -22.05621336034156,
+      "rsi": 26.843920878180782,
+      "sma200_pct": -9.367864694164393,
+      "vol_ratio": 0.7256536775557856
     },
     {
-      "symbol": "CSGP",
-      "price": 31.889999389648438,
-      "drawdown": -54.810826799553844,
-      "rsi": 38.55932545846654,
-      "sma200_pct": -1.8279901601706978,
-      "vol_ratio": 0.4561569766074207
+      "symbol": "WSM",
+      "price": 173.22000122070312,
+      "drawdown": -36.88468081027641,
+      "rsi": 27.40223716087543,
+      "sma200_pct": -19.42947658798807,
+      "vol_ratio": 0.7229101907082248
     },
     {
-      "symbol": "COO",
-      "price": 58.060001373291016,
-      "drawdown": -31.726245592396374,
-      "rsi": 38.99299149956895,
-      "sma200_pct": -10.474731505538854,
-      "vol_ratio": 0.46063882873324324
+      "symbol": "WY",
+      "price": 18.780000686645508,
+      "drawdown": -29.809715276674627,
+      "rsi": 27.427204804295428,
+      "sma200_pct": -15.184269139787817,
+      "vol_ratio": 0.745218614181128
+    },
+    {
+      "symbol": "AFRI",
+      "price": 11.180000305175781,
+      "drawdown": -20.483641738891443,
+      "rsi": 27.491402177525117,
+      "sma200_pct": 2.3671277974501246,
+      "vol_ratio": 0.6299723981165773
+    },
+    {
+      "symbol": "ULTA",
+      "price": 590.3599853515625,
+      "drawdown": -17.42870196758291,
+      "rsi": 28.011944982563364,
+      "sma200_pct": 7.825245707782876,
+      "vol_ratio": 0.7214749907708596
+    },
+    {
+      "symbol": "CRH",
+      "price": 86.26000213623047,
+      "drawdown": -33.416506780622036,
+      "rsi": 28.066168577635622,
+      "sma200_pct": -11.888028203914695,
+      "vol_ratio": 0.562299962195666
+    },
+    {
+      "symbol": "AOS",
+      "price": 60.77000045776367,
+      "drawdown": -24.446311186057148,
+      "rsi": 28.51918942903319,
+      "sma200_pct": 0.029645662903192333,
+      "vol_ratio": 0.5910866175766838
+    },
+    {
+      "symbol": "LYB",
+      "price": 46.95000076293945,
+      "drawdown": -42.20838096083161,
+      "rsi": 28.5613018745551,
+      "sma200_pct": -24.367141431686342,
+      "vol_ratio": 0.5135118870504535
+    },
+    {
+      "symbol": "NEM",
+      "price": 104.7699966430664,
+      "drawdown": -22.194822984729463,
+      "rsi": 28.757044132491643,
+      "sma200_pct": -4.464357913398901,
+      "vol_ratio": 0.640029356982762
+    },
+    {
+      "symbol": "VYLR",
+      "price": 65.01000213623047,
+      "drawdown": -15.841884335146647,
+      "rsi": 28.766119307129685,
+      "sma200_pct": -7.78197013481395,
+      "vol_ratio": 0.6686572400711929
+    },
+    {
+      "symbol": "LII",
+      "price": 343.95001220703125,
+      "drawdown": -41.21039728321682,
+      "rsi": 29.18511157512137,
+      "sma200_pct": -20.729408804651932,
+      "vol_ratio": 0.4689014940413934
+    },
+    {
+      "symbol": "BEN",
+      "price": 30.770000457763672,
+      "drawdown": -15.450251227202255,
+      "rsi": 29.249788358762586,
+      "sma200_pct": -0.5715172497105638,
+      "vol_ratio": 0.5841852211480691
+    },
+    {
+      "symbol": "EXPE",
+      "price": 229.9499969482422,
+      "drawdown": -32.53305459122089,
+      "rsi": 29.299290884070103,
+      "sma200_pct": -11.811963734554011,
+      "vol_ratio": 0.5153449046786716
+    },
+    {
+      "symbol": "BABA",
+      "price": 81.58000183105469,
+      "drawdown": -54.53935436160096,
+      "rsi": 29.76270772643008,
+      "sma200_pct": -27.45896081886529,
+      "vol_ratio": 1.35317971425226
+    },
+    {
+      "symbol": "TT",
+      "price": 389.7699890136719,
+      "drawdown": -22.580894890956884,
+      "rsi": 29.919633768322157,
+      "sma200_pct": -12.811405501196676,
+      "vol_ratio": 0.6572397292117886
+    },
+    {
+      "symbol": "MTB",
+      "price": 189.05999755859375,
+      "drawdown": -25.027072483253054,
+      "rsi": 29.96856572736924,
+      "sma200_pct": -13.791409587666553,
+      "vol_ratio": 0.7082743104741271
+    },
+    {
+      "symbol": "ABSI",
+      "price": 7.690000057220459,
+      "drawdown": -38.700677477458854,
+      "rsi": 30.000001946273898,
+      "sma200_pct": -1.703569687466468,
+      "vol_ratio": 0.37874950703455745
+    },
+    {
+      "symbol": "RF",
+      "price": 24.139999389648438,
+      "drawdown": -24.079379254114944,
+      "rsi": 30.1932090054553,
+      "sma200_pct": -13.053421129832529,
+      "vol_ratio": 0.636165156665769
+    },
+    {
+      "symbol": "ADSK",
+      "price": 216.19000244140625,
+      "drawdown": -27.712576605170288,
+      "rsi": 30.23989547849125,
+      "sma200_pct": -7.116864586666481,
+      "vol_ratio": 0.7680699234791194
+    },
+    {
+      "symbol": "PPL",
+      "price": 32.900001525878906,
+      "drawdown": -15.939069389668326,
+      "rsi": 30.24140698918893,
+      "sma200_pct": -6.059805207458267,
+      "vol_ratio": 0.6866217704584219
+    },
+    {
+      "symbol": "AGEN",
+      "price": 5.480000019073486,
+      "drawdown": -46.847722637850104,
+      "rsi": 30.30973210929656,
+      "sma200_pct": -2.9521663661294077,
+      "vol_ratio": 1.7078213437344203
+    },
+    {
+      "symbol": "AICH",
+      "price": 17.100000381469727,
+      "drawdown": -39.61864207013062,
+      "rsi": 30.33510791821884,
+      "sma200_pct": -18.8367478649707,
+      "vol_ratio": 1.0450906026127265
+    },
+    {
+      "symbol": "ADBT",
+      "price": 5.519999980926514,
+      "drawdown": -99.58181818326314,
+      "rsi": 30.555555440577464,
+      "sma200_pct": -88.1391778373221,
+      "vol_ratio": 0.29402114395530876
     },
     {
       "symbol": "OTIS",
-      "price": 71.58000183105469,
-      "drawdown": -22.946312550899773,
-      "rsi": 39.03804878881365,
-      "sma200_pct": -1.6104034589128928,
-      "vol_ratio": 0.5086160786300308
+      "price": 69.66000366210938,
+      "drawdown": -25.013125699632297,
+      "rsi": 30.733102587323884,
+      "sma200_pct": -4.167356988052292,
+      "vol_ratio": 0.6592318784188963
     },
     {
-      "symbol": "9988.HK",
-      "price": 81.94999694824219,
-      "drawdown": -52.903584604243235,
-      "rsi": 39.45202925342237,
-      "sma200_pct": -25.908522569580057,
-      "vol_ratio": 0.468103733100603
+      "symbol": "ASMB",
+      "price": 22.510000228881836,
+      "drawdown": -39.17859700148909,
+      "rsi": 30.853988410877875,
+      "sma200_pct": -13.892692125904174,
+      "vol_ratio": 1.0464524083952074
     },
     {
-      "symbol": "ALNY",
-      "price": 172.13999938964844,
-      "drawdown": -59.69090169530672,
-      "rsi": 39.59849725643137,
-      "sma200_pct": -31.52635708290687,
-      "vol_ratio": 0.4147429349676541
+      "symbol": "KEY",
+      "price": 17.8700008392334,
+      "drawdown": -24.284052640907312,
+      "rsi": 30.92784383588399,
+      "sma200_pct": -14.238846564379928,
+      "vol_ratio": 0.5716888380308934
+    },
+    {
+      "symbol": "DOV",
+      "price": 193.8800048828125,
+      "drawdown": -17.56567822011567,
+      "rsi": 31.00110558786048,
+      "sma200_pct": -5.873317262389928,
+      "vol_ratio": 0.5495471731293414
+    },
+    {
+      "symbol": "AURA",
+      "price": 6.53000020980835,
+      "drawdown": -31.51546602718977,
+      "rsi": 31.196586334537983,
+      "sma200_pct": -7.013500124123541,
+      "vol_ratio": 0.8915284473901114
+    },
+    {
+      "symbol": "CDNS",
+      "price": 272.1499938964844,
+      "drawdown": -34.68765933861028,
+      "rsi": 31.21095977422172,
+      "sma200_pct": -17.325171348245135,
+      "vol_ratio": 0.9026907867921187
+    },
+    {
+      "symbol": "IFF",
+      "price": 78.41999816894531,
+      "drawdown": -17.26890124532782,
+      "rsi": 31.25470154784044,
+      "sma200_pct": -0.9951076417509893,
+      "vol_ratio": 0.750447391747922
+    },
+    {
+      "symbol": "XYZ",
+      "price": 72.48999786376953,
+      "drawdown": -18.910452949391154,
+      "rsi": 31.43912307590091,
+      "sma200_pct": -3.115049445735857,
+      "vol_ratio": 0.7203040057562227
+    },
+    {
+      "symbol": "COO",
+      "price": 58.31999969482422,
+      "drawdown": -31.420509093414594,
+      "rsi": 31.537433925756233,
+      "sma200_pct": -9.985553615747031,
+      "vol_ratio": 0.9039703210476326
+    },
+    {
+      "symbol": "ANAB",
+      "price": 48.470001220703125,
+      "drawdown": -33.015477042755606,
+      "rsi": 31.614097333972822,
+      "sma200_pct": -8.874888330703241,
+      "vol_ratio": 1.3002087071143495
+    },
+    {
+      "symbol": "GPC",
+      "price": 118.05999755859375,
+      "drawdown": -19.221126776794627,
+      "rsi": 31.986534256951785,
+      "sma200_pct": 1.1657529087304819,
+      "vol_ratio": 0.6124110084699677
+    },
+    {
+      "symbol": "EBAY",
+      "price": 95.33999633789062,
+      "drawdown": -25.147948670415758,
+      "rsi": 32.33814753931702,
+      "sma200_pct": -11.565217092047227,
+      "vol_ratio": 0.6828000421481507
+    },
+    {
+      "symbol": "ALGN",
+      "price": 143.22000122070312,
+      "drawdown": -28.547196429729638,
+      "rsi": 32.39668654430703,
+      "sma200_pct": -12.94225562285957,
+      "vol_ratio": 0.6070688894170373
+    },
+    {
+      "symbol": "AAOI",
+      "price": 30.100000381469727,
+      "drawdown": -87.11858577595093,
+      "rsi": 33.03922469686029,
+      "sma200_pct": -72.6434449681729,
+      "vol_ratio": 0.8724503141909685
+    },
+    {
+      "symbol": "MC.PA",
+      "price": 372.29998779296875,
+      "drawdown": -41.35666402776421,
+      "rsi": 33.060303494412295,
+      "sma200_pct": -14.28894011767883,
+      "vol_ratio": 0.580324761162755
+    },
+    {
+      "symbol": "ASBP",
+      "price": 7.630000114440918,
+      "drawdown": -96.2816763021856,
+      "rsi": 33.18386736944893,
+      "sma200_pct": -20.492797825273783,
+      "vol_ratio": 0.2661064425770308
+    },
+    {
+      "symbol": "ATC",
+      "price": 13.311800003051758,
+      "drawdown": -44.85721195702457,
+      "rsi": 33.18889938399923,
+      "sma200_pct": -31.68755805844039,
+      "vol_ratio": 0.07785665216395696
     },
     {
       "symbol": "ACNT",
       "price": 12.279999732971191,
       "drawdown": -31.47321606758145,
-      "rsi": 39.62263302176985,
-      "sma200_pct": -12.135090748066437,
-      "vol_ratio": 0.3951734539969834
+      "rsi": 33.33330021964311,
+      "sma200_pct": -12.120628629387847,
+      "vol_ratio": 0.7063882063882064
+    },
+    {
+      "symbol": "ACT",
+      "price": 41.38999938964844,
+      "drawdown": -17.60033308351629,
+      "rsi": 33.33333333333333,
+      "sma200_pct": -7.019084982080069,
+      "vol_ratio": 0.6042899782465726
+    },
+    {
+      "symbol": "NKE",
+      "price": 32.470001220703125,
+      "drawdown": -50.78278277635836,
+      "rsi": 33.37319908264668,
+      "sma200_pct": -18.603391822743124,
+      "vol_ratio": 0.7204113642939448
+    },
+    {
+      "symbol": "CVS",
+      "price": 79.69000244140625,
+      "drawdown": -27.035318504344673,
+      "rsi": 33.38776669388335,
+      "sma200_pct": -10.450369882143445,
+      "vol_ratio": 0.5676250465778186
+    },
+    {
+      "symbol": "ASO",
+      "price": 56.88999938964844,
+      "drawdown": -22.941545488006238,
+      "rsi": 33.46942653905903,
+      "sma200_pct": 5.72806785175547,
+      "vol_ratio": 0.4243227107456652
+    },
+    {
+      "symbol": "AMZD",
+      "price": 7.809999942779541,
+      "drawdown": -31.861506957832813,
+      "rsi": 33.592922358994414,
+      "sma200_pct": -10.537317619458614,
+      "vol_ratio": 0.5467281852584732
+    },
+    {
+      "symbol": "RJF",
+      "price": 151.22999572753906,
+      "drawdown": -16.954759009574882,
+      "rsi": 33.70485968440214,
+      "sma200_pct": -5.046218155665387,
+      "vol_ratio": 0.635589394805742
+    },
+    {
+      "symbol": "EFX",
+      "price": 170.13999938964844,
+      "drawdown": -24.690572045192273,
+      "rsi": 33.76081421948781,
+      "sma200_pct": -1.0033352825246047,
+      "vol_ratio": 0.7316641912440767
+    },
+    {
+      "symbol": "DECK",
+      "price": 73.44999694824219,
+      "drawdown": -39.93785559051694,
+      "rsi": 33.9573936145586,
+      "sma200_pct": -21.267146560291238,
+      "vol_ratio": 0.6001847746775459
+    },
+    {
+      "symbol": "GIS",
+      "price": 30.18000030517578,
+      "drawdown": -35.84572133804835,
+      "rsi": 34.12563381339835,
+      "sma200_pct": -12.118984437723828,
+      "vol_ratio": 0.7541604225262394
+    },
+    {
+      "symbol": "COIN",
+      "price": 93.30000305175781,
+      "drawdown": -64.53415423493303,
+      "rsi": 34.12931230950146,
+      "sma200_pct": -42.432085087303584,
+      "vol_ratio": 0.6750916990090927
+    },
+    {
+      "symbol": "FITB",
+      "price": 46.400001525878906,
+      "drawdown": -21.36886923847543,
+      "rsi": 34.19021926198762,
+      "sma200_pct": -9.902988540995734,
+      "vol_ratio": 0.7617097643375739
+    },
+    {
+      "symbol": "ADUR",
+      "price": 7.275000095367432,
+      "drawdown": -60.00549817606515,
+      "rsi": 34.254141414638156,
+      "sma200_pct": -40.645676445864254,
+      "vol_ratio": 1.0344445675047071
+    },
+    {
+      "symbol": "TOP.BK",
+      "price": 54.0,
+      "drawdown": -31.645569620253166,
+      "rsi": 34.32835820895522,
+      "sma200_pct": -2.029885551779615,
+      "vol_ratio": 0.9745936468557487
+    },
+    {
+      "symbol": "USB",
+      "price": 52.61000061035156,
+      "drawdown": -19.637986472959916,
+      "rsi": 34.494387464472936,
+      "sma200_pct": -8.695023244542842,
+      "vol_ratio": 0.9656668828266461
+    },
+    {
+      "symbol": "SYK",
+      "price": 292.4200134277344,
+      "drawdown": -24.248059989097932,
+      "rsi": 34.59506536894915,
+      "sma200_pct": -6.11441307131416,
+      "vol_ratio": 0.6907343804268128
+    },
+    {
+      "symbol": "GPN",
+      "price": 87.2300033569336,
+      "drawdown": -15.006731152984932,
+      "rsi": 34.655920234226826,
+      "sma200_pct": 8.879487872936025,
+      "vol_ratio": 0.6462904672021456
+    },
+    {
+      "symbol": "SRE",
+      "price": 77.87999725341797,
+      "drawdown": -21.086910682439083,
+      "rsi": 34.67424770209227,
+      "sma200_pct": -9.085386085185199,
+      "vol_ratio": 0.5634369265811134
+    },
+    {
+      "symbol": "SWK",
+      "price": 99.36000061035156,
+      "drawdown": -18.386303136787223,
+      "rsi": 34.747785474029044,
+      "sma200_pct": 11.35770647242906,
+      "vol_ratio": 0.6019518939249615
+    },
+    {
+      "symbol": "CFG",
+      "price": 55.0,
+      "drawdown": -26.405974827993735,
+      "rsi": 34.96358373517984,
+      "sma200_pct": -14.497800987531914,
+      "vol_ratio": 0.5363239783046739
     },
     {
       "symbol": "EQT",
-      "price": 47.68000030517578,
-      "drawdown": -29.491351803543957,
-      "rsi": 39.70370822482639,
-      "sma200_pct": -11.266527412600635,
-      "vol_ratio": 0.8596011030415551
+      "price": 47.060001373291016,
+      "drawdown": -30.40818338745132,
+      "rsi": 34.96659236454353,
+      "sma200_pct": -12.284309805475385,
+      "vol_ratio": 0.8932392875078611
     },
     {
-      "symbol": "AAOI",
-      "price": 30.81999969482422,
-      "drawdown": -86.81045922183766,
-      "rsi": 39.74389764290051,
-      "sma200_pct": -72.07026057989007,
-      "vol_ratio": 0.6606615870273828
-    },
-    {
-      "symbol": "AMP",
-      "price": 479.4800109863281,
-      "drawdown": -15.971965481393754,
-      "rsi": 39.75405639692009,
-      "sma200_pct": -2.3977325244631515,
-      "vol_ratio": 0.5224988579259936
-    },
-    {
-      "symbol": "NEM",
-      "price": 106.37000274658203,
-      "drawdown": -21.006612980927912,
-      "rsi": 39.90288351424961,
-      "sma200_pct": -3.0259292869588186,
-      "vol_ratio": 0.4668060125641813
-    },
-    {
-      "symbol": "CRH",
-      "price": 88.06999969482422,
-      "drawdown": -32.01938230595084,
-      "rsi": 40.01732720867392,
-      "sma200_pct": -10.110571285725756,
-      "vol_ratio": 0.43620560587311047
-    },
-    {
-      "symbol": "BX",
-      "price": 115.26000213623047,
-      "drawdown": -27.32550432734723,
-      "rsi": 40.11141410111851,
-      "sma200_pct": -3.96493842776691,
-      "vol_ratio": 0.6699140329587624
-    },
-    {
-      "symbol": "WY",
-      "price": 19.31999969482422,
-      "drawdown": -27.791478624373216,
-      "rsi": 40.24388939053704,
-      "sma200_pct": -12.830087082646141,
-      "vol_ratio": 0.651895058655199
-    },
-    {
-      "symbol": "PNC",
-      "price": 203.3000030517578,
-      "drawdown": -20.77169742359363,
-      "rsi": 40.24806781056382,
-      "sma200_pct": -9.611544684196033,
-      "vol_ratio": 0.6137643237489011
-    },
-    {
-      "symbol": "FISV",
-      "price": 50.209999084472656,
-      "drawdown": -28.689111670231604,
-      "rsi": 40.39853908163935,
-      "sma200_pct": -6.020070734904396,
-      "vol_ratio": 0.6737023495768824
-    },
-    {
-      "symbol": "HRL",
-      "price": 18.809999465942383,
-      "drawdown": -27.733779410857046,
-      "rsi": 40.453060650054816,
-      "sma200_pct": -13.43345291752373,
-      "vol_ratio": 0.5033360014323479
-    },
-    {
-      "symbol": "AURA",
-      "price": 6.630000114440918,
-      "drawdown": -30.466699312634347,
-      "rsi": 40.55117881115462,
-      "sma200_pct": -5.603626259148994,
-      "vol_ratio": 0.5535603998444542
-    },
-    {
-      "symbol": "ATLC",
-      "price": 72.12000274658203,
-      "drawdown": -36.92495622139311,
-      "rsi": 40.764918700966234,
-      "sma200_pct": -15.449412041210802,
-      "vol_ratio": 0.9679652589842029
-    },
-    {
-      "symbol": "ACHP",
-      "price": 17.040000915527344,
-      "drawdown": -24.66843376074412,
-      "rsi": 40.97331117973311,
-      "sma200_pct": -10.131135697024037,
-      "vol_ratio": 0.042735042735042736
-    },
-    {
-      "symbol": "ACMR",
-      "price": 36.130001068115234,
-      "drawdown": -71.59367845380807,
-      "rsi": 41.08527100164334,
-      "sma200_pct": -45.00813171485806,
-      "vol_ratio": 0.46465183673690896
+      "symbol": "TFC",
+      "price": 42.040000915527344,
+      "drawdown": -22.073942318623118,
+      "rsi": 34.99376489003642,
+      "sma200_pct": -12.089513723546567,
+      "vol_ratio": 0.5833513979656263
     },
     {
       "symbol": "BIDU",
-      "price": 59.38999938964844,
-      "drawdown": -64.07138639250202,
-      "rsi": 41.476093701981696,
-      "sma200_pct": -40.735907293317844,
-      "vol_ratio": 1.1389491068582622
+      "price": 58.54999923706055,
+      "drawdown": -64.57955344457696,
+      "rsi": 35.12064365098277,
+      "sma200_pct": -41.38916281947706,
+      "vol_ratio": 0.9852869947641665
     },
     {
-      "symbol": "ACLS",
-      "price": 95.12999725341797,
-      "drawdown": -50.90824757318478,
-      "rsi": 41.62932509835083,
-      "sma200_pct": -24.45311505522645,
-      "vol_ratio": 0.6954344624447717
+      "symbol": "ACHP",
+      "price": 16.93000030517578,
+      "drawdown": -25.128367514762907,
+      "rsi": 35.21102653811799,
+      "sma200_pct": -10.499480786672652,
+      "vol_ratio": 0.12931034482758622
     },
     {
-      "symbol": "ADRX",
-      "price": 14.130000114440918,
-      "drawdown": -39.121065610494576,
-      "rsi": 41.87227587736135,
-      "sma200_pct": -11.683317527931736,
-      "vol_ratio": 0.8928497921211872
+      "symbol": "ARCB",
+      "price": 125.79000091552734,
+      "drawdown": -28.68069904266471,
+      "rsi": 35.2713129582165,
+      "sma200_pct": -4.017120826171507,
+      "vol_ratio": 0.7851239669421488
+    },
+    {
+      "symbol": "DOW",
+      "price": 26.209999084472656,
+      "drawdown": -36.5984598110882,
+      "rsi": 35.29411599710308,
+      "sma200_pct": -16.92718264927492,
+      "vol_ratio": 0.5767452350104306
+    },
+    {
+      "symbol": "PFG",
+      "price": 97.86000061035156,
+      "drawdown": -18.61463814436467,
+      "rsi": 35.310304741885815,
+      "sma200_pct": -6.685666653126556,
+      "vol_ratio": 0.5027022622959724
+    },
+    {
+      "symbol": "AAPG",
+      "price": 14.949999809265137,
+      "drawdown": -48.108295430764535,
+      "rsi": 35.33981449092222,
+      "sma200_pct": -17.87607307793048,
+      "vol_ratio": 3.4388489208633093
+    },
+    {
+      "symbol": "SNPS",
+      "price": 411.4100036621094,
+      "drawdown": -23.739523512135076,
+      "rsi": 35.43147524629006,
+      "sma200_pct": -6.721605501467025,
+      "vol_ratio": 0.7100681844654105
+    },
+    {
+      "symbol": "UBER",
+      "price": 58.27000045776367,
+      "drawdown": -33.96418645915589,
+      "rsi": 35.551659945291476,
+      "sma200_pct": -17.841516628185815,
+      "vol_ratio": 0.990476804986524
+    },
+    {
+      "symbol": "FCX",
+      "price": 50.029998779296875,
+      "drawdown": -37.51492817789837,
+      "rsi": 35.57548055786965,
+      "sma200_pct": -20.796522088685347,
+      "vol_ratio": 0.6335512474761024
+    },
+    {
+      "symbol": "SW",
+      "price": 38.459999084472656,
+      "drawdown": -24.559978908261044,
+      "rsi": 35.69915797887451,
+      "sma200_pct": -8.43351248027675,
+      "vol_ratio": 0.44702028474234595
+    },
+    {
+      "symbol": "ATLC",
+      "price": 72.2300033569336,
+      "drawdown": -36.828751381551676,
+      "rsi": 36.05237318139071,
+      "sma200_pct": -15.435949273469928,
+      "vol_ratio": 0.9957784951576856
+    },
+    {
+      "symbol": "SYF",
+      "price": 62.08000183105469,
+      "drawdown": -28.870087725607156,
+      "rsi": 36.17021893341558,
+      "sma200_pct": -14.036550505706835,
+      "vol_ratio": 0.9529543025867627
+    },
+    {
+      "symbol": "WYNN",
+      "price": 79.7699966430664,
+      "drawdown": -34.76844668647028,
+      "rsi": 36.55437704558218,
+      "sma200_pct": -13.733909892778314,
+      "vol_ratio": 0.9524137006179101
     },
     {
       "symbol": "CF",
-      "price": 112.5999984741211,
-      "drawdown": -20.1308075276162,
-      "rsi": 41.89078905111101,
-      "sma200_pct": -5.22746912889593,
-      "vol_ratio": 0.5248730264971062
+      "price": 110.05000305175781,
+      "drawdown": -21.93956488065683,
+      "rsi": 36.5899698392964,
+      "sma200_pct": -7.332487818896362,
+      "vol_ratio": 0.8345694050156678
+    },
+    {
+      "symbol": "COF",
+      "price": 166.7899932861328,
+      "drawdown": -34.74214943313685,
+      "rsi": 36.660181932063765,
+      "sma200_pct": -14.273928290729513,
+      "vol_ratio": 0.574920648280842
+    },
+    {
+      "symbol": "ACMR",
+      "price": 35.36000061035156,
+      "drawdown": -72.1990723078717,
+      "rsi": 36.81672236071343,
+      "sma200_pct": -46.13272555493267,
+      "vol_ratio": 0.8906651773767554
+    },
+    {
+      "symbol": "FISV",
+      "price": 48.38999938964844,
+      "drawdown": -31.273971207461877,
+      "rsi": 36.82905747056919,
+      "sma200_pct": -9.348751114048243,
+      "vol_ratio": 0.7535461931652299
+    },
+    {
+      "symbol": "AGIO",
+      "price": 30.850000381469727,
+      "drawdown": -30.02948452097257,
+      "rsi": 36.93901949994985,
+      "sma200_pct": -4.379036051843896,
+      "vol_ratio": 0.7340669417698303
+    },
+    {
+      "symbol": "HRL",
+      "price": 18.549999237060547,
+      "drawdown": -28.732675446320656,
+      "rsi": 37.12572525012563,
+      "sma200_pct": -14.56669762377389,
+      "vol_ratio": 0.5201359625109451
+    },
+    {
+      "symbol": "AMA",
+      "price": 6.730000019073486,
+      "drawdown": -89.14516125955889,
+      "rsi": 37.17616533105934,
+      "sma200_pct": -70.43073448079876,
+      "vol_ratio": 1.2559779720786435
+    },
+    {
+      "symbol": "ASPE",
+      "price": 12.260000228881836,
+      "drawdown": -28.55477658567252,
+      "rsi": 37.23404390232314,
+      "sma200_pct": -10.337980872513812,
+      "vol_ratio": 0.5574586085963624
+    },
+    {
+      "symbol": "EWY",
+      "price": 123.7300033569336,
+      "drawdown": -36.68496734406558,
+      "rsi": 37.24985895231599,
+      "sma200_pct": -15.42083018222032,
+      "vol_ratio": 0.7128726002718863
+    },
+    {
+      "symbol": "AEHL",
+      "price": 8.720000267028809,
+      "drawdown": -95.75545163385799,
+      "rsi": 37.373746617589404,
+      "sma200_pct": -34.4370740197731,
+      "vol_ratio": 0.2100350058343057
+    },
+    {
+      "symbol": "APLD",
+      "price": 10.9399995803833,
+      "drawdown": -78.43272565899696,
+      "rsi": 37.485168837680334,
+      "sma200_pct": -60.186622244503965,
+      "vol_ratio": 0.8392853259552915
+    },
+    {
+      "symbol": "9988.HK",
+      "price": 80.8499984741211,
+      "drawdown": -53.535750400474136,
+      "rsi": 37.74102494582706,
+      "sma200_pct": -26.734283105114585,
+      "vol_ratio": 0.455830922327411
+    },
+    {
+      "symbol": "ASTE",
+      "price": 35.869998931884766,
+      "drawdown": -44.90615040740914,
+      "rsi": 37.83504457298187,
+      "sma200_pct": -23.35445027240319,
+      "vol_ratio": 0.3955453149001536
+    },
+    {
+      "symbol": "ADM",
+      "price": 62.02000045776367,
+      "drawdown": -29.591282402490847,
+      "rsi": 37.88303662317846,
+      "sma200_pct": -17.589908933207173,
+      "vol_ratio": 0.5544716978593437
+    },
+    {
+      "symbol": "ALNY",
+      "price": 172.91000366210938,
+      "drawdown": -59.510593934044294,
+      "rsi": 38.25195769658362,
+      "sma200_pct": -31.019761906278802,
+      "vol_ratio": 0.4824146574669871
+    },
+    {
+      "symbol": "IVZ",
+      "price": 27.760000228881836,
+      "drawdown": -16.90066894940435,
+      "rsi": 38.25757096840266,
+      "sma200_pct": -1.0211226582491473,
+      "vol_ratio": 0.5949832162164229
+    },
+    {
+      "symbol": "ARCT",
+      "price": 7.760000228881836,
+      "drawdown": -56.792869574304405,
+      "rsi": 38.304552425746635,
+      "sma200_pct": -16.12306728853712,
+      "vol_ratio": 0.8205180693090419
+    },
+    {
+      "symbol": "CTSH",
+      "price": 61.02000045776367,
+      "drawdown": -28.244995199981815,
+      "rsi": 38.34995476314981,
+      "sma200_pct": 8.00254768100357,
+      "vol_ratio": 0.5199779780737327
+    },
+    {
+      "symbol": "ACN",
+      "price": 231.25,
+      "drawdown": -18.26974118025508,
+      "rsi": 38.4444017048382,
+      "sma200_pct": 21.327855685239022,
+      "vol_ratio": 0.4060985022439559
+    },
+    {
+      "symbol": "CSGP",
+      "price": 30.959999084472656,
+      "drawdown": -56.12866767981106,
+      "rsi": 38.49407980006093,
+      "sma200_pct": -4.50486874660022,
+      "vol_ratio": 0.5301384986535664
+    },
+    {
+      "symbol": "ACIC",
+      "price": 9.75,
+      "drawdown": -20.731708546278597,
+      "rsi": 38.50930426103465,
+      "sma200_pct": -6.557730525208762,
+      "vol_ratio": 0.627884989711362
+    },
+    {
+      "symbol": "IR",
+      "price": 83.69000244140625,
+      "drawdown": -17.02534611104397,
+      "rsi": 38.58105040736879,
+      "sma200_pct": 4.96240442649928,
+      "vol_ratio": 0.45675100225005705
+    },
+    {
+      "symbol": "ODFL",
+      "price": 170.94000244140625,
+      "drawdown": -31.96158508991047,
+      "rsi": 38.65301642887662,
+      "sma200_pct": -13.491564747748777,
+      "vol_ratio": 0.4014067093441767
+    },
+    {
+      "symbol": "AAON",
+      "price": 83.62000274658203,
+      "drawdown": -44.239343514889384,
+      "rsi": 38.692399634203355,
+      "sma200_pct": -11.257148871952927,
+      "vol_ratio": 0.48504794648017
+    },
+    {
+      "symbol": "AMAT",
+      "price": 291.1300048828125,
+      "drawdown": -60.539100781500196,
+      "rsi": 38.70925641945903,
+      "sma200_pct": -34.01655848197962,
+      "vol_ratio": 0.732383226122792
+    },
+    {
+      "symbol": "PNC",
+      "price": 200.4199981689453,
+      "drawdown": -21.894067786858727,
+      "rsi": 38.757836704938946,
+      "sma200_pct": -10.901078846230323,
+      "vol_ratio": 0.6209124472573839
+    },
+    {
+      "symbol": "MSTR",
+      "price": 62.41999816894531,
+      "drawdown": -68.31472174165214,
+      "rsi": 38.952819572512496,
+      "sma200_pct": -49.30466638891405,
+      "vol_ratio": 0.6779316731223053
+    },
+    {
+      "symbol": "BKNG",
+      "price": 146.77999877929688,
+      "drawdown": -32.842931145895,
+      "rsi": 39.14375791505137,
+      "sma200_pct": -13.817324710151944,
+      "vol_ratio": 0.5934594454688017
+    },
+    {
+      "symbol": "INTU",
+      "price": 275.70001220703125,
+      "drawdown": -58.25818364238947,
+      "rsi": 39.17245613663653,
+      "sma200_pct": -15.640963157569121,
+      "vol_ratio": 0.5858902743878303
+    },
+    {
+      "symbol": "AMP",
+      "price": 473.82000732421875,
+      "drawdown": -16.96387123804213,
+      "rsi": 39.255550341288334,
+      "sma200_pct": -3.5883779337393196,
+      "vol_ratio": 0.5265600525979928
+    },
+    {
+      "symbol": "BX",
+      "price": 113.41999816894531,
+      "drawdown": -28.485675747438638,
+      "rsi": 39.26761946456313,
+      "sma200_pct": -5.534825563578391,
+      "vol_ratio": 0.7081924443452738
+    },
+    {
+      "symbol": "ARHS",
+      "price": 10.119999885559082,
+      "drawdown": -33.28938803781856,
+      "rsi": 39.29855532049121,
+      "sma200_pct": 13.693811791019467,
+      "vol_ratio": 0.5942814675222126
+    },
+    {
+      "symbol": "JBHT",
+      "price": 224.17999267578125,
+      "drawdown": -24.93311845137473,
+      "rsi": 39.30468251807607,
+      "sma200_pct": -9.291417369653301,
+      "vol_ratio": 0.5733607249067387
+    },
+    {
+      "symbol": "AMDD",
+      "price": 23.398000717163086,
+      "drawdown": -75.67666324902834,
+      "rsi": 39.40207353112727,
+      "sma200_pct": -33.43117786502193,
+      "vol_ratio": 0.5571487095452683
+    },
+    {
+      "symbol": "FANG",
+      "price": 174.69000244140625,
+      "drawdown": -18.932012682197254,
+      "rsi": 39.89845691371325,
+      "sma200_pct": -7.980325641263754,
+      "vol_ratio": 0.733640312597185
+    },
+    {
+      "symbol": "AAXJ",
+      "price": 96.87999725341797,
+      "drawdown": -21.249792704680043,
+      "rsi": 39.93875832161065,
+      "sma200_pct": -10.504537074776927,
+      "vol_ratio": 0.8229751121685291
+    },
+    {
+      "symbol": "AXP",
+      "price": 301.4700012207031,
+      "drawdown": -21.247643311866618,
+      "rsi": 39.99218139171227,
+      "sma200_pct": -5.687449579512747,
+      "vol_ratio": 0.5868719871356982
+    },
+    {
+      "symbol": "ABCL",
+      "price": 10.920000076293945,
+      "drawdown": -27.2727284275413,
+      "rsi": 40.22988152954439,
+      "sma200_pct": 29.32106553954984,
+      "vol_ratio": 0.7381838669281129
+    },
+    {
+      "symbol": "NVO",
+      "price": 39.83000183105469,
+      "drawdown": -34.82171851572565,
+      "rsi": 40.300242493387046,
+      "sma200_pct": -5.729350316502734,
+      "vol_ratio": 0.6934196753689416
+    },
+    {
+      "symbol": "SNDK",
+      "price": 85.55000305175781,
+      "drawdown": -70.93089693548485,
+      "rsi": 40.33882157779566,
+      "sma200_pct": -47.28136106046516,
+      "vol_ratio": 0.6877119533914628
+    },
+    {
+      "symbol": "AIA",
+      "price": 107.23999786376953,
+      "drawdown": -25.793613313579968,
+      "rsi": 40.557979571069254,
+      "sma200_pct": -13.436583346887868,
+      "vol_ratio": 0.4969487272105093
+    },
+    {
+      "symbol": "JKHY",
+      "price": 154.91000366210938,
+      "drawdown": -18.64586317537333,
+      "rsi": 40.601303998161754,
+      "sma200_pct": 1.4344377820560772,
+      "vol_ratio": 0.4802676563299604
+    },
+    {
+      "symbol": "EEM",
+      "price": 56.369998931884766,
+      "drawdown": -20.131730610137883,
+      "rsi": 40.65991084835573,
+      "sma200_pct": -10.018426945747603,
+      "vol_ratio": 0.82847898994663
+    },
+    {
+      "symbol": "ACLS",
+      "price": 95.30999755859375,
+      "drawdown": -50.81535857209608,
+      "rsi": 40.67480437334484,
+      "sma200_pct": -24.342493552315677,
+      "vol_ratio": 0.774614552339735
+    },
+    {
+      "symbol": "IT",
+      "price": 177.74000549316406,
+      "drawdown": -30.472537193895317,
+      "rsi": 40.770840012966616,
+      "sma200_pct": 4.290377862118788,
+      "vol_ratio": 0.6221681463597016
+    },
+    {
+      "symbol": "NTRS",
+      "price": 154.6699981689453,
+      "drawdown": -20.213314137199028,
+      "rsi": 40.89535879746894,
+      "sma200_pct": -7.954776181613456,
+      "vol_ratio": 0.6110903659447349
+    },
+    {
+      "symbol": "NWSA",
+      "price": 26.3799991607666,
+      "drawdown": -16.39683552934645,
+      "rsi": 40.9090740199454,
+      "sma200_pct": -3.1697035854586546,
+      "vol_ratio": 0.9954850456231403
+    },
+    {
+      "symbol": "TIDLOR.BK",
+      "price": 15.600000381469727,
+      "drawdown": -23.52940846479469,
+      "rsi": 40.909094849895915,
+      "sma200_pct": -9.295410520370591,
+      "vol_ratio": 2.580366388956263
+    },
+    {
+      "symbol": "AADR",
+      "price": 75.68000030517578,
+      "drawdown": -21.831028633721715,
+      "rsi": 40.967755117865195,
+      "sma200_pct": -6.683108391050016,
+      "vol_ratio": 0.5905511811023622
+    },
+    {
+      "symbol": "RKT",
+      "price": 14.609999656677246,
+      "drawdown": -40.0246334539546,
+      "rsi": 41.008773168147066,
+      "sma200_pct": 4.9648117630114035,
+      "vol_ratio": 0.4242924002853643
+    },
+    {
+      "symbol": "FICO",
+      "price": 604.72998046875,
+      "drawdown": -65.34498679262177,
+      "rsi": 41.012808368777364,
+      "sma200_pct": -37.98583187649546,
+      "vol_ratio": 0.4844473632587614
+    },
+    {
+      "symbol": "BGRIM.BK",
+      "price": 18.549999237060547,
+      "drawdown": -20.38626676195224,
+      "rsi": 41.02563182957107,
+      "sma200_pct": 9.40296088664152,
+      "vol_ratio": 0.4296207951567809
+    },
+    {
+      "symbol": "HBAN",
+      "price": 13.260000228881836,
+      "drawdown": -29.01636713789106,
+      "rsi": 41.027934996176704,
+      "sma200_pct": -15.840668103790875,
+      "vol_ratio": 0.464811223186764
+    },
+    {
+      "symbol": "USO",
+      "price": 130.30999755859375,
+      "drawdown": -24.15900826223163,
+      "rsi": 41.074658047223,
+      "sma200_pct": -3.651927437861105,
+      "vol_ratio": 1.2646121379870803
+    },
+    {
+      "symbol": "NCLH",
+      "price": 17.969999313354492,
+      "drawdown": -28.491842763729284,
+      "rsi": 41.1290275442728,
+      "sma200_pct": 0.5190932552585764,
+      "vol_ratio": 1.0692496152391027
+    },
+    {
+      "symbol": "MGM",
+      "price": 32.150001525878906,
+      "drawdown": -37.68171849042691,
+      "rsi": 41.167439666462556,
+      "sma200_pct": -16.675517947880895,
+      "vol_ratio": 0.8470761820285162
+    },
+    {
+      "symbol": "UNH",
+      "price": 349.5,
+      "drawdown": -23.331032158922454,
+      "rsi": 41.23623477930984,
+      "sma200_pct": -6.229476973811782,
+      "vol_ratio": 0.5746118542239984
+    },
+    {
+      "symbol": "IP",
+      "price": 29.940000534057617,
+      "drawdown": -37.71704464425796,
+      "rsi": 41.31327877428706,
+      "sma200_pct": -12.844545541261015,
+      "vol_ratio": 0.4274139151666509
+    },
+    {
+      "symbol": "AGEM",
+      "price": 42.094600677490234,
+      "drawdown": -16.153928912230256,
+      "rsi": 41.51576071227404,
+      "sma200_pct": -7.456752066262336,
+      "vol_ratio": 0.44273614415121426
+    },
+    {
+      "symbol": "PCAR",
+      "price": 106.04000091552734,
+      "drawdown": -22.029290186758786,
+      "rsi": 41.53808719740207,
+      "sma200_pct": -7.050056786646428,
+      "vol_ratio": 0.409408029410536
+    },
+    {
+      "symbol": "ARES",
+      "price": 127.30000305175781,
+      "drawdown": -25.06455126137291,
+      "rsi": 41.69880282866529,
+      "sma200_pct": 3.9659275068575965,
+      "vol_ratio": 0.6076786404016995
+    },
+    {
+      "symbol": "APPF",
+      "price": 205.16000366210938,
+      "drawdown": -15.044101621043316,
+      "rsi": 41.72273930805848,
+      "sma200_pct": 8.833030536434906,
+      "vol_ratio": 0.5595082349146042
+    },
+    {
+      "symbol": "LRCX",
+      "price": 175.83999633789062,
+      "drawdown": -59.79300629542208,
+      "rsi": 41.844693791256034,
+      "sma200_pct": -36.673681190944116,
+      "vol_ratio": 0.8095528163503907
+    },
+    {
+      "symbol": "SOFI",
+      "price": 12.699999809265137,
+      "drawdown": -57.46818637082536,
+      "rsi": 41.86046740862658,
+      "sma200_pct": -22.306696705239144,
+      "vol_ratio": 0.7896755870753848
+    },
+    {
+      "symbol": "APO",
+      "price": 114.13999938964844,
+      "drawdown": -24.241450213017973,
+      "rsi": 41.93443425100685,
+      "sma200_pct": -6.021637071507914,
+      "vol_ratio": 0.4860488326000478
+    },
+    {
+      "symbol": "APA",
+      "price": 42.95000076293945,
+      "drawdown": -18.901054559247594,
+      "rsi": 41.95688886484935,
+      "sma200_pct": 5.759314693531514,
+      "vol_ratio": 0.8063459382834585
+    },
+    {
+      "symbol": "XYL",
+      "price": 96.18000030517578,
+      "drawdown": -33.3419734841448,
+      "rsi": 41.983920592122786,
+      "sma200_pct": -11.914938365286122,
+      "vol_ratio": 0.7016857336158998
     }
   ],
   "sells": [
@@ -1296,7 +1822,7 @@
       "price": 10.119999885559082,
       "drawdown": 0.0,
       "rsi": 100.0,
-      "sma200_pct": 1.2771620274024014,
+      "sma200_pct": 1.2669782211650846,
       "vol_ratio": 0.0,
       "pe": null,
       "mcap": 216455056,
@@ -1308,12 +1834,28 @@
       "news": []
     },
     {
+      "symbol": "AMAC",
+      "price": 9.850000381469727,
+      "drawdown": -1.4999961853027344,
+      "rsi": 100.0,
+      "sma200_pct": 0.30422478578599976,
+      "vol_ratio": 0.4429678848283499,
+      "pe": null,
+      "mcap": 348435584,
+      "roe": null,
+      "de": null,
+      "fcf": null,
+      "rev_growth": null,
+      "logo_url": "https://www.google.com/s2/favicons?domain=amrresources.us&sz=64",
+      "news": []
+    },
+    {
       "symbol": "APXT",
       "price": 10.270000457763672,
       "drawdown": -0.09726921660755215,
-      "rsi": 89.47249548283477,
-      "sma200_pct": 1.7103124087390793,
-      "vol_ratio": 0.22055580061755625,
+      "rsi": 88.23380921661571,
+      "sma200_pct": 1.6944498562938812,
+      "vol_ratio": 0.0189873417721519,
       "pe": null,
       "mcap": 472009216,
       "roe": null,
@@ -1326,174 +1868,174 @@
       ]
     },
     {
+      "symbol": "APMC",
+      "price": 10.09000015258789,
+      "drawdown": 0.0,
+      "rsi": 87.4998509900223,
+      "sma200_pct": 1.2366723168692046,
+      "vol_ratio": 0.0
+    },
+    {
       "symbol": "AACP",
       "price": 10.210000038146973,
       "drawdown": 0.0,
       "rsi": 85.7150642379324,
-      "sma200_pct": 1.4856382768581664,
-      "vol_ratio": 0.0,
-      "pe": null,
-      "mcap": 239628704,
-      "roe": null,
-      "de": null,
-      "fcf": null,
-      "rev_growth": null,
-      "logo_url": "https://www.google.com/s2/favicons?domain=apogeeacquisitioncorp.com&sz=64",
-      "news": []
+      "sma200_pct": 1.4755878756905152,
+      "vol_ratio": 0.0
+    },
+    {
+      "symbol": "FTNT",
+      "price": 214.82000732421875,
+      "drawdown": -1.908672454694635,
+      "rsi": 84.02232525457923,
+      "sma200_pct": 49.52847399259924,
+      "vol_ratio": 0.8332814166860874
+    },
+    {
+      "symbol": "AAAP",
+      "price": 25.350000381469727,
+      "drawdown": -0.8215926794226703,
+      "rsi": 83.33412808163655,
+      "sma200_pct": 1.2575631777576484,
+      "vol_ratio": 0.8415584415584415
     },
     {
       "symbol": "APUR",
       "price": 10.180000305175781,
       "drawdown": -0.19607357316996205,
-      "rsi": 85.71409108867726,
-      "sma200_pct": 1.606087843424282,
-      "vol_ratio": 0.30401737242128124
-    },
-    {
-      "symbol": "AMT",
-      "price": 200.88999938964844,
-      "drawdown": -1.3217775879673144,
-      "rsi": 82.44050142007903,
-      "sma200_pct": 14.563965923668892,
-      "vol_ratio": 0.6371269328630025
-    },
-    {
-      "symbol": "AAAP",
-      "price": 25.34000015258789,
-      "drawdown": -0.8607172063819171,
-      "rsi": 81.818970001734,
-      "sma200_pct": 1.2272626593489795,
-      "vol_ratio": 0.37257019438444927
-    },
-    {
-      "symbol": "ALOV",
-      "price": 10.119999885559082,
-      "drawdown": -0.2955638827455974,
-      "rsi": 79.99961853172863,
-      "sma200_pct": 1.5182589109584348,
-      "vol_ratio": 0.0
-    },
-    {
-      "symbol": "ANET",
-      "price": 232.72000122070312,
-      "drawdown": -1.994471631899311,
-      "rsi": 79.4871895192583,
-      "sma200_pct": 31.613438704726587,
-      "vol_ratio": 0.6845978480120001
-    },
-    {
-      "symbol": "CCI",
-      "price": 90.9800033569336,
-      "drawdown": -1.4722105936234076,
-      "rsi": 78.42673851972111,
-      "sma200_pct": 13.410346229258636,
-      "vol_ratio": 0.5969155467564365
-    },
-    {
-      "symbol": "CSCO",
-      "price": 134.9499969482422,
-      "drawdown": -0.2439398536609025,
-      "rsi": 78.13675714807081,
-      "sma200_pct": 26.41569924854177,
-      "vol_ratio": 0.6761205107854349
+      "rsi": 83.33306842565366,
+      "sma200_pct": 1.595492305428275,
+      "vol_ratio": 0.1935483870967742
     },
     {
       "symbol": "CAH",
-      "price": 282.1000061035156,
-      "drawdown": -1.46355175393723,
-      "rsi": 75.99182203183567,
-      "sma200_pct": 21.477783521511192,
-      "vol_ratio": 0.7753044187330015
+      "price": 282.94000244140625,
+      "drawdown": -1.1701442605496917,
+      "rsi": 83.13364922223137,
+      "sma200_pct": 21.664385311867736,
+      "vol_ratio": 0.5116473105545761
+    },
+    {
+      "symbol": "ARCI",
+      "price": 10.149999618530273,
+      "drawdown": -0.4901979575474675,
+      "rsi": 77.77730682829653,
+      "sma200_pct": 1.1747190140397645,
+      "vol_ratio": 0.12903225806451613
+    },
+    {
+      "symbol": "CSCO",
+      "price": 137.3800048828125,
+      "drawdown": -1.8854444430035426,
+      "rsi": 77.3333349874022,
+      "sma200_pct": 28.33438472767317,
+      "vol_ratio": 0.7293178349714737
+    },
+    {
+      "symbol": "AEAQ",
+      "price": 10.244999885559082,
+      "drawdown": -0.4373185273155403,
+      "rsi": 75.86243184404208,
+      "sma200_pct": 2.0019549842745876,
+      "vol_ratio": 1.2310719314828031
     },
     {
       "symbol": "AACI",
       "price": 10.1899995803833,
       "drawdown": -0.5853699474799924,
       "rsi": 75.00029802706086,
-      "sma200_pct": 1.7375355850806358,
+      "sma200_pct": 1.7283295125525706,
+      "vol_ratio": 0.0033514872224549644
+    },
+    {
+      "symbol": "ATLQ",
+      "price": 10.100000381469727,
+      "drawdown": 0.0,
+      "rsi": 74.99970198004459,
+      "sma200_pct": 0.9588360330290471,
       "vol_ratio": 0.0
     },
     {
-      "symbol": "AMUN",
-      "price": 26.024999618530273,
-      "drawdown": -0.2873592407787916,
-      "rsi": 71.45933830336695,
-      "sma200_pct": 1.3066125109766031,
-      "vol_ratio": 0.9554886211512718
+      "symbol": "ALOV",
+      "price": 10.119999885559082,
+      "drawdown": -0.2955638827455974,
+      "rsi": 74.99940395298381,
+      "sma200_pct": 1.502985571476162,
+      "vol_ratio": 0.02513314583208665
     },
     {
-      "symbol": "ARCI",
-      "price": 10.130000114440918,
-      "drawdown": -0.6862715307174295,
-      "rsi": 71.42818217735453,
-      "sma200_pct": 0.9904648822064398,
-      "vol_ratio": 0.0
+      "symbol": "VZ",
+      "price": 51.22999954223633,
+      "drawdown": -0.8707445051899222,
+      "rsi": 74.86814503342381,
+      "sma200_pct": 10.977312257228949,
+      "vol_ratio": 0.5695465438780731
     },
     {
-      "symbol": "ABI",
-      "price": 24.44499969482422,
-      "drawdown": -0.22449104153380103,
-      "rsi": 70.71888002531857,
-      "sma200_pct": 1.386214785368839,
-      "vol_ratio": 0.4799995790977303
+      "symbol": "VRSN",
+      "price": 351.45001220703125,
+      "drawdown": -0.9553556999902901,
+      "rsi": 74.12280274804033,
+      "sma200_pct": 21.81823957246966,
+      "vol_ratio": 0.6631337174239411
     },
     {
-      "symbol": "APAC",
-      "price": 10.40999984741211,
-      "drawdown": -0.09597148568728892,
-      "rsi": 70.5881362968282,
-      "sma200_pct": 2.061273208248755,
-      "vol_ratio": 0.0
+      "symbol": "PLTR",
+      "price": 212.9199981689453,
+      "drawdown": -1.5125603568773738,
+      "rsi": 72.35906077543405,
+      "sma200_pct": 33.2633378707759,
+      "vol_ratio": 1.215824204028151
     }
   ],
   "top_buys_ai": [
     {
       "symbol": "NVR",
-      "price": 4770.169921875,
-      "drawdown": -41.827196074695124,
-      "rsi": 21.644484053355157,
+      "price": 4703.8701171875,
+      "drawdown": -42.635730278201216,
+      "rsi": 12.773814593905797,
       "buffett_score": 5,
-      "ai_summary": "ข่าวสะท้อนภาพรวมกลุ่มอสังหาฯ ที่ซบเซา: Moat แกร่งมากจากโมเดลธุรกิจที่ไม่เหมือนใครและการเงินสะอาด (D/E ต่ำ 0.32x) ราคาตกจากวัฏจักรชั่วคราวไม่ใช่พื้นฐานพัง ROE สูงถึง 28.3% ในราคาที่ถูกเหลือเชื่อ"
+      "ai_summary": "หุ้นรับสร้างบ้านยอดเยี่ยมที่มี Economic Moat สูงจากโมเดลธุรกิจที่ไม่ต้องซื้อที่ดินล่วงหน้า ROE สูงถึง 28.3% ข่าวร้ายเรื่องวิกฤตราคาหุ้นเป็นเพียงปัญหาวัฏจักรชั่วคราวจากอัตราดอกเบี้ย ถือเป็นธุรกิจชั้นยอดในราคาที่ถูกเหลือเชื่อ"
     },
     {
       "symbol": "GL",
-      "price": 142.97000122070312,
-      "drawdown": -25.212560698231822,
-      "rsi": 21.75157163275503,
+      "price": 141.1300048828125,
+      "drawdown": -26.1750606161205,
+      "rsi": 20.329204140505695,
       "buffett_score": 5,
-      "ai_summary": "ข่าวสะท้อนแรงกดดันยอดขายประกันและมาร์จิ้น: Moat ปานกลางในธุรกิจประกันภัย ปัญหามาจากปัจจัยชั่วคราวเรื่องต้นทุนและภาพรวมตลาด แต่พื้นฐานยังแน่นและ P/E ต่ำเพียง 9.6x"
+      "ai_summary": "ข่าวระบุว่ายอดขายประกันชะลอตัวและมาร์จิ้นกดดัน แต่นี่คือปัญหาชั่วคราว บริษัทมี Moat จากฐานลูกค้าประกันชีวิตที่มั่นคง P/E ต่ำเพียง 9.4x และ ROE แข็งแกร่ง 19.3% น่าสนใจสะสม"
     },
     {
-      "symbol": "CRM",
-      "price": 156.2899932861328,
-      "drawdown": -41.474780339397746,
-      "rsi": 15.625257814365767,
-      "buffett_score": 4,
-      "ai_summary": "ข่าวสะท้อนความผันผวนของหุ้นเทคและความกังวลเรื่อง SaaS: Moat สูงจากความเหนียวแน่นของลูกค้า (Switching Cost) ปัญหาเป็นแค่ความตื่นตระหนกของตลาดระยะสั้น พื้นฐานยังเติบโตดี (RevGrowth +13.4%)"
+      "symbol": "VNM",
+      "price": 14.890000343322754,
+      "drawdown": -23.91688869471015,
+      "rsi": 22.81873168103553,
+      "buffett_score": 5,
+      "ai_summary": "ข่าวสะท้อนโอกาสจากต้นทุนที่ลดลงในเวียดนาม แม้ข้อมูลการเงินจะจำกัด แต่เป็นตัวแทนที่ดีในการลงทุนตลาดเกิดใหม่ เป็นปัญหาชั่วคราวตามภาวะตลาด"
     },
     {
-      "symbol": "STZ",
-      "price": 131.94000244140625,
-      "drawdown": -19.96847158244072,
-      "rsi": 21.239349813790852,
+      "symbol": "PHM",
+      "price": 110.5199966430664,
+      "drawdown": -22.847830967086995,
+      "rsi": 11.720041059831487,
       "buffett_score": 4,
-      "ai_summary": "ข่าวสะท้อนความกังวลเรื่องภาษีนำเข้าที่อาจกระทบมาร์จิ้น: Moat แกร่งจากแบรนด์เครื่องดื่มในมือที่แข็งแกร่ง (คล้ายแนวคิดลงทุนโคคา-โคล่า) ปัญหาเรื่องภาษีเป็นเรื่องชั่วคราว และบริษัทยังทำกำไรได้ดี"
+      "ai_summary": "ข่าวหุ้นร่วงตามกลุ่มอสังหาริมทรัพย์จากความกังวลตลาดบ้าน แต่ด้วย D/E ต่ำแค่ 0.18x และ P/E 11.8x ทำให้ความกังวลนี้เป็นเพียงปัญหาชั่วคราว ธุรกิจยังแข็งแกร่ง"
     },
     {
       "symbol": "DHI",
-      "price": 130.47999572753906,
-      "drawdown": -23.113742651588666,
-      "rsi": 24.61487089346106,
+      "price": 127.08999633789062,
+      "drawdown": -25.111316802587414,
+      "rsi": 12.928053434504022,
       "buffett_score": 4,
-      "ai_summary": "ข่าวสะท้อนความซบเซาของตลาดที่อยู่อาศัยสหรัฐฯ: Moat ดีในฐานะผู้นำรับสร้างบ้านรายใหญ่ ปัญหาเกิดจากวัฏจักรตลาดชั่วคราว งบการเงินแข็งแกร่ง (D/E ต่ำ 0.26x) น่าสนใจสะสมเมื่อตลาดตกใจ"
+      "ai_summary": "ข่าวความกังวลเรื่องผลประกอบการและหุ้นอสังหาฯ ที่ปรับตัวลง แต่นี่เป็นเพียงวัฏจักรขาลงชั่วคราว D.R. Horton คือยักษ์ใหญ่ที่มีงบดุลแข็งแกร่งและ Moat จากการประหยัดต่อขนาด (Scale)"
     },
     {
-      "symbol": "CLX",
-      "price": 104.23999786376953,
-      "drawdown": -15.952474668200423,
-      "rsi": 27.758868104939225,
+      "symbol": "CRM",
+      "price": 152.9499969482422,
+      "drawdown": -42.725487293984735,
+      "rsi": 18.078686544968917,
       "buffett_score": 4,
-      "ai_summary": "ข่าวสะท้อนความกังวลเรื่องความสามารถในการทำกำไรและปันผล: Moat สูงจากความเป็นสินค้าอุปโภคบริโภคผูกขาดในใจผู้บริโภค แต่ D/E สูงถึง 46x ทำให้ปู่กังวลเรื่องภาระหนี้สินแม้ ROE จะดูสูงมากก็ตาม"
+      "ai_summary": "ข่าวความกังวลเรื่องความกดดันในกลุ่ม SaaS (SaaSpocalypse 2.0) ทำให้ราคาหุ้นร่วงหนัก แม้บริษัทจะมีรายได้เติบโตดี 13.4% และ ROE 19% แต่ธุรกิจเทคโนโลยีมีความเปลี่ยนแปลงเร็ว เกินกว่าวงกลมความสามารถ (Circle of Competence) ของผม"
     }
   ]
 }
