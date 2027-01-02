@@ -1,5 +1,5 @@
 {
-  "updated_at": "01/01/2027 10:49 น.",
+  "updated_at": "02/01/2027 10:30 น.",
   "total_scanned": 1001,
   "buys": [
     {
@@ -25,9 +25,9 @@
     {
       "symbol": "LEN",
       "price": 60.540000915527344,
-      "drawdown": -50.368962186435716,
+      "drawdown": -50.368959034475836,
       "rsi": 7.874488135584684,
-      "sma200_pct": -27.54189745165198,
+      "sma200_pct": -27.541897418569988,
       "vol_ratio": 0.6637652308899091,
       "pe": 11.553435,
       "mcap": 14402481152,
@@ -79,9 +79,9 @@
     {
       "symbol": "PHM",
       "price": 108.45999908447266,
-      "drawdown": -24.2858809551023,
+      "drawdown": -24.285864492433408,
       "rsi": 13.046823233121287,
-      "sma200_pct": -11.081776245797274,
+      "sma200_pct": -11.081775856483224,
       "vol_ratio": 0.6349670964943,
       "pe": 11.587607,
       "mcap": 19966048256,
@@ -91,6 +91,7 @@
       "rev_growth": -0.098,
       "logo_url": "https://www.google.com/s2/favicons?domain=pultegroupinc.com&sz=64",
       "news": [
+        "Bear of the Day: PulteGroup (PHM)",
         "At $127, DHI Stock Isn't Priced Like A Bottom",
         "Here's Why PulteGroup (PHM) Fell More Than Broader Market",
         "NVR Stock Is Having a Worse Year Than 2007 or 2008",
@@ -99,18 +100,17 @@
         "Will Lennar's 2027 Delivery Target Hold Up Amid Housing Headwinds?",
         "PulteGroup, Inc. (PHM) is Attracting Investor Attention: Here is What You Should Know",
         "Michael Burry Found a Homebuilder at 0.6 Times Book. It’s Not Lennar",
-        "LEN, DHI, PHM Stock In Focus: US Homebuilder Lennar Set For Worst Year Since 2008, While Most Real Estate Stocks Tumble Amid Sales Lull",
-        "KB Home Stock Is Back at 2023 Prices After Earnings. Is It Time to Buy the Dip?"
+        "LEN, DHI, PHM Stock In Focus: US Homebuilder Lennar Set For Worst Year Since 2008, While Most Real Estate Stocks Tumble Amid Sales Lull"
       ],
       "buffett_score": 4,
-      "ai_summary": "หุ้นกลุ่มสร้างบ้านเผชิญแรงกดดันจากตลาดที่กังวลภาพรวมอสังหาริมทรัพย์และทิศทางอัตราดอกเบี้ย แม้ความสามารถทำกำไรและฐานะการเงินจะแข็งแกร่งด้วย D/E ต่ำ แต่ความได้เปรียบคู่แข่งยังไม่โดดเด่นเท่า NVR ในยามที่อุตสาหกรรมชะลอตัว"
+      "ai_summary": "ข่าวเตือนแรงกดดันขาลงและผลงานแย่กว่าตลาดรวม; แม้มีคูเมืองด้านการควบคุมต้นทุนและหนี้ต่ำมาก (D/E 0.18x) แต่ ROE 13.9% ยังไม่โดดเด่น วิกฤตยอดขายตกเป็นเพียง 'ปัญหาชั่วคราว' ตามวัฏจักร แต่คุณภาพผลตอบแทนต่อทุนยังเป็นรอง NVR"
     },
     {
       "symbol": "MAS",
       "price": 74.56999969482422,
       "drawdown": -15.835213341899609,
       "rsi": 13.926396012157667,
-      "sma200_pct": 1.975740687831412,
+      "sma200_pct": 1.9757405548381248,
       "vol_ratio": 0.8038396075290348,
       "pe": 16.175705,
       "mcap": 14374792192,
@@ -135,9 +135,9 @@
     {
       "symbol": "DHI",
       "price": 124.83999633789062,
-      "drawdown": -26.437152053156183,
+      "drawdown": -26.43714528672863,
       "rsi": 14.346680077506761,
-      "sma200_pct": -13.613664331628424,
+      "sma200_pct": -13.613664240415494,
       "vol_ratio": 1.0770477990753706,
       "pe": 12.34817,
       "mcap": 33370566656,
@@ -159,7 +159,7 @@
         "Michael Burry Found a Homebuilder at 0.6 Times Book. It’s Not Lennar"
       ],
       "buffett_score": 4,
-      "ai_summary": "ข่าวความกังวลเรื่องทิศทางดอกเบี้ยและบรรยากาศในตลาดบ้านกดดันราคาหุ้นให้ร่วงลง แม้จะเป็นผู้สร้างบ้านรายใหญ่ที่มีต้นทุนต่อหน่วยได้เปรียบ แต่ปู่มองว่านี่เป็นวัฏจักรปกติที่ราคาหุ้นยังสะท้อนความกลัวอยู่มากและไม่ใช่จังหวะที่ดีที่สุด"
+      "ai_summary": "ข่าวสะท้อนความผันผวนจากทิศทางดอกเบี้ยที่ฉุดราคาลงแรงและตลาดยังกังวลเรื่องจุดต่ำสุด; มีคูเมืองด้านการประหยัดต่อขนาดจากการเป็นผู้สร้างบ้านรายใหญ่ที่สุด แต่ ROE 12.1% ค่อนข้างต่ำ ผลกระทบเป็น 'ปัญหาชั่วคราว' จากมหภาค พื้นฐานไม่พังแต่ยังน่าสนใจน้อยกว่า"
     },
     {
       "symbol": "NVR",
@@ -176,6 +176,7 @@
       "rev_growth": -0.082,
       "logo_url": "https://www.google.com/s2/favicons?domain=www.nvrinc.com&sz=64",
       "news": [
+        "What to Expect From NVR's Q4 2026 Earnings Report",
         "NVR Stock Is Having a Worse Year Than 2007 or 2008",
         "How Much Could You Lose In KB Home Stock?",
         "Lennar Stock Dives 29% in Past 6 Months: Should Investors Steer Clear?",
@@ -184,11 +185,10 @@
         "NVR (NVR) Trails Its Peers, Is The Premium Already Priced In?",
         "How Is NVR’s Stock Performance Compared to Other Home Construction Stocks?",
         "Top homebuilder stocks to watch over the next 6 to 12 months",
-        "Own D.R. Horton? You're Also Betting On Rates",
-        "Invesco S&P 500 Equal Weight (RSP) Buys $2.7 Million More Moderna on Nov. 25"
+        "Own D.R. Horton? You're Also Betting On Rates"
       ],
       "buffett_score": 5,
-      "ai_summary": "ตลาดกลัววิกฤตอสังหาฯ จนราคาดิ่งหนักกว่าปี 2008 แต่ด้วย Moat โมเดลธุรกิจที่ไม่เหมือนใคร (ไม่ต้องถือที่ดินล่วงหน้า) และ ROE สูงถึง 28.3% พร้อมหนี้ต่ำมาก ทำให้ปู่มองเป็นปัญหาชั่วคราวของวัฏจักรที่น่าสะสมที่สุด"
+      "ai_summary": "ข่าวกังวลผลประกอบการ Q4 และภาพรวมตลาดบ้านที่ซบเซาหนักสุดนับแต่วิกฤตซับไพรม์; คูเมืองไร้เทียมทานด้วยโมเดล Asset-Light (ใช้ออปชันซื้อที่ดิน ไม่จมทุน) ดัน ROE สูงถึง 28.3% พร้อมหนี้ต่ำมาก (D/E 0.32x) วิกฤตนี้คือ 'ปัญหาชั่วคราว' จากวัฏจักรดอกเบี้ย นี่คือบริษัทชั้นยอดราคาเซลล์ที่ตรงตำราปู่ที่สุด"
     },
     {
       "symbol": "ARVN",
@@ -222,7 +222,7 @@
       "price": 26.770000457763672,
       "drawdown": -23.9321346292812,
       "rsi": 19.803924575212932,
-      "sma200_pct": -10.882907108313729,
+      "sma200_pct": -10.882907193191702,
       "vol_ratio": 0.6133828996282528,
       "pe": 9.327527,
       "mcap": 237107776,
@@ -249,7 +249,7 @@
       "price": 56.150001525878906,
       "drawdown": -16.91596432064374,
       "rsi": 20.06268542844809,
-      "sma200_pct": -3.2787060514239323,
+      "sma200_pct": -3.278706210313183,
       "vol_ratio": 0.27223169793652385,
       "pe": 10.398149,
       "mcap": 570727232,
@@ -276,7 +276,7 @@
       "price": 127.31999969482422,
       "drawdown": -22.770850499073557,
       "rsi": 20.233065065454184,
-      "sma200_pct": -6.963026858358819,
+      "sma200_pct": -6.963026806490221,
       "vol_ratio": 0.6992720679332366,
       "pe": 11.429084,
       "mcap": 21545627648,
@@ -286,26 +286,26 @@
       "rev_growth": 0.061,
       "logo_url": "https://www.google.com/s2/favicons?domain=www.cbrands.com&sz=64",
       "news": [
+        "What’s Going On With Constellation Brands (STZ)?",
+        "Constellation Brands (STZ) Stock Still Looks Below Fair Value Today",
+        "Crescent Energy or Constellation Brands: Only One Gets My Dividend Dollars for the Next 20 Years",
         "Earnings Calendar and Analysis for This Week",
         "Seeking Clues to Constellation Brands (STZ) Q3 Earnings? A Peek Into Wall Street Projections for Key Metrics",
         "Too Late To Buy Altria Stock Near Its High?",
         "Constellation Brands Q3 Earnings Preview: Beer Growth & Costs in Focus",
         "Constellation Brands or Aflac: Only One Gets My Dividend Dollars for the Next 10 Years",
         "Sin Stocks Investing: Can Resilient Demand Fuel Long-Term Gains?",
-        "$1 Million In Coca-Cola Paid Off, Mostly In 2026",
-        "Zacks Industry Outlook Highlights Anheuser-Busch InBev, Diageo, Constellation Brands, Brown-Forman and The Boston Beer Company",
-        "5 Alcohol Stocks to Watch as Tariffs Threaten Profit Margins",
-        "Constellation Brands’ Quarterly Earnings Preview: What You Need to Know"
+        "$1 Million In Coca-Cola Paid Off, Mostly In 2026"
       ],
       "buffett_score": 4,
-      "ai_summary": "ตลาดกังวลเกี่ยวกับผลประกอบการไตรมาสที่จะถึงและทิศทางกำไร แต่ด้วยแบรนด์เครื่องดื่มแอลกอฮอล์ที่แข็งแกร่ง (เช่น เบียร์ Corona) และการเติบโตของรายได้ที่เป็นบวก ถือเป็นธุรกิจที่มี Economic Moat ดีเยี่ยมและเป็นปัญหาชั่วคราวที่น่าสนใจ"
+      "ai_summary": "ข่าวชี้ว่าราคาลงมาต่ำกว่ามูลค่าพื้นฐานและยังเป็นตัวเลือกปันผลระยะยาวที่ดี; มีคูเมืองแข็งแกร่งจากแบรนด์เครื่องดื่มยอดนิยม (Modelo/Corona) ที่มี Pricing Power สูง ROE เยี่ยม 24% และ P/E เพียง 11.4 เท่า ราคาที่ร่วงเป็น 'ปัญหาชั่วคราว' ของกลุ่มสินค้าอุปโภคบริโภค น่าซื้อสะสม"
     },
     {
       "symbol": "CRM",
       "price": 152.52999877929688,
-      "drawdown": -42.88276216122061,
+      "drawdown": -42.88276878324111,
       "rsi": 21.19706717417776,
-      "sma200_pct": -21.393199201086226,
+      "sma200_pct": -21.39319932471371,
       "vol_ratio": 0.5768053578946553,
       "pe": 13.594474,
       "mcap": 121413877760,
@@ -315,26 +315,26 @@
       "rev_growth": 0.134,
       "logo_url": "https://www.google.com/s2/favicons?domain=www.salesforce.com&sz=64",
       "news": [
+        "The Dow Kicked Out Exxon in 2020 and Verizon in 2026. Both Beat Their Replacements",
+        "Why Is Salesforce (CRM) Down 16.6% Since Last Earnings Report?",
+        "Salesforce Is Down 42% From Its September High. What Will It Take to Get Back to $260?",
+        "Salesforce's Sales Sped Up While Its Stock Sank",
+        "Anthropic Is Up 74% Since Its IPO While Amazon Has Barely Moved. Is Amazon’s “15% of Anthropic” Being Ignored?",
         "Anthropic's privacy problem just hit Wall Street",
         "Salesforce (CRM) Stock Gets Fair Value Trim As Analysts Question FY28 Growth Story",
         "Why Amazon.com (AMZN) Remains a Top Conviction Bet in Cloud Computing",
         "Montaka Exited Taiwan Semiconductor Manufacturing Company Limited (TSM) Following Strong Gain",
-        "AI was supposed to kill cybersecurity stocks. Now they're 2026's top AI trade.",
-        "ServiceNow Dropped Half Its Value While Locking In 20% More Contracted Cash. I’m Still Buying",
-        "ServiceNow Could Be Sitting on a Massive Opportunity as AI Moves Into Enterprise Workflows",
-        "Why Rates Are The Wrong Guide To Microsoft Stock",
-        "Bill Ackman Says Stocks Are “Stupid Cheap.” 5 Undervalued Stocks With Massive Upside According to Wall Street",
-        "Oracle Is Down 40% in 2026 While Palantir Is Up 28%: Which Is the Better Buy?"
+        "AI was supposed to kill cybersecurity stocks. Now they're 2026's top AI trade."
       ],
       "buffett_score": 4,
-      "ai_summary": "นักวิเคราะห์ปรับลดมูลค่าเหมาะสมท่ามกลางความกังวลเรื่องการเติบโตในอนาคตและความท้าทายด้านเทคโนโลยี แม้จะมีรายได้เติบโตดี แต่ด้วยความซับซ้อนของเทคโนโลยีทำให้ปู่วอร์เรนยังคงหลีกเลี่ยงธุรกิจซอฟต์แวร์ลักษณะนี้"
+      "ai_summary": "ข่าวพูดถึงราคาที่ร่วงกว่า 40% หลังผลประกอบการโตชะลอตัวและการถูกปรับในดัชนี; มีคูเมืองด้าน Switching Cost ที่ลูกค้าย้ายระบบยากและกำไรยังเติบโตได้ดี การชะลอตัวเป็น 'ปัญหาชั่วคราว' แต่ต้องจับตาการแข่งขันด้าน AI และการจัดสรรเงินทุนอย่างใกล้ชิด"
     },
     {
       "symbol": "HD",
       "price": 319.8599853515625,
-      "drawdown": -17.27100951329821,
+      "drawdown": -17.270996205528103,
       "rsi": 21.280934310616686,
-      "sma200_pct": -1.2406899959761024,
+      "sma200_pct": -1.2406896237505103,
       "vol_ratio": 0.8696828095920307,
       "pe": 22.541225,
       "mcap": 319173001216,
@@ -344,26 +344,26 @@
       "rev_growth": 0.049,
       "logo_url": "https://www.google.com/s2/favicons?domain=www.homedepot.com&sz=64",
       "news": [
+        "Home Depot and Lowe’s Stocks Haven’t Had Back-to-Back Down Years Like This Since 2008",
+        "Home Depot Stock Once Lost 70%: Could You Wait?",
+        "Starbucks or Home Depot: The One Dividend Stock I’d Hold for the Next 10 Years",
         "Why Everyone Is Watching Home Depot (HD) Right Now",
         "What Are the Dogs of the Dow for 2027?",
         "Somnigroup Stock Hits 52-Week Low: Is It Time to Buy or Wait?",
         "Home Depot vs. Target: Which Stock Is a Better Buy for 2027?",
         "The Smartest Dividend Stocks to Buy With $2,000 Right Now",
         "New Year’s Day 2027: What’s open & what’s closed?",
-        "Home Depot (HD) Falls More Steeply Than Broader Market: What Investors Need to Know",
-        "Home Depot (HD) Detracted in Q3 Amid Frozen Housing Market Conditions",
-        "Buy, Sell Or Hold Lowe's Stock At $220?",
-        "The Home Depot Has Fallen 4% This Year: TD Cowen Says 27% Gains to Come in 2027"
+        "Home Depot (HD) Falls More Steeply Than Broader Market: What Investors Need to Know"
       ],
       "buffett_score": 4,
-      "ai_summary": "ตลาดจับตาดูทิศทางผลประกอบการและการใช้จ่ายของผู้บริโภคในกลุ่มสินค้าซ่อมแซมบ้าน แม้จะมี ROE สูงเว่อร์จากอำนาจต่อรอง แต่วัดจากราคาปัจจุบันที่ P/E ยังสูงกว่าตัวอื่น ปู่มองว่ายังไม่ใช่ราคาที่ดึงดูดใจพอที่จะเรียกว่าของถูกสุดๆ"
+      "ai_summary": "ข่าวเปรียบเทียบราคาที่ซบเซาต่อเนื่องเหมือนช่วงปี 2008 แต่ยังมองเป็นหุ้นถือยาว 10 ปีได้; มีคูเมืองระดับป้อมปราการในธุรกิจค้าปลีกปรับปรุงบ้านและ ROE สูงมาก ทว่าหนี้สินค่อนข้างสูง (D/E 3.42x) และ P/E 22.5 เท่า ยังไม่ถูกพอ แม้จะเป็น 'ปัญหาชั่วคราว' จากตลาดอสังหาฯ ชะลอตัวก็ตาม"
     },
     {
       "symbol": "CLX",
       "price": 101.58000183105469,
       "drawdown": -18.0971992319352,
       "rsi": 21.76869471830915,
-      "sma200_pct": 6.024494956584321,
+      "sma200_pct": 6.024495336517128,
       "vol_ratio": 0.8489514369004192,
       "pe": 18.269785,
       "mcap": 12306152448,
@@ -391,7 +391,7 @@
       "price": 34.529998779296875,
       "drawdown": -22.980366239520063,
       "rsi": 22.26673279053979,
-      "sma200_pct": -12.132717455214378,
+      "sma200_pct": -12.132717412567445,
       "vol_ratio": 0.8461770927772742,
       "pe": 39.238636,
       "mcap": 256263632,
@@ -418,7 +418,7 @@
       "price": 7.880000114440918,
       "drawdown": -31.250783265670396,
       "rsi": 22.453409734881845,
-      "sma200_pct": -9.602960705079086,
+      "sma200_pct": -9.602960853424305,
       "vol_ratio": 0.5763273568982482,
       "pe": null,
       "mcap": null,
@@ -434,7 +434,7 @@
       "price": 212.7100067138672,
       "drawdown": -26.153504103792375,
       "rsi": 24.022563575710947,
-      "sma200_pct": -1.2017709721338667,
+      "sma200_pct": -1.201771252219265,
       "vol_ratio": 0.7032628881010482,
       "pe": 17.844799,
       "mcap": 119340507136,
@@ -444,6 +444,8 @@
       "rev_growth": 0.093,
       "logo_url": "https://www.google.com/s2/favicons?domain=corporate.lowes.com&sz=64",
       "news": [
+        "Home Depot and Lowe’s Stocks Haven’t Had Back-to-Back Down Years Like This Since 2008",
+        "Is Lowe's Stock Wrong For Money You Need Soon?",
         "Lowe's (LOW) Registers a Bigger Fall Than the Market: Important Facts to Note",
         "Lowe’s vs Target: The Year-End Scoreboard Gets It Wrong. Here’s the Real Winner.",
         "What Could Still Send Walmart Stock Higher?",
@@ -451,9 +453,7 @@
         "The Home Depot Has Fallen 4% This Year: TD Cowen Says 27% Gains to Come in 2027",
         "Lowe's (LOW) Stock Could Be Cheap Based On Future Cash Flow",
         "Home Depot Pays a Bigger Dividend but Lowe’s Is Growing Its Payout More Than Twice as Fast",
-        "Lowe's Is Growing Around Its Do-It-Yourself Slowdown",
-        "Home Depot's Repair & Maintenance Sales Rise: Is It Sustainable?",
-        "Archer-Daniels-Midland or Lowe’s: The One Dividend Stock I’d Hold for the Next 10 Years"
+        "Lowe's Is Growing Around Its Do-It-Yourself Slowdown"
       ]
     },
     {
@@ -542,7 +542,7 @@
       "price": 40.099998474121094,
       "drawdown": -18.123210510911555,
       "rsi": 26.641593157866495,
-      "sma200_pct": -3.304250846620892,
+      "sma200_pct": -3.3042512913550435,
       "vol_ratio": 0.7244577806882936
     },
     {
@@ -550,7 +550,7 @@
       "price": 47.40999984741211,
       "drawdown": -37.74844726670462,
       "rsi": 26.691275281151945,
-      "sma200_pct": -20.57523255600048,
+      "sma200_pct": -20.57523263213705,
       "vol_ratio": 1.1902834400616618
     },
     {
@@ -566,7 +566,7 @@
       "price": 41.209999084472656,
       "drawdown": -17.909084150730592,
       "rsi": 27.099654199479275,
-      "sma200_pct": 3.7268641770674473,
+      "sma200_pct": 3.72686400277522,
       "vol_ratio": 0.5680222546032587
     },
     {
@@ -582,7 +582,7 @@
       "price": 140.88999938964844,
       "drawdown": -26.300607207005598,
       "rsi": 28.43808899840006,
-      "sma200_pct": -12.68614551058103,
+      "sma200_pct": -12.68614546929755,
       "vol_ratio": 0.45803162089206906
     },
     {
@@ -590,7 +590,7 @@
       "price": 28.190000534057617,
       "drawdown": -19.966179372928714,
       "rsi": 28.757153849504206,
-      "sma200_pct": -5.6245722840099415,
+      "sma200_pct": -5.624572404536527,
       "vol_ratio": 0.8214489446662864
     },
     {
@@ -622,7 +622,7 @@
       "price": 63.9900016784668,
       "drawdown": -40.46809258766511,
       "rsi": 29.232295918386498,
-      "sma200_pct": -7.574170495412995,
+      "sma200_pct": -7.57417090281641,
       "vol_ratio": 0.7271701843490764
     },
     {
@@ -630,7 +630,7 @@
       "price": 169.4199981689453,
       "drawdown": -38.26926921717773,
       "rsi": 29.40646696376176,
-      "sma200_pct": -21.177046448963136,
+      "sma200_pct": -21.177046532899872,
       "vol_ratio": 0.6142358437832878
     },
     {
@@ -678,21 +678,13 @@
       "price": 59.880001068115234,
       "drawdown": -25.55282322198896,
       "rsi": 31.38832357080274,
-      "sma200_pct": -1.397135948090683,
+      "sma200_pct": -1.3971357003385965,
       "vol_ratio": 0.7622445164506481
-    },
-    {
-      "symbol": "MC.PA",
-      "price": 370.75,
-      "drawdown": -41.600812450746375,
-      "rsi": 31.516913901242503,
-      "sma200_pct": -14.571217938388642,
-      "vol_ratio": 0.7540631741781032
     },
     {
       "symbol": "LII",
       "price": 332.6400146484375,
-      "drawdown": -42.91785528628292,
+      "drawdown": -42.91784913809621,
       "rsi": 31.678531857164046,
       "sma200_pct": -22.89967175973717,
       "vol_ratio": 0.8377774229602427
@@ -702,7 +694,7 @@
       "price": 23.753999710083008,
       "drawdown": -75.30658329447407,
       "rsi": 31.719098989006923,
-      "sma200_pct": -31.764027496979747,
+      "sma200_pct": -31.764027347431927,
       "vol_ratio": 0.6100939008031219
     },
     {
@@ -710,7 +702,7 @@
       "price": 18.6299991607666,
       "drawdown": -30.37035133053014,
       "rsi": 31.741573786196057,
-      "sma200_pct": -15.770455462818525,
+      "sma200_pct": -15.770455426501014,
       "vol_ratio": 0.8201148736007354
     },
     {
@@ -726,7 +718,7 @@
       "price": 225.02999877929688,
       "drawdown": -33.97657384445332,
       "rsi": 32.173527231801316,
-      "sma200_pct": -13.674185832988206,
+      "sma200_pct": -13.674185782456835,
       "vol_ratio": 0.7056670338133846
     },
     {
@@ -734,7 +726,7 @@
       "price": 100.79000091552734,
       "drawdown": -16.013540803225123,
       "rsi": 32.5013578092245,
-      "sma200_pct": 10.236823384168181,
+      "sma200_pct": 10.236823476155084,
       "vol_ratio": 0.5493163114357636
     },
     {
@@ -750,7 +742,7 @@
       "price": 77.19000244140625,
       "drawdown": -18.56651537920772,
       "rsi": 32.948228224155926,
-      "sma200_pct": -2.5933952708571564,
+      "sma200_pct": -2.593395505304785,
       "vol_ratio": 0.6690944128774461
     },
     {
@@ -772,9 +764,9 @@
     {
       "symbol": "TROW",
       "price": 91.91999816894531,
-      "drawdown": -22.6285870058588,
+      "drawdown": -22.62859198760643,
       "rsi": 33.706627215246016,
-      "sma200_pct": -10.06363538517022,
+      "sma200_pct": -10.063635318034954,
       "vol_ratio": 0.737428986362043
     },
     {
@@ -820,9 +812,9 @@
     {
       "symbol": "OTIS",
       "price": 68.73999786376953,
-      "drawdown": -26.003483947248135,
+      "drawdown": -26.003490148713905,
       "rsi": 34.34874143196825,
-      "sma200_pct": -5.34242347753032,
+      "sma200_pct": -5.342423576977235,
       "vol_ratio": 0.6686382589944879
     },
     {
@@ -830,15 +822,23 @@
       "price": 30.270000457763672,
       "drawdown": -16.82415027684404,
       "rsi": 34.41104123599473,
-      "sma200_pct": -2.293670262748308,
+      "sma200_pct": -2.293670082286918,
       "vol_ratio": 0.5535262548171265
+    },
+    {
+      "symbol": "MC.PA",
+      "price": 367.45001220703125,
+      "drawdown": -42.120614489942135,
+      "rsi": 34.488297564689475,
+      "sma200_pct": -15.256535629131276,
+      "vol_ratio": 0.39016958373444766
     },
     {
       "symbol": "GPC",
       "price": 116.58999633789062,
-      "drawdown": -20.226929289929537,
+      "drawdown": -20.226937841952193,
       "rsi": 34.51407521564627,
-      "sma200_pct": -0.16463027606978498,
+      "sma200_pct": -0.16463011301345537,
       "vol_ratio": 0.595468474258505
     },
     {
@@ -898,11 +898,19 @@
       "vol_ratio": 0.8794697162663035
     },
     {
+      "symbol": "AMBX",
+      "price": 14.149999618530273,
+      "drawdown": -23.097826565821826,
+      "rsi": 36.05419686035712,
+      "sma200_pct": 17.67445021820109,
+      "vol_ratio": 1.6633782957281886
+    },
+    {
       "symbol": "RF",
       "price": 24.040000915527344,
-      "drawdown": -24.39387579184768,
+      "drawdown": -24.39388044468772,
       "rsi": 36.12716189442976,
-      "sma200_pct": -13.40351524516185,
+      "sma200_pct": -13.403515066670419,
       "vol_ratio": 0.631627965320432
     },
     {
@@ -918,7 +926,7 @@
       "price": 188.6300048828125,
       "drawdown": -25.19758419348471,
       "rsi": 36.448616304869915,
-      "sma200_pct": -13.973423380737646,
+      "sma200_pct": -13.97342341067026,
       "vol_ratio": 0.6778292011530802
     },
     {
@@ -926,7 +934,7 @@
       "price": 78.58999633789062,
       "drawdown": -35.73338658939487,
       "rsi": 36.55437704558218,
-      "sma200_pct": -14.899956698638906,
+      "sma200_pct": -14.899956663486712,
       "vol_ratio": 0.8620748942608576
     },
     {
@@ -950,7 +958,7 @@
       "price": 85.2699966430664,
       "drawdown": -34.18067734438359,
       "rsi": 37.09776640086568,
-      "sma200_pct": -12.81722479603919,
+      "sma200_pct": -12.817224830042806,
       "vol_ratio": 0.5775737434991265
     },
     {
@@ -990,7 +998,7 @@
       "price": 47.43000030517578,
       "drawdown": -41.617540700275235,
       "rsi": 37.61467160191224,
-      "sma200_pct": -23.461477898769118,
+      "sma200_pct": -23.461477710305694,
       "vol_ratio": 0.7450540530071459
     },
     {
@@ -1030,7 +1038,7 @@
       "price": 107.66000366210938,
       "drawdown": -15.119153664360807,
       "rsi": 38.5022320183213,
-      "sma200_pct": -4.776230673900176,
+      "sma200_pct": -4.776230738158058,
       "vol_ratio": 0.934503133393017
     },
     {
@@ -1038,7 +1046,7 @@
       "price": 79.62999725341797,
       "drawdown": -27.09025964244881,
       "rsi": 38.58489309864579,
-      "sma200_pct": -10.55022417524844,
+      "sma200_pct": -10.550224290239257,
       "vol_ratio": 0.5063353816857283
     },
     {
@@ -1054,7 +1062,7 @@
       "price": 17.75,
       "drawdown": -24.79250125868772,
       "rsi": 38.62659433476507,
-      "sma200_pct": -14.798508583878748,
+      "sma200_pct": -14.798508739890066,
       "vol_ratio": 0.6072766705869573
     },
     {
@@ -1070,7 +1078,7 @@
       "price": 110.02999877929688,
       "drawdown": -21.95375426883715,
       "rsi": 38.893346675081226,
-      "sma200_pct": -7.304282113022327,
+      "sma200_pct": -7.304281874703522,
       "vol_ratio": 0.7749214705796009
     },
     {
@@ -1078,7 +1086,7 @@
       "price": 76.54000091552734,
       "drawdown": -22.44468838395041,
       "rsi": 38.90460639357832,
-      "sma200_pct": -10.563412290602038,
+      "sma200_pct": -10.563412051406363,
       "vol_ratio": 0.6677246693407467
     },
     {
@@ -1086,7 +1094,7 @@
       "price": 95.55000305175781,
       "drawdown": -24.983071033225244,
       "rsi": 39.077050892329325,
-      "sma200_pct": -11.38172470271673,
+      "sma200_pct": -11.38172526706664,
       "vol_ratio": 0.6148371957485315
     },
     {
@@ -1094,7 +1102,7 @@
       "price": 56.15999984741211,
       "drawdown": -23.930342062495743,
       "rsi": 39.461504631366566,
-      "sma200_pct": 4.305217410809621,
+      "sma200_pct": 4.305217558609824,
       "vol_ratio": 0.46017989222857375
     },
     {
@@ -1102,7 +1110,7 @@
       "price": 150.00999450683594,
       "drawdown": -17.624700808452115,
       "rsi": 39.53974628266435,
-      "sma200_pct": -5.833042066102152,
+      "sma200_pct": -5.8330422464981675,
       "vol_ratio": 0.6722996038389786
     },
     {
@@ -1139,11 +1147,11 @@
     },
     {
       "symbol": "ATC",
-      "price": 13.447500228881836,
-      "drawdown": -44.295087466826665,
-      "rsi": 40.254049168661595,
-      "sma200_pct": -30.85805071184733,
-      "vol_ratio": 0.48452220726783307
+      "price": 13.449999809265137,
+      "drawdown": -44.284733207354535,
+      "rsi": 40.28020325458532,
+      "sma200_pct": -30.84525401998694,
+      "vol_ratio": 0.449438202247191
     },
     {
       "symbol": "BIDU",
@@ -1160,6 +1168,14 @@
       "rsi": 40.41747406259433,
       "sma200_pct": -4.273695178670662,
       "vol_ratio": 0.8220344800954252
+    },
+    {
+      "symbol": "XRP-USD",
+      "price": 0.7222999930381775,
+      "drawdown": -70.03232888663796,
+      "rsi": 40.445998895772796,
+      "sma200_pct": -36.72315107975367,
+      "vol_ratio": 0.7851301355516608
     },
     {
       "symbol": "ARCT",
@@ -1190,15 +1206,23 @@
       "price": 169.60000610351562,
       "drawdown": -24.929590416086736,
       "rsi": 41.004679838665595,
-      "sma200_pct": -1.2716672544797614,
+      "sma200_pct": -1.2716675614143673,
       "vol_ratio": 0.6277205455600696
+    },
+    {
+      "symbol": "ACRT",
+      "price": 19.850000381469727,
+      "drawdown": -15.346628760299602,
+      "rsi": 41.021913559436314,
+      "sma200_pct": -7.155467919780195,
+      "vol_ratio": 0.08438818565400844
     },
     {
       "symbol": "BGRIM.BK",
       "price": 18.549999237060547,
       "drawdown": -20.38626676195224,
       "rsi": 41.02563182957107,
-      "sma200_pct": 9.40296088664152,
+      "sma200_pct": 9.402960855874582,
       "vol_ratio": 0.4296207951567809
     },
     {
@@ -1208,14 +1232,6 @@
       "rsi": 41.041349505023376,
       "sma200_pct": -17.554379049238936,
       "vol_ratio": 0.7245215894918441
-    },
-    {
-      "symbol": "ACRT",
-      "price": 19.854299545288086,
-      "drawdown": -15.32829431678616,
-      "rsi": 41.10520858575713,
-      "sma200_pct": -7.1355520964216765,
-      "vol_ratio": 0.012703789964005929
     },
     {
       "symbol": "ACMR",
@@ -1230,7 +1246,7 @@
       "price": 41.7599983215332,
       "drawdown": -22.59295435724981,
       "rsi": 41.384370521310345,
-      "sma200_pct": -12.661557864422225,
+      "sma200_pct": -12.661558177983915,
       "vol_ratio": 0.6820061542275158
     },
     {
@@ -1246,7 +1262,7 @@
       "price": 174.42999267578125,
       "drawdown": -19.05267481561993,
       "rsi": 41.553015020958,
-      "sma200_pct": -8.094198613735106,
+      "sma200_pct": -8.094198650680035,
       "vol_ratio": 1.1719871757046478
     },
     {
@@ -1254,7 +1270,7 @@
       "price": 51.650001525878906,
       "drawdown": -20.286188285834996,
       "rsi": 41.63077320296179,
-      "sma200_pct": -9.447491935272017,
+      "sma200_pct": -9.447492238075396,
       "vol_ratio": 0.6920107181374978
     },
     {
@@ -1276,9 +1292,9 @@
     {
       "symbol": "BKNG",
       "price": 145.3300018310547,
-      "drawdown": -33.50636564038725,
+      "drawdown": -33.506356310775686,
       "rsi": 41.77250843152345,
-      "sma200_pct": -14.590966372710001,
+      "sma200_pct": -14.590966717365268,
       "vol_ratio": 0.699497638525237
     },
     {
@@ -1286,7 +1302,7 @@
       "price": 191.2899932861328,
       "drawdown": -18.666904978921334,
       "rsi": 41.89085858076126,
-      "sma200_pct": -7.083592738550121,
+      "sma200_pct": -7.083592876284596,
       "vol_ratio": 0.6785476031640141
     }
   ],
@@ -1376,7 +1392,7 @@
       "price": 25.209999084472656,
       "drawdown": -0.7664895329184409,
       "rsi": 85.08515815085158,
-      "sma200_pct": 1.303889549152458,
+      "sma200_pct": 1.3038896650394547,
       "vol_ratio": 1.9101387908727359
     },
     {
@@ -1384,7 +1400,7 @@
       "price": 349.9800109863281,
       "drawdown": -1.3696272691127687,
       "rsi": 80.21573639154121,
-      "sma200_pct": 21.078286325181416,
+      "sma200_pct": 21.0782857818957,
       "vol_ratio": 0.5213323526878301
     },
     {
@@ -1392,7 +1408,7 @@
       "price": 51.15999984741211,
       "drawdown": -1.0061928302883418,
       "rsi": 79.32960814483624,
-      "sma200_pct": 10.790030713737035,
+      "sma200_pct": 10.79003057645232,
       "vol_ratio": 0.5398013828625161
     },
     {
@@ -1425,14 +1441,14 @@
       "drawdown": -0.09794543432392479,
       "rsi": 75.00029802706086,
       "sma200_pct": 1.3669586987748512,
-      "vol_ratio": 0.00792233970046229
+      "vol_ratio": 0.007632422530911311
     },
     {
       "symbol": "DHR",
       "price": 236.3300018310547,
-      "drawdown": -1.9164394077998377,
+      "drawdown": -1.9164331259668335,
       "rsi": 74.063268983243,
-      "sma200_pct": 15.859416991680439,
+      "sma200_pct": 15.859417078349455,
       "vol_ratio": 0.5949209763149312
     },
     {
@@ -1440,7 +1456,7 @@
       "price": 720.3599853515625,
       "drawdown": -1.6049501079209563,
       "rsi": 73.90879756226585,
-      "sma200_pct": 23.44854131474812,
+      "sma200_pct": 23.448541476151412,
       "vol_ratio": 0.6559956575966139
     },
     {
@@ -1467,23 +1483,23 @@
       "drawdown": -43.13402724847561,
       "rsi": 14.980430048871668,
       "buffett_score": 5,
-      "ai_summary": "ตลาดกลัววิกฤตอสังหาฯ จนราคาดิ่งหนักกว่าปี 2008 แต่ด้วย Moat โมเดลธุรกิจที่ไม่เหมือนใคร (ไม่ต้องถือที่ดินล่วงหน้า) และ ROE สูงถึง 28.3% พร้อมหนี้ต่ำมาก ทำให้ปู่มองเป็นปัญหาชั่วคราวของวัฏจักรที่น่าสะสมที่สุด"
+      "ai_summary": "ข่าวกังวลผลประกอบการ Q4 และภาพรวมตลาดบ้านที่ซบเซาหนักสุดนับแต่วิกฤตซับไพรม์; คูเมืองไร้เทียมทานด้วยโมเดล Asset-Light (ใช้ออปชันซื้อที่ดิน ไม่จมทุน) ดัน ROE สูงถึง 28.3% พร้อมหนี้ต่ำมาก (D/E 0.32x) วิกฤตนี้คือ 'ปัญหาชั่วคราว' จากวัฏจักรดอกเบี้ย นี่คือบริษัทชั้นยอดราคาเซลล์ที่ตรงตำราปู่ที่สุด"
     },
     {
       "symbol": "PHM",
       "price": 108.45999908447266,
-      "drawdown": -24.2858809551023,
+      "drawdown": -24.285864492433408,
       "rsi": 13.046823233121287,
       "buffett_score": 4,
-      "ai_summary": "หุ้นกลุ่มสร้างบ้านเผชิญแรงกดดันจากตลาดที่กังวลภาพรวมอสังหาริมทรัพย์และทิศทางอัตราดอกเบี้ย แม้ความสามารถทำกำไรและฐานะการเงินจะแข็งแกร่งด้วย D/E ต่ำ แต่ความได้เปรียบคู่แข่งยังไม่โดดเด่นเท่า NVR ในยามที่อุตสาหกรรมชะลอตัว"
+      "ai_summary": "ข่าวเตือนแรงกดดันขาลงและผลงานแย่กว่าตลาดรวม; แม้มีคูเมืองด้านการควบคุมต้นทุนและหนี้ต่ำมาก (D/E 0.18x) แต่ ROE 13.9% ยังไม่โดดเด่น วิกฤตยอดขายตกเป็นเพียง 'ปัญหาชั่วคราว' ตามวัฏจักร แต่คุณภาพผลตอบแทนต่อทุนยังเป็นรอง NVR"
     },
     {
       "symbol": "DHI",
       "price": 124.83999633789062,
-      "drawdown": -26.437152053156183,
+      "drawdown": -26.43714528672863,
       "rsi": 14.346680077506761,
       "buffett_score": 4,
-      "ai_summary": "ข่าวความกังวลเรื่องทิศทางดอกเบี้ยและบรรยากาศในตลาดบ้านกดดันราคาหุ้นให้ร่วงลง แม้จะเป็นผู้สร้างบ้านรายใหญ่ที่มีต้นทุนต่อหน่วยได้เปรียบ แต่ปู่มองว่านี่เป็นวัฏจักรปกติที่ราคาหุ้นยังสะท้อนความกลัวอยู่มากและไม่ใช่จังหวะที่ดีที่สุด"
+      "ai_summary": "ข่าวสะท้อนความผันผวนจากทิศทางดอกเบี้ยที่ฉุดราคาลงแรงและตลาดยังกังวลเรื่องจุดต่ำสุด; มีคูเมืองด้านการประหยัดต่อขนาดจากการเป็นผู้สร้างบ้านรายใหญ่ที่สุด แต่ ROE 12.1% ค่อนข้างต่ำ ผลกระทบเป็น 'ปัญหาชั่วคราว' จากมหภาค พื้นฐานไม่พังแต่ยังน่าสนใจน้อยกว่า"
     },
     {
       "symbol": "STZ",
@@ -1491,23 +1507,23 @@
       "drawdown": -22.770850499073557,
       "rsi": 20.233065065454184,
       "buffett_score": 4,
-      "ai_summary": "ตลาดกังวลเกี่ยวกับผลประกอบการไตรมาสที่จะถึงและทิศทางกำไร แต่ด้วยแบรนด์เครื่องดื่มแอลกอฮอล์ที่แข็งแกร่ง (เช่น เบียร์ Corona) และการเติบโตของรายได้ที่เป็นบวก ถือเป็นธุรกิจที่มี Economic Moat ดีเยี่ยมและเป็นปัญหาชั่วคราวที่น่าสนใจ"
+      "ai_summary": "ข่าวชี้ว่าราคาลงมาต่ำกว่ามูลค่าพื้นฐานและยังเป็นตัวเลือกปันผลระยะยาวที่ดี; มีคูเมืองแข็งแกร่งจากแบรนด์เครื่องดื่มยอดนิยม (Modelo/Corona) ที่มี Pricing Power สูง ROE เยี่ยม 24% และ P/E เพียง 11.4 เท่า ราคาที่ร่วงเป็น 'ปัญหาชั่วคราว' ของกลุ่มสินค้าอุปโภคบริโภค น่าซื้อสะสม"
     },
     {
       "symbol": "CRM",
       "price": 152.52999877929688,
-      "drawdown": -42.88276216122061,
+      "drawdown": -42.88276878324111,
       "rsi": 21.19706717417776,
       "buffett_score": 4,
-      "ai_summary": "นักวิเคราะห์ปรับลดมูลค่าเหมาะสมท่ามกลางความกังวลเรื่องการเติบโตในอนาคตและความท้าทายด้านเทคโนโลยี แม้จะมีรายได้เติบโตดี แต่ด้วยความซับซ้อนของเทคโนโลยีทำให้ปู่วอร์เรนยังคงหลีกเลี่ยงธุรกิจซอฟต์แวร์ลักษณะนี้"
+      "ai_summary": "ข่าวพูดถึงราคาที่ร่วงกว่า 40% หลังผลประกอบการโตชะลอตัวและการถูกปรับในดัชนี; มีคูเมืองด้าน Switching Cost ที่ลูกค้าย้ายระบบยากและกำไรยังเติบโตได้ดี การชะลอตัวเป็น 'ปัญหาชั่วคราว' แต่ต้องจับตาการแข่งขันด้าน AI และการจัดสรรเงินทุนอย่างใกล้ชิด"
     },
     {
       "symbol": "HD",
       "price": 319.8599853515625,
-      "drawdown": -17.27100951329821,
+      "drawdown": -17.270996205528103,
       "rsi": 21.280934310616686,
       "buffett_score": 4,
-      "ai_summary": "ตลาดจับตาดูทิศทางผลประกอบการและการใช้จ่ายของผู้บริโภคในกลุ่มสินค้าซ่อมแซมบ้าน แม้จะมี ROE สูงเว่อร์จากอำนาจต่อรอง แต่วัดจากราคาปัจจุบันที่ P/E ยังสูงกว่าตัวอื่น ปู่มองว่ายังไม่ใช่ราคาที่ดึงดูดใจพอที่จะเรียกว่าของถูกสุดๆ"
+      "ai_summary": "ข่าวเปรียบเทียบราคาที่ซบเซาต่อเนื่องเหมือนช่วงปี 2008 แต่ยังมองเป็นหุ้นถือยาว 10 ปีได้; มีคูเมืองระดับป้อมปราการในธุรกิจค้าปลีกปรับปรุงบ้านและ ROE สูงมาก ทว่าหนี้สินค่อนข้างสูง (D/E 3.42x) และ P/E 22.5 เท่า ยังไม่ถูกพอ แม้จะเป็น 'ปัญหาชั่วคราว' จากตลาดอสังหาฯ ชะลอตัวก็ตาม"
     }
   ]
 }
